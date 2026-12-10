@@ -81,6 +81,12 @@
     border-top: 0; border-right: 0; transform: rotate(-45deg);
   }
 
+  .been { display: block; text-decoration: none; color: inherit; transition: transform .25s var(--ease), box-shadow .25s var(--ease); }
+  .been:hover { transform: translateY(-2px); box-shadow: var(--sh-2); color: inherit; }
+  .been img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: var(--r-md); }
+  .been h3 { margin-top: var(--s-1, 4px); }
+  @media (prefers-reduced-motion: reduce) { .been:hover { transform: none; } }
+
   .byline {
     display: flex; gap: var(--s-4); align-items: center; flex-wrap: wrap;
     background: var(--surface); border: 1px solid var(--line);
@@ -103,14 +109,6 @@
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
 
-<div class="announce">
-  <a href="../ppcc-2026/">
-    <span>Women in Power is at PPCC 2026, all three days</span>
-    <span class="where">MGM Grand, Las Vegas &middot; 27&ndash;29 October</span>
-    <span class="go">See the program &rarr;</span>
-  </a>
-</div>
-
 <header class="masthead" id="top">
   <div class="wrap">
     <div class="masthead-top">
@@ -132,10 +130,20 @@
     <p class="standfirst">How to introduce yourself so people remember you, the one question worth asking next, and ten things that actually work in a conference hall.</p>
     <p class="row" style="margin-top:var(--s-5)">
       <a class="btn btn-accent" href="#intro">Start with your introduction &rarr;</a>
-      <a class="btn btn-ghost" href="../ppcc-2026/">Where to find us at PPCC</a>
+      <a class="btn btn-ghost" href="ppcc-2026/">See PPCC 2026</a>
     </p>
   </div>
 </header>
+
+<nav class="subnav" aria-label="Networking section">
+  <div class="wrap">
+    <span class="subnav-label">Networking</span>
+    <ul>
+        <li><a href="./" aria-current="page">Overview</a></li>
+        <li><a href="ppcc-2026/">PPCC 2026</a></li>
+    </ul>
+  </div>
+</nav>
 
 <div class="jump">
   <div class="wrap">
@@ -144,6 +152,7 @@
       <li><a href="#question">The next question</a></li>
       <li><a href="#tips">Ten that work</a></li>
       <li><a href="#challenge">The challenge</a></li>
+      <li><a href="#been">Where we&rsquo;ve been</a></li>
     </ul>
   </div>
 </div>
@@ -327,8 +336,25 @@
       </ul>
       <p style="margin-top:var(--s-5);max-width:60ch">Because the goal is not just to attend the conference. <strong>It is to leave knowing more people than when you arrived, and to help someone else feel like they belong too.</strong></p>
       <p class="row" style="margin-top:var(--s-5)">
-        <a class="btn btn-accent" href="../ppcc-2026/">Find us at PPCC, 27&ndash;29 October &rarr;</a>
+        <a class="btn btn-accent" href="ppcc-2026/">See how it went at PPCC 2026 &rarr;</a>
       </p>
+    </div>
+  </section>
+
+  <!-- ========================== WHERE WE'VE BEEN ======================== -->
+  <!-- One card per event archive under networking/. Add the newest first. -->
+  <section class="section" id="been">
+    <div class="section-head">
+      <p class="eyebrow">Where we&rsquo;ve been</p>
+      <h2>Rooms we walked into <em>together</em></h2>
+    </div>
+    <div class="grid grid-2">
+      <a class="card card-bloom been" href="ppcc-2026/">
+        <img src="ppcc-2026/photos/t/148.jpg" alt="" width="600" height="400" loading="lazy">
+        <p class="eyebrow">27&ndash;29 October 2026 &middot; Las Vegas</p>
+        <h3>PPCC 2026</h3>
+        <p class="small muted">A luncheon, a Night Market meetup, our headline panel and a roundtable. The highlights, and 245 photos to find yourself in.</p>
+      </a>
     </div>
   </section>
 

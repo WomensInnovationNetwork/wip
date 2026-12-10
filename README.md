@@ -17,7 +17,9 @@ Published with GitHub Pages from `main` at
 | `skilling/` | [`/skilling/`](https://womensinnovationnetwork.github.io/wip/skilling/) | The Skilling Series — what it is, the fall plan, the December advent calendar, the session archive |
 | `skilling/speaker-guide/` | [`/skilling/speaker-guide/`](https://womensinnovationnetwork.github.io/wip/skilling/speaker-guide/) | For people speaking in the series: the six steps, the day itself, a first-talk package |
 | `networking/` | [`/networking/`](https://womensinnovationnetwork.github.io/wip/networking/) | Introducing yourself, the question to ask next, ten things that work at a conference |
-| `ppcc-2026/` | [`/ppcc-2026/`](https://womensinnovationnetwork.github.io/wip/ppcc-2026/) | Women in Power at the Power Platform Community Conference, Oct 2026 |
+| `networking/ppcc-2026/` | [`/networking/ppcc-2026/`](https://womensinnovationnetwork.github.io/wip/networking/ppcc-2026/) | The PPCC 2026 archive: what happened, the highlights reel, the Hype Squad |
+| `networking/ppcc-2026/photos/` | [`/networking/ppcc-2026/photos/`](https://womensinnovationnetwork.github.io/wip/networking/ppcc-2026/photos/) | Every PPCC 2026 photo, 245 of them: filter, view, download, link |
+| `ppcc-2026/` | redirect | The old campaign address, kept alive for the QR codes. See below |
 | `about/` | [`/about/`](https://womensinnovationnetwork.github.io/wip/about/) | Leadership, and the community roll |
 | `style-guide/` | [`/style-guide/`](https://womensinnovationnetwork.github.io/wip/style-guide/) | Living style guide. **Maintainers only; not linked from member pages.** |
 
@@ -33,6 +35,8 @@ Three pillars at the top level. Everything else lives inside one of them.
 ├── /skilling/                 pillar 2
 │     └── speaker-guide/
 ├── /networking/               pillar 3
+│     └── ppcc-2026/           the event archive
+│           └── photos/        the full gallery
 └── /about/                    site-level, not a pillar
 ```
 
@@ -229,41 +233,49 @@ The speaker guide has no contact email: the source document has a placeholder
 where one should be. Every "contact us" on the page points at LinkedIn instead.
 When there is an address to publish, put it in the FAQ only, not in six places.
 
-## The PPCC 2026 page
+## PPCC 2026: the archive
 
-`ppcc-2026/` is a time-boxed campaign page, deliberately at the root rather
-than under a pillar: the URL goes on QR codes, slides and LinkedIn posts, so it
-is kept short and stable.
+PPCC 2026 ran 27–29 October. On 9 Dec 2026 its campaign page moved from
+`ppcc-2026/` to `networking/ppcc-2026/` and became an archive: what happened
+each day, a highlights reel, the Hype Squad, and a gallery of every photo at
+`networking/ppcc-2026/photos/`. Networking gained a sub-menu with it.
 
-An announcement bar links to it from every member page. **When the event is
-over**, move the page under `networking/` and leave a one-line meta-refresh
-stub at `ppcc-2026/index.html` — the old URL will be on printed material that
-cannot be recalled. Delete the `.announce` block from each page at the same
-time.
+**`ppcc-2026/index.html` is a redirect and must stay.** The old address is on
+QR codes, slides and flyers that cannot be recalled. `ppcc-2026/wheres-moon/`
+is a redirect too: Danielle's live tracker was retired, not archived, because
+it only made sense during the week.
 
-### Where's Moon?
+Retired with the move: the countdown, the "add it to your schedule" prompts, the
+WhatsApp sign-up and its QR code, Where's Moon? and its strip on the page, the
+booking links, and the announcement bar on every member page. The highlights
+reel never moves on its own; carousels that auto-advance are the kind that
+annoy people.
 
-`ppcc-2026/wheres-moon/` is Danielle Moon's live tracker for the week: where
-she is right now (Pacific time), a venue sketch, her week, a small bot and her
-booking link. It is her own interactive, rebuilt in the site's frame. The PPCC
-page shows a one-line live summary of it under the Hype Squad.
+### The photos
 
-**The schedule lives in `ppcc-2026/wheres-moon/moon.js` and nowhere else.**
-Both pages read that file, so a changed time is changed once. Rules it keeps,
-which any edit has to keep too:
+245 photos in five groups: the luncheon photo wall, the luncheon, the panel,
+the roundtable, and around PPCC. They were built by `tools/make-event-gallery.py`
+from a plan file kept **outside** this repo, because it holds local paths.
 
-- A `busy` block publishes only that she is unavailable, and until when. No
-  title, no place, no detail.
-- Off-hours name no location.
-- Venue names follow the official PPCC schedule where it has one, so they match
-  what attendees see in the conference app.
+- **Sources.** Akash Maru Photography (the photo wall and the luncheon room;
+  publishing and attendee downloads cleared by Sravani on 9 Dec 2026, and
+  credited on the page and inside every file), the panel photographer's set
+  (cleared, no credit asked for), and photos shared by attendees in WhatsApp.
+- **Left out.** One attendee's personal "POV" video reel: her content, with its
+  own soundtrack. The video that is used has had its sound removed.
+- **Sizes.** A 600 px thumbnail and a 2048 px copy for viewing and download,
+  about 92 MB for all 245. The originals (up to 33 MB each) do not belong here.
+- **Metadata.** Stripped from every file, except the photographer's credit.
+- **Numbers are permanent.** "Photo 47" is in takedown emails and shared links.
+  Never renumber. To take a photo down, delete `t/NNN.jpg` and `f/NNN.jpg`,
+  delete its row in `photos.json`, rebuild the grid with
+  `python tools/make-event-gallery.py --grid-only PLAN.json`, and leave the
+  gap. Takedown requests go to the address on the page.
 
-The bot runs entirely in the page. Nothing typed into it goes anywhere.
+### The next event
 
-Booking is open to the public by Danielle's choice (20 Oct 2026). Both the
-tracker and the teaser come down with the rest of the event content.
-
-The hero photo is a drop-in: put `ppcc-2025-group.jpg` in `assets/img/ppcc/`
-and it appears behind the headline and un-hides the "Last year" section. The
-hero is designed to look finished without it. See that folder's README for
-specs and for the consent rules on publishing photos of people.
+The same structure takes the next one with no new design: a folder under
+`networking/`, a plan file, one run of the script, and a card in the Networking
+page's "Where we've been". The EPPC 2026 photos (77, by Matteo Cogliati,
+already web-sized) are the obvious next candidate; check the photographer's
+terms first.

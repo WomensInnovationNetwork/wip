@@ -65,6 +65,6 @@ print(cv2.QRCodeDetector().detectAndDecode(np.array(im)[:, :, ::-1])[0])
 
 ## Other codes
 
-The PPCC WhatsApp group code is **not** here. It belongs to one page and one
-event, so it sits with that page's images in `assets/img/ppcc/`, and it comes
-down when the event does.
+Event-only codes do not live here. The PPCC 2026 WhatsApp sign-up code sat with
+that page's images and was deleted on 9 Dec 2026, when the event page became an
+archive. Do the same next time: one page, one event, gone when it is over.

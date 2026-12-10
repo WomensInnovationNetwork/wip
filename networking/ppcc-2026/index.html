@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PPCC 2026 | Women in Power</title>
+<meta name="description" content="Women in Power at the Power Platform Community Conference 2026: a networking luncheon, a Night Market meetup, our headline panel and a careers roundtable, 27&ndash;29 October at the MGM Grand, Las Vegas. The highlights, and every photo.">
+<meta name="theme-color" content="#3b0b4e">
+<meta property="og:title" content="Women in Power at PPCC 2026">
+<meta property="og:description" content="Three days, four events, hundreds of women. The highlights, and 245 photos to find yourself in.">
+<meta property="og:type" content="website">
+<script>(function(){try{var t=localStorage.getItem('wip-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<script>document.documentElement.classList.add('rv-on');setTimeout(function(){if(!window.WIP_REVEAL)document.documentElement.classList.remove('rv-on');},3000);</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500..700;1,500..700&family=Inter:wght@400;500;600&family=Jost:wght@400..800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/css/wip.css">
+<style>
+  /* ======================================================================
+     PPCC 2026, the archive. Page-specific.
+     The hero, the day-by-day slots, the dark band and the Hype Squad cards
+     are the campaign page's own styles, carried over so the archive looks
+     like the page people saw before the event.
+     ====================================================================== */
+
+/* --- Hero -------------------------------------------------------------
+     Two columns: copy left, photo right. The photo used to sit full-bleed
+     BEHIND the copy, which buried "Hi, Women in Power!" on the screen under
+     this page's own headline — two headlines fighting, one of them blurred.
+     Giving each its own column means the photo is fully legible, including
+     that line, and nothing is scrimmed into mush.
+     ---------------------------------------------------------------------- */
+  .hero {
+    position: relative; overflow: hidden;
+    background: var(--mast-b);
+    color: #fff;
+    padding-block: var(--s-7) var(--s-8);
+    isolation: isolate;
+  }
+  .hero::before {
+    content: ""; position: absolute; inset: 0; z-index: -1;
+    background:
+      var(--bloom-rose) right -60px bottom -90px / 240px 240px no-repeat,
+      radial-gradient(900px 520px at 84% -10%, rgba(236,112,168,.38), transparent 62%),
+      radial-gradient(760px 460px at 2% 6%, rgba(255,184,150,.20), transparent 58%),
+      linear-gradient(160deg, rgba(59,11,78,.95) 0%, rgba(15,18,54,.98) 74%);
+  }
+
+  .hero-grid { display: grid; gap: var(--s-6); align-items: center; }
+  @media (min-width: 1020px) {
+    .hero-grid { grid-template-columns: 1.02fr .98fr; gap: var(--s-7); }
+  }
+
+  .hero-figure { margin: 0; position: relative; }
+  .hero-figure img {
+    width: 100%; display: block;
+    border-radius: var(--r-xl);
+    border: 1px solid rgba(255,255,255,.16);
+    box-shadow: 0 30px 70px rgba(0,0,0,.55);
+  }
+  /* A soft gradient bloom behind the frame, so it sits in the page rather
+     than looking pasted onto it. */
+  .hero-figure::before {
+    content: ""; position: absolute; inset: -14px -14px -18px -14px; z-index: -1;
+    border-radius: calc(var(--r-xl) + 12px);
+    background: linear-gradient(135deg, #e7a3bb, #ae12a7 55%, #f1d09f); opacity: .45; filter: blur(28px);
+  }
+  .hero-figure figcaption {
+    margin-top: var(--s-3); font-size: var(--t-xs); color: rgba(255,255,255,.6);
+    letter-spacing: .04em;
+  }
+  .hero::after {
+    content: ""; position: absolute; inset: auto 0 0 0; height: 4px;
+    background: var(--ribbon);
+  }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: .6em;
+    border: 1px solid rgba(255,255,255,.26); border-radius: var(--r-pill);
+    padding: .45em 1.1em; font-family: var(--font-display);
+    font-size: var(--t-xs); font-weight: 700; letter-spacing: .13em;
+    text-transform: uppercase; color: rgba(255,255,255,.9);
+    backdrop-filter: blur(6px); background: rgba(255,255,255,.06);
+  }
+  .hero-badge .dot {
+    width: 7px; height: 7px; border-radius: 50%; background: var(--grad-magenta);
+    box-shadow: 0 0 0 4px rgba(215,32,208,.22);
+  }
+  .hero h1 {
+    font-size: clamp(2.4rem, 1.4rem + 4.6vw, 5rem);
+    line-height: 1.02; letter-spacing: -.02em; font-weight: 600;
+    margin-top: var(--s-5); max-width: 16ch; color: #fff;
+  }
+  .hero h1 .grad {
+    font-style: italic; font-weight: 500; padding-right: .06em;
+    background: linear-gradient(90deg, #f7b3cf, #f1d09f); -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .hero-sub {
+    font-size: clamp(1rem, .95rem + .4vw, 1.25rem);
+    color: rgba(255,255,255,.82); max-width: 54ch; margin-top: var(--s-5);
+  }
+  /* Base <strong> uses the body ink, which is dark: invisible on this hero. */
+  .hero-sub strong { color: #fff; }
+  /* Grid rather than flex: in the narrower left column these were wrapping
+     two-then-one, which reads as a mistake. auto-fit keeps them even at any
+     width. */
+  .hero-facts {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+    gap: var(--s-4); margin-top: var(--s-6);
+    font-size: var(--t-sm); color: rgba(255,255,255,.72);
+  }
+  .hero-facts strong { color: #fff; font-weight: 600; display: block; font-family: var(--font-display); font-size: var(--t-base); }
+  .hero-cta { display: flex; gap: var(--s-3); flex-wrap: wrap; margin-top: var(--s-6); }
+  .hero .btn-ghost { color: #fff; border-color: rgba(255,255,255,.32); }
+  .hero .btn-ghost:hover { border-color: #fff; background: rgba(255,255,255,.08); color: #fff; }
+
+  
+/* --- Day programme --------------------------------------------------- */
+  .day { margin-top: var(--s-6); }
+  .day-head { display: flex; align-items: baseline; gap: var(--s-4); flex-wrap: wrap; margin-bottom: var(--s-4); }
+  .day-num {
+    font-family: var(--font-serif); font-size-adjust: var(--serif-adjust); font-weight: 600; font-size: clamp(2.4rem, 1.7rem + 2.2vw, 3.8rem);
+    line-height: 1; letter-spacing: -.02em;
+    background: var(--bloom-text); -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .day-date { font-family: var(--font-serif); font-size-adjust: var(--serif-adjust); font-weight: 600; font-size: var(--t-xl); color: var(--heading); }
+  .day-tag {
+    font-family: var(--font-display); font-size: var(--t-xs); font-weight: 700;
+    letter-spacing: .12em; text-transform: uppercase; color: var(--ink-3);
+  }
+
+  .slot {
+    background: var(--surface); border: 1px solid var(--line);
+    border-radius: var(--r-lg); padding: var(--s-5) var(--s-5) var(--s-5) calc(var(--s-5) + 6px);
+    box-shadow: var(--sh-2); position: relative; overflow: hidden;
+  }
+  .slot + .slot { margin-top: var(--s-4); }
+  .slot::before {
+    content: ""; position: absolute; inset: 0 auto 0 0; width: 6px; background: linear-gradient(180deg, var(--petal), var(--rose));
+  }
+  .slot-when {
+    font-family: var(--font-display); font-size: var(--t-xs); font-weight: 700;
+    letter-spacing: .1em; text-transform: uppercase; color: var(--accent);
+  }
+  .slot h3 { font-size: var(--t-2xl); margin-top: var(--s-2); letter-spacing: -.02em; }
+  /* A session title links to its page in the PPCC catalog. It keeps the
+     heading colour, with a soft underline so it still reads as a link. */
+  .slot h3 a { color: inherit; text-decoration: underline; text-decoration-thickness: 1.5px;
+               text-decoration-color: var(--petal); text-underline-offset: 5px; }
+  .slot h3 a:hover { text-decoration-color: var(--rose); color: var(--rose); }
+  .slot-where { font-size: var(--t-sm); color: var(--ink-3); margin-top: var(--s-2); }
+  .slot-body { margin-top: var(--s-4); color: var(--ink-2); }
+  .slot ul { margin-top: var(--s-3); padding-left: 1.1rem; }
+  .slot li { font-size: 0.9375rem; color: var(--ink-2); }
+  .slot-flag {
+    display: inline-flex; align-items: center; gap: .5em; margin-top: var(--s-4);
+    font-family: var(--font-display); font-size: var(--t-xs); font-weight: 700;
+    letter-spacing: .06em; text-transform: uppercase;
+    color: var(--joint); background: var(--joint-wash); border: 1px solid var(--joint-line);
+    border-radius: var(--r-pill); padding: .4em 1em;
+  }
+
+  /* Photos inside a programme slot. Each one evidences the claim in the
+     card above it — the packed room proves 600 seats is real, the stage
+     proves the panel is a proper production. A photo that is not doing
+     that job does not belong here. */
+  /* On a wide screen the photo sits BESIDE the text rather than under it, so
+     it costs no vertical space at all. Stacked underneath, these were 808px
+     tall each — most of a screen per photo, on a page that already asks for
+     a lot of scrolling. */
+  @media (min-width: 900px) {
+    .slot-split {
+      display: grid; grid-template-columns: 1fr minmax(0, 400px);
+      gap: var(--s-5); align-items: start;
+    }
+    .slot-split .slot-figure { margin-top: 0; }
+  }
+  .slot-figure { margin: var(--s-5) 0 0; }
+  .slot-figure img {
+    width: 100%; display: block; border-radius: var(--r-md);
+    border: 1px solid var(--line);
+  }
+  /* Stacked on narrow screens, 4:3 is still tall. Crop to a band. */
+  @media (max-width: 899px) {
+    .slot-figure img { aspect-ratio: 16 / 9; object-fit: cover; }
+  }
+  .slot-figure figcaption {
+    font-size: var(--t-xs); color: var(--ink-3); margin-top: var(--s-2);
+    letter-spacing: .03em;
+  }
+
+  /* --- Allies band ----------------------------------------------------- */
+  .allies {
+    border-radius: var(--r-xl); padding: var(--s-6);
+    background:
+      var(--bloom-rose) right -60px top -60px / 220px 220px no-repeat,
+      radial-gradient(700px 320px at 88% -30%, var(--mast-glow-1), transparent 62%),
+      linear-gradient(150deg, var(--mast-a) 0%, var(--mast-b) 100%);
+    color: #fff; position: relative; overflow: hidden; border: 1px solid var(--line);
+  }
+  .allies::after { content: ""; position: absolute; inset: auto 0 0 0; height: 4px; background: var(--ribbon); }
+  .allies h2, .allies h3 { color: #fff; }
+  .allies p { color: rgba(255,255,255,.82); }
+  .allies .eyebrow { color: #f7b3cf; }
+
+  
+/* --- The Hype Squad -------------------------------------------------
+     Five people, all visible at once: a grid, not a carousel. The point is
+     that someone recognises these faces in the hall, and a carousel hides
+     four of them behind a click most people never make. Plain cards with
+     no corner bloom, on purpose: five small flowers in a row is the busy
+     look that was taken off the Networking page. */
+  .squad {
+    display: grid; gap: var(--s-4); margin-top: var(--s-5);
+    grid-template-columns: repeat(auto-fit, minmax(168px, 1fr));
+  }
+  .squad figure {
+    margin: 0; text-align: center; background: var(--surface);
+    border: 1px solid var(--line); border-radius: var(--r-lg);
+    padding: var(--s-5) var(--s-4); box-shadow: var(--sh-1);
+  }
+  .squad img {
+    width: 112px; height: 112px; border-radius: 50%; object-fit: cover;
+    margin: 0 auto; background: var(--surface-2);
+  }
+  .squad .nm {
+    font-family: var(--font-serif); font-size-adjust: var(--serif-adjust);
+    font-size: 1.15rem; font-weight: 700; color: var(--heading); margin-top: var(--s-3);
+  }
+  .squad .rl {
+    font-family: var(--font-display); font-size: var(--t-xs); font-weight: 700;
+    letter-spacing: .1em; text-transform: uppercase; color: var(--accent); margin-top: 4px;
+  }
+  .squad-close { margin-top: var(--s-5); font-weight: 600; color: var(--heading); }
+
+  
+  /* --- The highlights reel ---------------------------------------------
+     Swipe, scroll or use the arrows. It never moves on its own: a carousel
+     that advances by itself moves while people are looking at it, and that
+     is the part of carousels that makes them a nuisance. */
+  .reel { margin-top: var(--s-5); }
+  .reel-track {
+    display: flex; gap: var(--s-4); overflow-x: auto; overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory; padding: 2px 2px var(--s-3);
+  }
+  .reel-track:focus-visible { outline-offset: 4px; }
+  .reel-slide { flex: 0 0 auto; scroll-snap-align: start; margin: 0; }
+  .reel-slide img, .reel-slide video {
+    display: block; height: clamp(300px, 54vh, 460px); width: auto; max-width: min(82vw, 720px);
+    object-fit: cover; border-radius: var(--r-lg); border: 1px solid var(--line); background: var(--surface-2);
+  }
+  .reel-slide figcaption { font-size: var(--t-sm); color: var(--ink-2); margin-top: var(--s-2); max-width: 40ch; }
+  .reel-n { display: block; font-family: var(--font-display); font-size: var(--t-xs); font-weight: 600; color: var(--ink-3); margin-top: 2px; }
+  .reel-nav { display: flex; gap: var(--s-2); justify-content: flex-end; margin-top: var(--s-2); }
+  .reel-btn {
+    appearance: none; cursor: pointer; width: 44px; height: 44px; border-radius: 50%;
+    border: 1px solid var(--line); background: var(--surface); color: var(--heading); font-size: 1.1rem;
+  }
+  .reel-btn:hover { border-color: var(--accent); color: var(--accent); }
+  .slot-figure a { display: block; }
+  /* The dark band carries links here, which it never did on the campaign page:
+     the site's link colour is dark purple and vanished on the plum. */
+  .allies a:not(.btn) { color: #f7b3cf; text-decoration-color: rgba(247, 179, 207, .5); }
+  .allies a:not(.btn):hover { color: #fff; }
+
+  @media print {
+    .hero { background: #fff; color: #000; padding-block: var(--s-4); }
+    .hero::before, .hero::after, .hero-figure::before { display: none; }
+    .hero h1, .hero-sub, .hero-facts, .hero-facts strong { color: #000; }
+    .hero h1 .grad { -webkit-text-fill-color: #3b0b4e; color: #3b0b4e; }
+    .hero-cta, .reel-nav { display: none; }
+    .reel-track { flex-wrap: wrap; overflow: visible; }
+    .slot { box-shadow: none; break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="masthead" id="top" style="padding-block:var(--s-5) var(--s-5)">
+  <div class="wrap-wide">
+    <div class="masthead-top" style="margin-bottom:0">
+      <a class="lockup" href="../../">
+        <img class="lockup-img" src="../../assets/img/wip-wordmark-reverse.png" alt="Women in Power" width="1200" height="607">
+      </a>
+      <div class="masthead-right">
+        <nav class="masthead-nav" aria-label="Main">
+          <a href="../../mentoring/">Mentoring</a>
+          <a href="../../skilling/">Skilling</a>
+          <a href="../" aria-current="page">Networking</a>
+          <a href="../../about/">About us</a>
+        </nav>
+        <button type="button" class="theme-toggle" data-theme-toggle>Theme</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<nav class="subnav" aria-label="Networking section">
+  <div class="wrap-wide">
+    <span class="subnav-label">Networking</span>
+    <ul>
+        <li><a href="../">Overview</a></li>
+        <li><a href="./" aria-current="page">PPCC 2026</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- ================================ HERO ================================ -->
+<section class="hero" id="hero">
+  <div class="wrap-wide">
+    <div class="hero-grid">
+    <div>
+    <p class="hero-badge"><span class="dot" aria-hidden="true"></span> Power Platform Community Conference &middot; #PPCC26</p>
+
+    <h1>We found <span class="grad">our people</span> in Las&nbsp;Vegas.</h1>
+
+    <p class="hero-sub">Three days at the MGM Grand: a networking luncheon, a Night Market meetup, our headline panel and a careers roundtable. <strong>Hundreds of women came, and plenty of allies with them.</strong></p>
+
+    <div class="hero-facts">
+      <span><strong>27&ndash;29 October 2026</strong>Three days, four events</span>
+      <span><strong>MGM Grand, Las Vegas</strong>Conference Center</span>
+      <span><strong>245 photos</strong>Find yourself in them</span>
+    </div>
+
+    <div class="hero-cta">
+      <a class="btn btn-accent" href="photos/">Find yourself in the photos &rarr;</a>
+      <a class="btn btn-ghost" href="#highlights">See the highlights &darr;</a>
+    </div>
+    </div>
+
+    <figure class="hero-figure">
+      <img src="photos/f/187.jpg" srcset="photos/t/187.jpg 600w, photos/f/187.jpg 2048w" sizes="(min-width: 1020px) 560px, 92vw"
+           alt="A woman taking a selfie with the packed audience of the Women in Power panel behind her." width="2048" height="1366">
+      <figcaption>The panel audience on Wednesday. Hundreds of them.</figcaption>
+    </figure>
+    </div>
+  </div>
+</section>
+
+<main id="main">
+<div class="wrap-wide">
+
+  <!--
+    ======================================================================
+    THE PPCC 2026 ARCHIVE
+
+    This page was ppcc-2026/index.html, the campaign page for the event.
+    It moved here on 9 Dec 2026 and was rewritten in the past tense. The
+    old address is a redirect, because it is printed on QR codes and in
+    slides that cannot be recalled.
+
+    Taken out with the move, because they only made sense before the event:
+    the countdown, the "add it to your schedule" prompts, the WhatsApp
+    sign-up and its QR code, the Where's Moon? live tracker and its strip,
+    the booking links, and the announcement bar on every page.
+
+    Numbers: Sravani asked for estimates, so the page says "hundreds",
+    which she confirmed. Do not put a precise count here without a source.
+
+    Every photo on this page is one of the gallery's, by its number, and
+    links to it there. The highlights were picked from all 245.
+    ======================================================================
+  -->
+
+  <!-- ============================== INTRO ============================== -->
+  <section class="section">
+    <div class="grid grid-4">
+      <div class="stat"><div class="stat-num">4</div><div class="stat-label">Women in Power events</div></div>
+      <div class="stat"><div class="stat-num">3</div><div class="stat-label">days, back to back</div></div>
+      <div class="stat"><div class="stat-num">100s</div><div class="stat-label">of women, and plenty of allies</div></div>
+      <div class="stat"><div class="stat-num">245</div><div class="stat-label">photos to find yourself in</div></div>
+    </div>
+  </section>
+
+  <!-- ============================ HIGHLIGHTS =========================== -->
+  <section class="section" id="highlights">
+    <div class="section-head">
+      <p class="eyebrow">The highlights</p>
+      <h2>Three days, in <em>fifteen</em> moments</h2>
+    </div>
+    <p class="lead">Swipe or use the arrows. Every photo opens in the full gallery, where you can download it.</p>
+
+    <div class="reel" aria-roledescription="carousel" aria-label="Highlights from PPCC 2026">
+      <div class="reel-track" id="reel" tabindex="0">
+        <figure class="reel-slide">
+          <a href="photos/#p148"><img src="photos/f/148.jpg" srcset="photos/t/148.jpg 600w, photos/f/148.jpg 2048w" sizes="(max-width: 640px) 82vw, 700px"
+               width="2048" height="1366" alt="The Women in Power Networking Luncheon: a packed ballroom of round tables under chandeliers."></a>
+          <figcaption>Tuesday&rsquo;s luncheon. Every table full. <span class="reel-n">Photo 148</span></figcaption>
+        </figure>
+        <figure class="reel-slide">
+          <a href="photos/#p152"><img src="photos/f/152.jpg" srcset="photos/t/152.jpg 600w, photos/f/152.jpg 2048w" sizes="(max-width: 640px) 82vw, 700px"
+               width="2048" height="1366" alt="A sign reading &ldquo;Find Your People!&rdquo; inviting guests to pick a table by what they love."></a>
+          <figcaption>Pick a table by what you love, not who you know. <span class="reel-n">Photo 152</span></figcaption>
+        </figure>
+        <figure class="reel-slide">
+          <a href="photos/#p156"><img src="photos/f/156.jpg" srcset="photos/t/156.jpg 600w, photos/f/156.jpg 2048w" sizes="(max-width: 640px) 82vw, 700px" loading="lazy"
+               width="2048" height="1366" alt="The EMPOWER board, covered in handwritten sticky notes from luncheon guests."></a>
+          <figcaption>The EMPOWER wall, one note at a time. <span class="reel-n">Photo 156</span></figcaption>
+        </figure>
+        <figure class="reel-slide">
+          <video src="photos/v/empower.mp4" poster="photos/v/empower.jpg" controls muted playsinline preload="none" width="464" height="832"
+                 aria-label="Video, no sound: A sticky note reading &ldquo;You can do hard things&rdquo; being added to the EMPOWER board."></video>
+          <figcaption>&ldquo;You can do hard things.&rdquo;</figcaption>
+        </figure>
+        <figure class="reel-slide">
+          <a href="photos/#p151"><img src="photos/f/151.jpg" srcset="photos/t/151.jpg 600w, photos/f/151.jpg 2048w" sizes="(max-width: 640px) 82vw, 700px" loading="lazy"
+               width="2048" height="1366" alt="Guests talking in the buffet line at the luncheon."></a>
+          <figcaption>The buffet line, which is also a networking event. <span class="reel-n">Photo 151</span></figcaption>
+        </figure>
+        <figure class="reel-slide">
+          <a href="photos/#p73"><img src="photos/f/073.jpg" srcset="photos/t/073.jpg 600w, photos/f/073.jpg 2048w" sizes="(max-width: 640px) 82vw, 700px" loading="lazy"
+               width="1366" height="2048" alt="A woman in a green jacket with &ldquo;Women in Power&rdquo; across the back, at the photo wall."></a>
+          <figcaption>Wearing it. <span class="reel-n">Photo 73</span></figcaption>
+        </figure>
+        <figure class="reel-slide">
+          <a href="photos/#p101"><img src="photos/f/101.jpg" srcset="photos/t/101.jpg 600w, photos/f/101.jpg 2048w" sizes="(max-width: 640px) 82vw, 700px" loading="lazy"
+               width="2048" height="1366" alt="A group in matching teal jackets jumping and cheering at the photo wall."></a>
+          <figcaption>The photo wall never had a quiet minute. <span class="reel-n">Photo 101</span></figcaption>
+        </figure>
+        <figure class="reel-slide">
+          <a href="photos/#p27"><img src="photos/f/027.jpg" srcset="photos/t/027.jpg 600w, photos/f/027.jpg 2048w" sizes="(max-width: 640px) 82vw, 700px" loading="lazy"
+               width="2048" height="1366" alt="A line of women in pink and lilac feather boas at the photo wall."></a>
+          <figcaption>Boas were not optional. <span class="reel-n">Photo 27</span></figcaption>
+        </figure>
+        <figure class="reel-slide">
+          <a href="photos/#p33"><img src="photos/f/033.jpg" srcset="photos/t/033.jpg 600w, photos/f/033.jpg 2048w" sizes="(max-width: 640px) 82vw, 700px" loading="lazy"
+               width="1366" height="2048" alt="A woman throwing a pink feather boa in the air at the photo wall."></a>
+          <figcaption>Some of us committed fully. <span class="reel-n">Photo 33</span></figcaption>
+        </figure>
+        <figure class="reel-slide">
+          <a href="photos/#p4"><img src="photos/f/004.jpg" srcset="photos/t/004.jpg 600w, photos/f/004.jpg 2048w" sizes="(max-width: 640px) 82vw, 700px" loading="lazy"
+               width="2048" height="1366" alt="A group in teal jackets and bright outfits posing together at the photo wall."></a>
+          <figcaption>Found them. <span class="reel-n">Photo 4</span></figcaption>
+        </figure>
+        <figure class="reel-slide">
+          <a href="photos/#p188"><img src="photos/f/188.jpg" srcset="photos/t/188.jpg 600w, photos/f/188.jpg 2048w" sizes="(max-width: 640px) 82vw, 700px" loading="lazy"
+               width="2048" height="1366" alt="The six women of the Women in Power panel, together on stage."></a>
+          <figcaption>Wednesday&rsquo;s panel. <span class="reel-n">Photo 188</span></figcaption>
+        </figure>
+        <figure class="reel-slide">
+          <a href="photos/#p186"><img src="photos/f/186.jpg" srcset="photos/t/186.jpg 600w, photos/f/186.jpg 2048w" sizes="(max-width: 640px) 82vw, 700px" loading="lazy"
+               width="2048" height="1366" alt="A packed audience at the Women in Power panel, many of them smiling and waving."></a>
+          <figcaption>A bigger room this year. Still full. <span class="reel-n">Photo 186</span></figcaption>
+        </figure>
+        <figure class="reel-slide">
+          <a href="photos/#p231"><img src="photos/f/231.jpg" srcset="photos/t/231.jpg 600w, photos/f/231.jpg 2048w" sizes="(max-width: 640px) 82vw, 700px" loading="lazy"
+               width="1024" height="768" alt="Two women taking a selfie in the roundtable room."></a>
+          <figcaption>Thursday&rsquo;s roundtable, Room 351. <span class="reel-n">Photo 231</span></figcaption>
+        </figure>
+        <figure class="reel-slide">
+          <a href="photos/#p237"><img src="photos/f/237.jpg" srcset="photos/t/237.jpg 600w, photos/f/237.jpg 2048w" sizes="(max-width: 640px) 82vw, 700px" loading="lazy"
+               width="1024" height="768" alt="The Grand Garden Arena during the opening keynote, lit up and full."></a>
+          <figcaption>Around PPCC: the keynote arena. <span class="reel-n">Photo 237</span></figcaption>
+        </figure>
+        <figure class="reel-slide">
+          <a href="photos/#p113"><img src="photos/f/113.jpg" srcset="photos/t/113.jpg 600w, photos/f/113.jpg 2048w" sizes="(max-width: 640px) 82vw, 700px" loading="lazy"
+               width="1366" height="2048" alt="Two women in teal and green at the photo wall."></a>
+          <figcaption>Teal, everywhere. <span class="reel-n">Photo 113</span></figcaption>
+        </figure>
+      </div>
+      <div class="reel-nav js-only">
+        <button type="button" class="reel-btn" data-reel="-1" aria-label="Previous highlight">&larr;</button>
+        <button type="button" class="reel-btn" data-reel="1" aria-label="Next highlight">&rarr;</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================== RECAP ============================== -->
+  <section class="section" id="recap">
+    <div class="section-head">
+      <p class="eyebrow">What happened</p>
+      <h2>Three days, four ways in</h2>
+    </div>
+
+    <!-- ---------------------------- TUESDAY --------------------------- -->
+    <div class="day">
+      <div class="day-head">
+        <span class="day-num">01</span>
+        <span class="day-date">Tuesday 27 October</span>
+        <span class="day-tag">Connection day</span>
+      </div>
+
+      <article class="slot slot-split">
+        <div class="slot-main">
+        <p class="slot-when">12:30 &ndash; 2:00 PM PT &middot; Studio Ballroom</p>
+        <h3>Women in Power Networking Luncheon</h3>
+        <div class="slot-body">
+          <p>No stage program, on purpose. The whole room was built for meeting the women you would spend the week with: round tables, icebreakers, the EMPOWER wall of sticky notes, and a photo wall that never had a quiet minute.</p>
+          <p><a href="photos/#photo-wall"><strong>The photo wall: 147 photos</strong></a> &middot; <a href="photos/#luncheon">the room: 19 photos</a></p>
+        </div>
+        </div>
+        <figure class="slot-figure">
+          <a href="photos/#p159"><img src="photos/t/159.jpg" srcset="photos/t/159.jpg 600w, photos/f/159.jpg 2048w" sizes="(min-width: 900px) 400px, 92vw" loading="lazy" width="2048" height="1366"
+               alt="The luncheon ballroom from the back, every round table full."></a>
+          <figcaption>Studio Ballroom, Tuesday. Photo 159.</figcaption>
+        </figure>
+      </article>
+
+      <article class="slot">
+        <p class="slot-when">Evening &middot; during the Night Market, 5:00 &ndash; 7:30 PM PT</p>
+        <h3>Night Market Meetup</h3>
+        <div class="slot-body">
+          <p>Walking into a party on your own is the worst. So we met up first and walked into the Expo Hall and the Makers Market together.</p>
+        </div>
+      </article>
+    </div>
+
+    <!-- --------------------------- WEDNESDAY -------------------------- -->
+    <div class="day">
+      <div class="day-head">
+        <span class="day-num">02</span>
+        <span class="day-date">Wednesday 28 October</span>
+        <span class="day-tag">Our headline</span>
+      </div>
+
+      <article class="slot slot-split">
+        <div class="slot-main">
+        <p class="slot-when">2:00 &ndash; 3:00 PM PT &middot; Boulevard Ballroom 162</p>
+        <h3><a href="https://powerplatformconf.com/sessions/Women-in-Power-Panel%3A-Owning-Your-Power%2C-Claiming-Your-Seat" target="_blank" rel="noopener">Women in Power Panel: Owning Your Power, Claiming Your Seat</a></h3>
+        <div class="slot-body">
+          <p>Danielle Moon opened with a fireside chat with Laura Martelli, then the panel took the stage: women leading across product, engineering and the community, on how the platform is changing and what it takes to lead while it does.</p>
+          <p>Last year we hit fire-code capacity. This year we had a much bigger room, and filled it.</p>
+          <p><a href="photos/#panel"><strong>The panel: 57 photos</strong></a></p>
+        </div>
+        </div>
+        <figure class="slot-figure">
+          <a href="photos/#p174"><img src="photos/t/174.jpg" srcset="photos/t/174.jpg 600w, photos/f/174.jpg 2048w" sizes="(min-width: 900px) 400px, 92vw" loading="lazy" width="2048" height="1366"
+               alt="The panel on stage in Boulevard Ballroom 162, seen from the back of a full room."></a>
+          <figcaption>Boulevard Ballroom 162, Wednesday. Photo 174.</figcaption>
+        </figure>
+      </article>
+    </div>
+
+    <!-- --------------------------- THURSDAY --------------------------- -->
+    <div class="day">
+      <div class="day-head">
+        <span class="day-num">03</span>
+        <span class="day-date">Thursday 29 October</span>
+        <span class="day-tag">Practical</span>
+      </div>
+
+      <article class="slot slot-split">
+        <div class="slot-main">
+        <p class="slot-when">10:45 &ndash; 11:45 AM PT &middot; Room 351</p>
+        <h3><a href="https://powerplatformconf.com/sessions/Make-Your-Network-Your-Net-Worth%3A-A-Women-in-Power-Roundtable" target="_blank" rel="noopener">Make Your Network Your Net Worth: A Women in Power Roundtable</a></h3>
+        <div class="slot-body">
+          <p>No slides. A small room, real talk, and practical steps before everyone flew home: growing a network, showing up on LinkedIn, and building a brand that opens doors. Hosted by Danielle Moon, Delia Zuniga and Sravani Seethi.</p>
+          <p><a href="photos/#roundtable"><strong>The roundtable: 12 photos</strong></a></p>
+        </div>
+        </div>
+        <figure class="slot-figure">
+          <a href="photos/#p229"><img src="photos/t/229.jpg" srcset="photos/t/229.jpg 600w, photos/f/229.jpg 2048w" sizes="(min-width: 900px) 400px, 92vw" loading="lazy" width="1024" height="768"
+               alt="The roundtable in Room 351: hosts at the front and a room of chairs facing them."></a>
+          <figcaption>Room 351, Thursday. Photo 229.</figcaption>
+        </figure>
+      </article>
+    </div>
+  </section>
+
+  <!-- ============================ HYPE SQUAD =========================== -->
+  <section class="section" id="hype-squad">
+    <div class="section-head">
+      <p class="eyebrow">Thank you</p>
+      <h2>Our 2026 <em>Hype Squad</em></h2>
+    </div>
+    <p class="lead">We sponsored five women to attend PPCC this year, chosen for their mentoring, their part in our skilling sessions, and the way they keep encouraging and lifting up other women. All week they were the Women in Power Hype Squad: a friendly face in the crowd for anyone who needed one.</p>
+
+    <div class="squad">
+      <figure><img src="../../assets/img/people/brittany-bolden.jpg" alt="" width="385" height="385" loading="lazy"><figcaption><p class="nm">Brittany Bolden</p><p class="rl">Hype Squad</p></figcaption></figure>
+      <figure><img src="../../assets/img/people/jessica-edwards.jpg" alt="" width="600" height="600" loading="lazy"><figcaption><p class="nm">Jessica Edwards</p><p class="rl">Hype Squad</p></figcaption></figure>
+      <figure><img src="../../assets/img/people/michelle-johnston.jpg" alt="" width="267" height="267" loading="lazy"><figcaption><p class="nm">Michelle Johnston</p><p class="rl">Hype Squad</p></figcaption></figure>
+      <figure><img src="../../assets/img/people/krystal-velez.jpg" alt="" width="600" height="750" loading="lazy"><figcaption><p class="nm">Krystal Velez</p><p class="rl">Hype Squad</p></figcaption></figure>
+      <figure><img src="../../assets/img/people/drew-tattam.jpg" alt="" width="600" height="750" loading="lazy"><figcaption><p class="nm">Drew Tattam</p><p class="rl">Women in Power Mentoring Lead</p></figcaption></figure>
+    </div>
+
+    <p class="squad-close">Because community is stronger when no one has to navigate it alone.</p>
+  </section>
+
+  <!-- ============================== PHOTOS ============================= -->
+  <section class="section">
+    <div class="allies">
+      <p class="eyebrow">Every photo</p>
+      <h2 style="margin-top:var(--s-3)">245 photos. Find <em>yourself</em>.</h2>
+      <p style="margin-top:var(--s-3);max-width:60ch">The photo wall, the luncheon, the panel, the roundtable and the week around them. Download yours, or send someone a link straight to the one they are in.</p>
+      <p class="row" style="margin-top:var(--s-5)">
+        <a class="btn btn-accent" href="photos/">Open the gallery &rarr;</a>
+      </p>
+      <p class="small" style="margin-top:var(--s-4);max-width:62ch">Photo wall and luncheon photos by <a href="https://www.akashmaru.com/" target="_blank" rel="noopener">Akash Maru Photography</a>. Want a photo of you taken down? Email <a href="mailto:sravani.r.seethi@gmail.com?subject=PPCC%202026%20photo%20takedown">sravani.r.seethi@gmail.com</a> with its number.</p>
+    </div>
+  </section>
+
+  <!-- ============================== CLOSE ============================== -->
+  <section class="section center">
+    <h2 style="font-size:clamp(1.8rem,1.3rem+2.2vw,3rem);letter-spacing:-.03em">Until next time.</h2>
+    <p class="lead" style="margin-top:var(--s-3)">Follow us for what comes next: the next conference, the next cohort, the next room to walk into together.</p>
+    <p class="row" style="justify-content:center;margin-top:var(--s-5)">
+      <a class="btn btn-accent" href="https://www.linkedin.com/company/women-in-power-platform" target="_blank" rel="noopener">Follow Women in Power &rarr;</a>
+      <a class="btn btn-ghost" href="../">How to work a room</a>
+    </p>
+  </section>
+
+</div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap-wide foot-row">
+    <div>
+      <img class="win-logo" src="../../assets/img/win-logo.png" alt="Women's Innovation Network (WIN)">
+      <p class="tagline">When women innovate, the future follows.</p>
+      <p class="small" style="margin-top:var(--s-2)">Women in Power is a program of the Women&rsquo;s Innovation Network.</p>
+    </div>
+    <nav aria-label="Footer">
+      <a href="../../">Women in Power</a>
+      <a href="../../about/">About us</a>
+      <a href="../../mentoring/">Mentoring</a>
+      <a href="../../skilling/">Skilling Series</a>
+      <a href="../">Networking</a>
+      <a href="./">PPCC 2026</a>
+      <a href="https://www.linkedin.com/company/women-in-power-platform" target="_blank" rel="noopener">Women in Power on LinkedIn</a>
+    </nav>
+  </div>
+</footer>
+
+<a class="to-top" href="#top" title="Back to top">
+  <span class="visually-hidden">Back to top</span>
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="M5 12l7-7 7 7"/></svg>
+</a>
+
+<script src="../../assets/js/wip.js" defer></script>
+<script>
+/* The highlights reel. It never moves on its own: the arrows scroll one
+   slide, and the track also swipes and scrolls natively. */
+(function () {
+  'use strict';
+  var track = document.getElementById('reel');
+  if (!track) return;
+  function slideWidth() {
+    var s = track.querySelector('.reel-slide');
+    return s ? s.getBoundingClientRect().width + parseFloat(getComputedStyle(track).columnGap || 0) : track.clientWidth;
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('[data-reel]'), function (b) {
+    b.addEventListener('click', function () {
+      track.scrollBy({ left: slideWidth() * +b.dataset.reel, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    });
+  });
+})();
+</script>
+</body>
+</html>
