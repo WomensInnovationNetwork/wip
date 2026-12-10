@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Graduation, AMPLIFY Fall 2026 | Women in Power Mentoring</title>
+<meta name="description" content="The Fall 2026 AMPLIFY cohort graduated on 10 December 2026. The graduation presentations, the season in numbers, and the people who made the room.">
+<meta name="theme-color" content="#3b0b4e">
+<script>(function(){try{var t=localStorage.getItem('wip-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<script>document.documentElement.classList.add('rv-on');setTimeout(function(){if(!window.WIP_REVEAL)document.documentElement.classList.remove('rv-on');},3000);</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500..700;1,500..700&family=Inter:wght@400;500;600&family=Jost:wght@400..800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../assets/css/wip.css">
+<style>
+  /* Page-specific. Promote into wip.css only if a second page needs it. */
+
+  /* The numbers. A "+" after each count says what the note under them says:
+     these are a floor, not a total. */
+  .tally { display: grid; gap: var(--s-4); grid-template-columns: repeat(3, 1fr); }
+  @media (max-width: 700px) { .tally { grid-template-columns: repeat(2, 1fr); } }
+  .tally .stat-num sup { font-size: .5em; vertical-align: .55em; margin-left: .05em; color: var(--accent); }
+
+  /* The awards. Names and a sentence, never a score: on a page that stays up,
+     a count is a ranking, and everyone below it reads as "less". */
+  .awards { display: grid; gap: var(--s-4); grid-template-columns: repeat(3, 1fr); }
+  @media (max-width: 900px) { .awards { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 600px) { .awards { grid-template-columns: 1fr; } }
+  .award { border-top: 4px solid var(--joint); }
+  .award .eyebrow { margin: 0; }
+  .award-who { font-family: var(--font-display, inherit); font-size: var(--t-lg); font-weight: 600; color: var(--ink); line-height: 1.25; }
+
+  /* The Power Hour speakers, week by week. A definition list, so a screen
+     reader hears "week 4, Saniya Ahmed, Your Story, Your Brand" together. */
+  .speakers { display: grid; gap: var(--s-3) var(--s-5); grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); align-items: start; margin: 0; }
+  .speakers div { display: grid; grid-template-columns: 3.2em 1fr; gap: 0 var(--s-3); align-items: baseline; padding: var(--s-3) 0; border-bottom: 1px solid var(--line); }
+  .speakers dt { grid-row: span 2; font-weight: 700; color: var(--accent); font-size: var(--t-sm); }
+  .speakers dd { margin: 0; }
+  .speakers dd + dd { color: var(--ink-3); font-size: var(--t-sm); }
+
+  .crew { display: flex; flex-wrap: wrap; gap: var(--s-3); padding: 0; margin: 0; list-style: none; }
+  .crew li { margin: 0; border: 1px solid var(--line); border-radius: 999px; padding: .45em 1em; background: var(--surface); }
+  .crew li span { color: var(--ink-3); font-size: var(--t-sm); margin-left: .4em; }
+
+  /* The graduation presentations. Each card links out to YouTube, as the
+     schedule's recordings do: nothing from YouTube loads until someone asks
+     for it. See the note in the markup for adding one. */
+  .clips { display: grid; gap: var(--s-5); grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); padding: 0; margin: 0; list-style: none; }
+  .clip a { display: block; text-decoration: none; color: inherit; }
+  .clip-thumb { position: relative; aspect-ratio: 16 / 9; border-radius: var(--r-lg); overflow: hidden; background: var(--mast-b, #3b0b4e); }
+  .clip-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .4s ease; }
+  .clip-thumb::after { content: ""; position: absolute; left: 50%; top: 50%; width: 54px; height: 54px; margin: -27px 0 0 -27px; border-radius: 50%;
+    background: rgba(255,255,255,.92) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 7l9 5-9 5z' fill='%233b0b4e'/%3E%3C/svg%3E") center / 60% no-repeat; box-shadow: var(--sh-1); }
+  .clip a:hover .clip-thumb img, .clip a:focus-visible .clip-thumb img { transform: scale(1.04); }
+  .clip-name { margin-top: var(--s-3); font-weight: 600; color: var(--ink); }
+  .clip-title { color: var(--ink-3); font-size: var(--t-sm); }
+  @media (prefers-reduced-motion: reduce) { .clip-thumb img { transition: none; } }
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="masthead" id="top">
+  <div class="wrap-wide">
+    <div class="masthead-top">
+      <a class="lockup" href="../../../">
+        <img class="lockup-img" src="../../../assets/img/wip-wordmark-reverse.png" alt="Women in Power" width="1200" height="607">
+      </a>
+      <div class="masthead-right">
+        <nav class="masthead-nav" aria-label="Main">
+          <a href="../../" aria-current="page">Mentoring</a>
+          <a href="../../../skilling/">Skilling</a>
+          <a href="../../../networking/">Networking</a>
+          <a href="../../../about/">About us</a>
+        </nav>
+        <button type="button" class="theme-toggle" data-theme-toggle>Theme</button>
+      </div>
+    </div>
+    <p class="kicker">Mentoring &middot; AMPLIFY, Fall 2026</p>
+    <h1>Graduation</h1>
+    <p class="standfirst">Twelve weeks of Power Hours, Circuits and Power Pairs, and a chat that never sat still. Here is what the Fall 2026 cohort did <strong>together</strong>.</p>
+    <p class="meta">
+      <span>Graduated <strong>Thu 10 Dec 2026</strong></span>
+      <span><strong>11</strong> Power Hours before it</span>
+      <span><strong>76+</strong> people in the room</span>
+    </p>
+  </div>
+</header>
+
+<nav class="subnav" aria-label="Mentoring section">
+  <div class="wrap-wide">
+    <span class="subnav-label">Mentoring</span>
+    <ul>
+        <li><a href="../../">Overview</a></li>
+        <li><a href="../">Fall 2026</a></li>
+        <li><a href="./" aria-current="page">Graduation</a></li>
+        <li><a href="../../mentorship-prompts/">Prompt Pack</a></li>
+    </ul>
+  </div>
+</nav>
+
+<div class="jump">
+  <div class="wrap-wide">
+    <ul>
+      <li><a href="#presentations">Presentations</a></li>
+      <li><a href="#numbers">In numbers</a></li>
+      <li><a href="#awards">Awards</a></li>
+      <li><a href="#thanks">Thank you</a></li>
+    </ul>
+  </div>
+</div>
+
+<main id="main">
+<div class="wrap-wide">
+
+  <!-- ========================== PRESENTATIONS ========================== -->
+  <section class="section" id="presentations">
+    <div class="section-head">
+      <p class="eyebrow">The Power Hour Live</p>
+      <h2>The graduation <em>presentations</em></h2>
+    </div>
+    <p class="lead" style="max-width:62ch">At graduation, sixteen members stood up and showed what their twelve weeks became.</p>
+
+    <!-- Until the clips are up, this note stands in for them. Delete it when
+         the first card goes in.
+
+         Adding a clip: upload it to the Women in Power YouTube channel, then
+         copy one <li> per presenter into the <ul class="clips">, in the order
+         they presented. Save the video's thumbnail as clips/NN.jpg (1280x720
+         is plenty), so the page never loads anything from YouTube until
+         someone presses play:
+
+           <li class="clip"><a href="https://youtu.be/VIDEO_ID" target="_blank" rel="noopener">
+             <div class="clip-thumb"><img src="clips/01.jpg" alt="" width="1280" height="720" loading="lazy"></div>
+             <p class="clip-name">Full Name</p>
+             <p class="clip-title">Her presentation title<span class="visually-hidden">, graduation presentation on YouTube</span></p>
+           </a></li>
+
+         Each presenter agrees to her name and clip being here first. No
+         employers or job titles, as everywhere else on the site. -->
+    <div class="callout callout-note" style="margin-top:var(--s-5)">
+      <p class="callout-title">Coming soon</p>
+      <p class="small">The clips go up here once they are edited, one card per presenter, each with its own link to share.</p>
+    </div>
+    <ul class="clips" style="margin-top:var(--s-5)"></ul>
+  </section>
+
+  <!-- ============================= NUMBERS ============================= -->
+  <!-- From the Amplify engagement tracker, as shown at graduation. Every
+       count is a floor: the call records list at most 25 names a session,
+       and weeks 1 and 2 left none. Keep the "+" and the note together. -->
+  <section class="section" id="numbers">
+    <div class="section-head">
+      <p class="eyebrow">The season in numbers</p>
+      <h2>We didn&rsquo;t just attend. We <em>showed up</em>.</h2>
+    </div>
+    <div class="tally">
+      <div class="stat"><div class="stat-num">11</div><div class="stat-label">Power Hours, kickoff to week 11</div></div>
+      <div class="stat"><div class="stat-num">76<sup>+</sup></div><div class="stat-label">people in the room</div></div>
+      <div class="stat"><div class="stat-num">237<sup>+</sup></div><div class="stat-label">chat messages</div></div>
+      <div class="stat"><div class="stat-num">216<sup>+</sup></div><div class="stat-label">emoji reactions</div></div>
+      <div class="stat"><div class="stat-num">781<sup>+</sup></div><div class="stat-label">times someone came off mute</div></div>
+      <div class="stat"><div class="stat-num">59,000<sup>+</sup></div><div class="stat-label">words spoken out loud</div></div>
+    </div>
+    <p class="small muted" style="margin-top:var(--s-4);max-width:70ch">A low estimate. The call records name at most 25 people a session, and the first two weeks left no records at all, so the real numbers are higher.</p>
+  </section>
+
+  <!-- ============================== AWARDS ============================= -->
+  <!-- The awards from the graduation deck, with the counts behind them left
+       out on purpose. Everyone named has agreed to be named here. -->
+  <section class="section" id="awards">
+    <div class="section-head">
+      <p class="eyebrow">The Power Hour superlatives</p>
+      <h2>And the awards go to&hellip;</h2>
+    </div>
+    <p class="lead" style="max-width:64ch">Every message, every reaction and every question asked out loud made the room braver for someone else. These are a few of the people who did it week after week.</p>
+    <div class="awards" style="margin-top:var(--s-5)">
+      <div class="card award"><p class="eyebrow">Always in the room</p><p class="award-who">Rachel Schulz, Lily Cho &amp; Chichi Iwuorie</p><p class="small muted">Live at nearly every Power Hour of the season.</p></div>
+      <div class="card award"><p class="eyebrow">Chat champion</p><p class="award-who">Aleksandra Kruse</p><p class="small muted">The busiest voice in the chat, and the one everyone else kept reacting to.</p></div>
+      <div class="card award"><p class="eyebrow">Mic drop</p><p class="award-who">Lily Cho</p><p class="small muted">Never afraid to come off mute.</p></div>
+      <div class="card award"><p class="eyebrow">Storyteller</p><p class="award-who">Chichi Iwuorie</p><p class="small muted">Shared more of her story out loud than anyone.</p></div>
+      <div class="card award"><p class="eyebrow">Showcase stars</p><p class="award-who">Rachel Schulz, Rebekah N&iacute; &Eacute;ide&aacute;in &amp; Chichi Iwuorie</p><p class="small muted">Presented their own work at <a href="../#schedule">Community Showcase Night</a> in week 9.</p></div>
+      <div class="card award"><p class="eyebrow">Steady voice</p><p class="award-who">Olivia Russo</p><p class="small muted">Spoke up session after session, all season long.</p></div>
+    </div>
+  </section>
+
+  <!-- ============================== THANKS ============================= -->
+  <section class="section" id="thanks">
+    <div class="section-head">
+      <p class="eyebrow">It takes a village</p>
+      <h2>Thank you to the crew <em>behind the mic</em></h2>
+    </div>
+
+    <h3 style="margin-top:var(--s-5)">Power Hour speakers</h3>
+    <p class="small muted" style="margin-top:var(--s-2)">Every session is on <a href="../#schedule">the schedule</a>, with its recording.</p>
+    <dl class="speakers" style="margin-top:var(--s-4)">
+      <div><dt>Wk 2</dt><dd>Danielle Moon</dd><dd>Claiming Your Power</dd></div>
+      <div><dt>Wk 3</dt><dd>Sravani Seethi</dd><dd>Power Platform 101: Your Superpower</dd></div>
+      <div><dt>Wk 4</dt><dd>Saniya Ahmed</dd><dd>Your Story, Your Brand</dd></div>
+      <div><dt>Wk 5</dt><dd>Emma-Claire Shaw</dd><dd>Presentation Skills I</dd></div>
+      <div><dt>Wk 6</dt><dd>Mohammed Hamed</dd><dd>Data Storytelling with Power BI</dd></div>
+      <div><dt>Wk 7</dt><dd>Vasavi Bhaviri Setty</dd><dd>The Art of Advocating for Yourself</dd></div>
+      <div><dt>Wk 8</dt><dd>Delia Zuniga</dd><dd>Copilot as Your Career Co-Pilot</dd></div>
+      <div><dt>Wk 9</dt><dd>Rachel Schulz, Rebekah N&iacute; &Eacute;ide&aacute;in &amp; Chichi Iwuorie</dd><dd>Community Showcase Night</dd></div>
+      <div><dt>Wk 10</dt><dd>Christina Wheeler</dd><dd>Resumes That Read Like Leadership</dd></div>
+      <div><dt>Wk 11</dt><dd>Geetha Sivasailam</dd><dd>Interviewing with Impact</dd></div>
+    </dl>
+
+    <h3 style="margin-top:var(--s-7)">Host and program team</h3>
+    <ul class="crew" style="margin-top:var(--s-4)">
+      <li>Danielle Moon<span>Host</span></li>
+      <li>Sravani Seethi<span>Program team</span></li>
+      <li>Drew Tattam<span>Program team</span></li>
+      <li>Shriya Malhotra<span>Program team</span></li>
+      <li>Geetha Sivasailam<span>Program team</span></li>
+    </ul>
+  </section>
+
+  <!-- ============================== CLOSE ============================== -->
+  <section class="section">
+    <div class="allies">
+      <p class="eyebrow">Thank you, AMPLIFY</p>
+      <h2 style="margin-top:var(--s-3)">When women innovate, the future <em>follows</em>.</h2>
+      <p style="margin-top:var(--s-3);max-width:60ch">Every one of you made the room braver for someone else. Now bring someone with you.</p>
+      <p class="row" style="margin-top:var(--s-5)">
+        <a class="btn btn-accent" href="../../">Mentoring at Women in Power &rarr;</a>
+        <a href="https://www.linkedin.com/company/women-in-power-platform" target="_blank" rel="noopener">Follow us on LinkedIn</a>
+      </p>
+    </div>
+  </section>
+
+</div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap-wide foot-row">
+    <div>
+      <img class="win-logo" src="../../../assets/img/win-logo.png" alt="Women's Innovation Network (WIN)">
+      <p class="tagline">When women innovate, the future follows.</p>
+      <p class="small" style="margin-top:var(--s-2)">Women in Power is a program of the Women&rsquo;s Innovation Network.</p>
+    </div>
+    <nav aria-label="Footer">
+      <a href="../../../">Women in Power</a>
+      <a href="../../../about/">About us</a>
+      <a href="../../">Mentoring</a>
+      <a href="../">AMPLIFY: Fall 2026</a>
+      <a href="./">Fall 2026 graduation</a>
+      <a href="../../mentorship-prompts/">Mentor-Ask Prompt Pack</a>
+      <a href="../../../skilling/">Skilling Series</a>
+      <a href="../../../networking/">Networking</a>
+      <a href="https://www.linkedin.com/company/women-in-power-platform" target="_blank" rel="noopener">Women in Power on LinkedIn</a>
+    </nav>
+  </div>
+</footer>
+
+<a class="to-top" href="#top" title="Back to top">
+  <span class="visually-hidden">Back to top</span>
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="M5 12l7-7 7 7"/></svg>
+</a>
+
+<script src="../../../assets/js/wip.js" defer></script>
+</body>
+</html>

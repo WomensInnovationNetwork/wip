@@ -12,7 +12,8 @@ Published with GitHub Pages from `main` at
 |---|---|---|
 | `index.html` | [`/`](https://womensinnovationnetwork.github.io/wip/) | Women in Power overview — who we are, what we do |
 | `mentoring/` | [`/mentoring/`](https://womensinnovationnetwork.github.io/wip/mentoring/) | What mentoring is, five cohorts of track record, the AMPLIFY tracks |
-| `mentoring/2026-fall/` | [`/mentoring/2026-fall/`](https://womensinnovationnetwork.github.io/wip/mentoring/2026-fall/) | AMPLIFY, the Fall 2026 cohort — Power Hour schedule, tracks, journeys |
+| `mentoring/2026-fall/` | [`/mentoring/2026-fall/`](https://womensinnovationnetwork.github.io/wip/mentoring/2026-fall/) | AMPLIFY, the Fall 2026 cohort — Power Hour schedule, tracks, journeys |
+| `mentoring/2026-fall/graduation/` | [`/mentoring/2026-fall/graduation/`](https://womensinnovationnetwork.github.io/wip/mentoring/2026-fall/graduation/) | The Fall 2026 graduation: presentation clips, the season in numbers, the awards, thank-yous |
 | `mentoring/mentorship-prompts/` | [`/mentoring/mentorship-prompts/`](https://womensinnovationnetwork.github.io/wip/mentoring/mentorship-prompts/) | Mentor-Ask Prompt Pack (originally EPPC 2026) |
 | `skilling/` | [`/skilling/`](https://womensinnovationnetwork.github.io/wip/skilling/) | The Skilling Series — what it is, the fall plan, the December advent calendar, the session archive |
 | `skilling/speaker-guide/` | [`/skilling/speaker-guide/`](https://womensinnovationnetwork.github.io/wip/skilling/speaker-guide/) | For people speaking in the series: the six steps, the day itself, a first-talk package |
