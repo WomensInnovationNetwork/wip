@@ -1,5 +1,12 @@
 # PPCC photos
 
+> **Not used by any page since 9 Dec 2026.** These are the PPCC **2025** photos
+> that the 2026 campaign page used as "last year". The campaign page became the
+> archive at `networking/ppcc-2026/`, which uses its own 2026 photos in
+> `networking/ppcc-2026/photos/`. The WhatsApp QR code was deleted with the
+> sign-up. Kept here for a 2025 archive if one is ever built; the notes below
+> describe how the campaign page used them.
+
 ## What the page is looking for
 
 | File | Used for |

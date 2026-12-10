@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Every photo | Women in Power at PPCC 2026</title>
+<meta name="description" content="Every photo from Women in Power at PPCC 2026: the luncheon photo wall, the luncheon, the panel, the roundtable and the week around it. Find yourself, download your photo, share the link.">
+<meta name="theme-color" content="#3b0b4e">
+<script>(function(){try{var t=localStorage.getItem('wip-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<script>document.documentElement.classList.add('rv-on');setTimeout(function(){if(!window.WIP_REVEAL)document.documentElement.classList.remove('rv-on');},3000);</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500..700;1,500..700&family=Inter:wght@400;500;600&family=Jost:wght@400..800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../assets/css/wip.css">
+<style>
+  /* ======================================================================
+     PPCC 2026: every photo. Page-specific.
+     The grid between the GRID markers below is written by
+     tools/make-event-gallery.py. Do not edit it by hand: re-run the script.
+     ====================================================================== */
+
+  .crumb { margin-top: var(--s-6); font-family: var(--font-display); font-size: var(--t-sm); font-weight: 600; }
+  .crumb a { text-decoration: none; }
+  .gal-head h1 { font-size: clamp(2.2rem, 1.5rem + 3vw, 3.6rem); letter-spacing: -.02em; line-height: 1.05; margin-top: var(--s-3); }
+  .gal-head p { color: var(--ink-2); max-width: 64ch; margin-top: var(--s-3); }
+  .gal-head .fine { font-size: var(--t-sm); color: var(--ink-3); }
+
+  /* The filters reuse the community roll's chips and their bar, so they look
+     and behave like the only other filter on the site. */
+  .gal-filters { margin-top: var(--s-5); position: sticky; top: 0; z-index: 15; }
+
+  .gal-group { margin-top: var(--s-6); }
+  .gal-group h2 { font-size: var(--t-2xl); display: flex; align-items: baseline; gap: var(--s-3); flex-wrap: wrap; }
+  .gal-count { font-family: var(--font-display); font-size: var(--t-sm); font-weight: 600; color: var(--ink-3); letter-spacing: 0; }
+
+  /* Uniform tiles. Most of these are full-length portraits at the photo
+     wall, so the crop sits high, where the faces are. The whole photo is
+     one click away. */
+  .gal { list-style: none; padding: 0; margin: var(--s-4) 0 0; max-width: none;
+         display: grid; gap: 8px; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+  .gal li { margin: 0; position: relative; }
+  .gal a { display: block; border-radius: var(--r-md); overflow: hidden; background: var(--surface-2);
+           outline-offset: 3px; }
+  .gal img { width: 100%; aspect-ratio: 4 / 5; height: auto; object-fit: cover; object-position: 50% 28%;
+             transition: transform .35s var(--ease), filter .35s var(--ease); }
+  .gal a:hover img { transform: scale(1.03); }
+  @media (prefers-reduced-motion: reduce) { .gal img { transition: none; } .gal a:hover img { transform: none; } }
+  .gal-n { position: absolute; left: 6px; bottom: 6px; pointer-events: none;
+           font-family: var(--font-display); font-size: 11px; font-weight: 700; letter-spacing: .02em;
+           color: #fff; background: rgba(20, 10, 35, .62); border-radius: var(--r-pill); padding: .1em .6em;
+           font-variant-numeric: lining-nums tabular-nums; }
+  .gal li:target a { box-shadow: 0 0 0 3px var(--accent); }
+
+  /* --- The viewer ------------------------------------------------------ */
+  .lb { padding: 0; border: 0; width: 100vw; height: 100vh; max-width: none; max-height: none;
+        background: rgba(12, 6, 22, .96); color: #fff; }
+  .lb::backdrop { background: rgba(12, 6, 22, .96); }
+  .lb-in { height: 100vh; height: 100dvh; display: grid; grid-template-rows: auto minmax(0, 1fr) auto; }
+  .lb-top, .lb-bot { display: flex; align-items: center; justify-content: space-between; gap: var(--s-3);
+                     flex-wrap: wrap; padding: var(--s-3) var(--s-4); }
+  .lb-title { font-family: var(--font-display); font-weight: 600; font-size: var(--t-sm); color: rgba(255,255,255,.86); }
+  .lb-title b { color: #fff; }
+  .lb-stage { position: relative; min-height: 0; overflow: hidden; display: grid; place-items: center; padding: 0 var(--s-6); }
+  /* A percentage height does not resolve inside this grid cell, so a tall
+     photo grew past it and pushed Download off the bottom of the screen.
+     Size it from the screen instead, leaving room for both bars. */
+  .lb-stage img { max-width: 100%; max-height: calc(100vh - 150px); max-height: calc(100dvh - 150px);
+                  width: auto; height: auto; object-fit: contain; border-radius: 6px; }
+  .lb-btn { appearance: none; cursor: pointer; border: 1px solid rgba(255,255,255,.28); background: rgba(255,255,255,.06);
+            color: #fff; border-radius: var(--r-pill); padding: .5em 1.05em; font-family: var(--font-display);
+            font-weight: 600; font-size: var(--t-sm); text-decoration: none; display: inline-flex; align-items: center; gap: .4em; }
+  .lb-btn:hover { background: rgba(255,255,255,.16); color: #fff; }
+  .lb-nav { position: absolute; top: 50%; transform: translateY(-50%); width: 48px; height: 48px; border-radius: 50%;
+            display: grid; place-items: center; font-size: 1.4rem; padding: 0; }
+  .lb-prev { left: var(--s-3); } .lb-next { right: var(--s-3); }
+  .lb-actions { display: flex; gap: var(--s-2); flex-wrap: wrap; }
+  .lb-credit { font-size: var(--t-xs); color: rgba(255,255,255,.66); }
+  .lb-credit a { color: rgba(255,255,255,.86); }
+  .lb-copied { font-size: var(--t-xs); color: #7ee2b8; min-width: 6em; }
+  @media (max-width: 640px) {
+    .lb-stage { padding: 0 var(--s-2); }
+    .lb-stage img { max-height: calc(100vh - 220px); max-height: calc(100dvh - 220px); }
+    .lb-nav { width: 40px; height: 40px; top: auto; bottom: var(--s-2); transform: none; }
+  }
+
+  @media print { .gal-filters, .lb { display: none; } .gal img { aspect-ratio: auto; } }
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="masthead" id="top" style="padding-block:var(--s-5) var(--s-5)">
+  <div class="wrap-wide">
+    <div class="masthead-top" style="margin-bottom:0">
+      <a class="lockup" href="../../../">
+        <img class="lockup-img" src="../../../assets/img/wip-wordmark-reverse.png" alt="Women in Power" width="1200" height="607">
+      </a>
+      <div class="masthead-right">
+        <nav class="masthead-nav" aria-label="Main">
+          <a href="../../../mentoring/">Mentoring</a>
+          <a href="../../../skilling/">Skilling</a>
+          <a href="../../" aria-current="page">Networking</a>
+          <a href="../../../about/">About us</a>
+        </nav>
+        <button type="button" class="theme-toggle" data-theme-toggle>Theme</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<nav class="subnav" aria-label="Networking section">
+  <div class="wrap-wide">
+    <span class="subnav-label">Networking</span>
+    <ul>
+        <li><a href="../../">Overview</a></li>
+        <li><a href="../" aria-current="page">PPCC 2026</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main id="main">
+<div class="wrap-wide">
+
+  <!--
+    ======================================================================
+    PPCC 2026: EVERY PHOTO
+
+    Built 9 Dec 2026 from three sources, all supplied by Sravani:
+    * Akash Maru Photography: the photo wall and the luncheon room. Rights
+      to publish and to let attendees download confirmed by Sravani, 9 Dec
+      2026. Credited here, and the credit is written into every file.
+    * The panel photographer's set: cleared for use, no credit asked for.
+    * Photos and a clip shared in a WhatsApp group by people who were there.
+
+    Left out on purpose: one attendee's personal "POV" video reel, which is
+    her own content with its own soundtrack. The 59 photos in the source
+    folder's top level are earlier edits of GRADE2's first 59: GRADE2 is
+    the set used.
+
+    Numbers are permanent. A takedown request, a shared link and a LinkedIn
+    post all say "photo 47", so a photo must never be renumbered. To take
+    one down, delete its two files (t/NNN.jpg and f/NNN.jpg) and its row in
+    photos.json, re-run the grid with --grid-only, and leave the gap.
+    ======================================================================
+  -->
+
+  <p class="crumb"><a href="../">&larr; Women in Power at PPCC 2026</a></p>
+
+  <div class="gal-head">
+    <h1>Every photo from <em>PPCC&nbsp;2026</em></h1>
+    <p>Hundreds of you came, and here are 245 photos to prove it. Most of the photo wall is in the order people arrived, so friends end up next to each other. Every photo has a number: open one to download it or copy a link straight to it.</p>
+    <p class="fine">The photo wall and the luncheon room are by <a href="https://www.akashmaru.com/" target="_blank" rel="noopener">Akash Maru Photography</a>. The rest come from the conference and from the community. Want a photo of you taken down? Email <a href="mailto:sravani.r.seethi@gmail.com?subject=PPCC%202026%20photo%20takedown">sravani.r.seethi@gmail.com</a> with its number and it comes off.</p>
+  </div>
+
+  <div class="roster-controls gal-filters js-only" role="group" aria-label="Show photos from">
+    <button type="button" class="chip" data-filter="all" aria-pressed="true">All 245</button>
+    <button type="button" class="chip" data-filter="photo-wall" aria-pressed="false">Photo wall</button>
+    <button type="button" class="chip" data-filter="luncheon" aria-pressed="false">Luncheon</button>
+    <button type="button" class="chip" data-filter="panel" aria-pressed="false">Panel</button>
+    <button type="button" class="chip" data-filter="roundtable" aria-pressed="false">Roundtable</button>
+    <button type="button" class="chip" data-filter="around" aria-pressed="false">Around PPCC</button>
+  </div>
+
+  <!-- GRID:START -->
+  <section class="gal-group" id="photo-wall" data-group="photo-wall" aria-labelledby="h-photo-wall">
+    <h2 id="h-photo-wall">The photo wall <span class="gal-count">147 photos</span></h2>
+    <ul class="gal">
+      <li id="p1"><a href="f/001.jpg" data-n="1" data-credit="Akash Maru Photography"><img src="t/001.jpg" width="600" height="400" loading="lazy" alt="At the Women in Power photo wall, PPCC 2026 luncheon. Photo 1."></a><span class="gal-n" aria-hidden="true">1</span></li>
+      <li id="p2"><a href="f/002.jpg" data-n="2" data-credit="Akash Maru Photography"><img src="t/002.jpg" width="400" height="600" loading="lazy" alt="At the Women in Power photo wall, PPCC 2026 luncheon. Photo 2."></a><span class="gal-n" aria-hidden="true">2</span></li>
+      <li id="p3"><a href="f/003.jpg" data-n="3" data-credit="Akash Maru Photography"><img src="t/003.jpg" width="600" height="400" loading="lazy" alt="At the Women in Power photo wall, PPCC 2026 luncheon. Photo 3."></a><span class="gal-n" aria-hidden="true">3</span></li>
+      <li id="p4"><a href="f/004.jpg" data-n="4" data-credit="Akash Maru Photography"><img src="t/004.jpg" width="600" height="400" loading="lazy" alt="At the Women in Power photo wall, PPCC 2026 luncheon. Photo 4."></a><span class="gal-n" aria-hidden="true">4</span></li>
+      <li id="p5"><a href="f/005.jpg" data-n="5" data-credit="Akash Maru Photography"><img src="t/005.jpg" width="600" height="400" loading="lazy" alt="At the Women in Power photo wall, PPCC 2026 luncheon. Photo 5."></a><span class="gal-n" aria-hidden="true">5</span></li>
+      <li id="p6"><a href="f/006.jpg" data-n="6" data-credit="Akash Maru Photography"><img src="t/006.jpg" width="400" height="600" loading="lazy" alt="At the Women in Power photo wall, PPCC 2026 luncheon. Photo 6."></a><span class="gal-n" aria-hidden="true">6</span></li>
+      <li id="p7"><a href="f/007.jpg" data-n="7" data-credit="Akash Maru Photography"><img src="t/007.jpg" width="400" height="600" loading="lazy" alt="At the Women in Power photo wall, PPCC 2026 luncheon. Photo 7."></a><span class="gal-n" aria-hidden="true">7</span></li>
+      <li id="p8"><a href="f/008.jpg" data-n="8" data-credit="Akash Maru Photography"><img src="t/008.jpg" width="400" height="600" loading="lazy" alt="At the Women in Power photo wall, PPCC 2026 luncheon. Photo 8."></a><span class="gal-n" aria-hidden="true">8</span></li>
+      <li id="p9"><a href="f/009.jpg" data-n="9" data-credit="Akash Maru Photography"><img src="t/009.jpg" width="400" height="600" loading="lazy" alt="At the Women in Power photo wall, PPCC 2026 luncheon. Photo 9."></a><span class="gal-n" aria-hidden="true">9</span></li>
+      <li id="p10"><a href="f/010.jpg" data-n="10" data-credit="Akash Maru Photography"><img src="t/010.jpg" width="400" height="600" loading="lazy" alt="At the Women in Power photo wall, PPCC 2026 luncheon. Photo 10."></a><span class="gal-n" aria-hidden="true">10</span></li>
+      <li id="p11"><a href="f/011.jpg" data-n="11" data-credit="Akash Maru Photography"><img src="t/011.jpg" width="400" height="600" loading="lazy" alt="At the Women in Power photo wall, PPCC 2026 luncheon. Photo 11."></a><span class="gal-n" aria-hidden="true">11</span></li>
+      <li id="p12"><a href="f/012.jpg" data-n="12" data-credit="Akash Maru Photography"><img src="t/012.jpg" width="403" height="600" loading="lazy" alt="At the Women in Power photo wall, PPCC 2026 luncheon. Photo 12."></a><span class="gal-n" aria-hidden="true">12</span></li>
+      <li id="p13"><a href="f/013.jpg" data-n="13" data-credit="Akash Maru Photography"><img src="t/013.jpg" width="400" height="600" loading="lazy" alt="At the Women in Power photo wall, PPCC 2026 luncheon. Photo 13."></a><span class="gal-n" aria-hidden="true">13</span></li>
+      <li id="p14"><a href="f/014.jpg" data-n="14" data-credit="Akash Maru Photography"><img src="t/014.jpg" width="400" height="600" loading="lazy" alt="At the Women in Power photo wall, PPCC 2026 luncheon. Photo 14."></a><span class="gal-n" aria-hidden="true">14</span></li>
+      <li id="p15"><a href="f/015.jpg" data-n="15" data-credit="Akash Maru Photography"><img src="t/015.jpg" width="400" height="600" loading="lazy" alt="At the Women in Power photo wall, PPCC 2026 luncheon. Photo 15."></a><span class="gal-n" aria-hidden="true">15</span></li>
+      <li id="p16"><a href="f/016.jpg" data-n="16" data-credit="Akash Maru Photography"><img src="t/016.jpg" width="400" height="600" loading="lazy" alt="At the Women in Power photo wall, PPCC 2026 luncheon. Photo 16."></a><span class="gal-n" aria-hidden="true">16</span></li>
+      <li id="p17"><a href="f/017.jpg" data-n="17" data-credit="Akash Maru Photography"><img src="t/017.jpg" width="400" height="600" loading="lazy" alt="At the Women in Power photo wall, PPCC 2026 luncheon. Photo 17."></a><span class="gal-n" aria-hidden="true">17</span></li>
+      <li id="p18"><a href="f/018.jpg" data-n="18" data-credit="Akash Maru Photography"><img src="t/018.jpg" width="600" height="400" loading="lazy" alt="At the Women in Power photo wall, PPCC 2026 luncheon. Photo 18."></a><span class="gal-n" aria-hidden="true">18</span></li>
+      <li id="p19"><a href="f/019.jpg" data-n="19" data-credit="Akash Maru Photography"><img src="t/019.jpg" width="401" height="600" loading="lazy" alt="At the Women in Power photo wall, PPCC 2026 luncheon. Photo 19."></a><span class="gal-n" aria-hidden="true">19</span></li>
+      <li id="p20"><a href="f/020.jpg" data-n="20" data-credit="Akash Maru Photography"><img src="t/020.jpg" width="600" height="400" loading="lazy" alt="At the Women in Power photo wall, PPCC 2026 luncheon. Photo 20."></a><span class="gal-n" aria-hidden="true">20</span></li>
+      <li id="p21"><a href="f/021.jpg" data-n="21" data-credit="Akash Maru Photography"><img src="t/021.jpg" width="600" height="400" loading="lazy" alt="At the Women in Power photo wall, PPCC 2026 luncheon. Photo 21."></a><span class="gal-n" aria-hidden="true">21</span></li>
+      <li id="p22"><a href="f/022.jpg" data-n="22" data-credit="Akash Maru Photography"><img src="t/022.jpg" width="600" height="400" loading="lazy" alt="At the Women in Power photo wall, PPCC 2026 luncheon. Photo 22."></a><span class="gal-n" aria-hidden="true">22</span></li>
+      <li id="p23"><a href="f/023.jpg" data-n="23" data-credit="Akash Maru Photography"><img src="t/023.jpg" width="400" height="600" loading="lazy" alt="At the Women in Power photo wall, PPCC 2026 luncheon. Photo 23."></a><span class="gal-n" aria-hidden="true">23</span></li>
+      <li id="p24"><a href="f/024.jpg" data-n="24" data-credit="Akash Maru Photography"><img src="t/024.jpg" width="600" height="400" loading="lazy" alt="At the Women in Power photo wall, PPCC 2026 luncheon. Photo 24."></a><span class="gal-n" aria-hidden="true">24</span></li>
+      <li id="p25"><a href="f/025.jpg" data-n="25" data-credit="Akash Maru Photography"><img src="t/025.jpg" width="400" height="600" loading="lazy" alt="At the Women in Power photo wall, PPCC 2026 luncheon. Photo 25."></a><span class="gal-n" aria-hidden="true">25</span></li>
+      <li id="p26"><a href="f/026.jpg" data-n="26" data-credit="Akash Maru Photography"><img src="t/026.jpg" width="400" height="600" loading="lazy" alt="At the Women in Power photo wall, PPCC 2026 luncheon. Photo 26."></a><span class="gal-n" aria-hidden="true">26</span></li>
+      <li id="p27"><a href="f/027.jpg" data-n="27" data-credit="Akash Maru Photography"><img src="t/027.jpg" width="600" height="400" loading="lazy" alt="At the Women in Power photo wall, PPCC 2026 luncheon. Photo 27."></a><span class="gal-n" aria-hidden="true">27</span></li>
+      <li id="p28"><a href="f/028.jpg" data-n="28" data-credit="Akash Maru Photography"><img src="t/028.jpg" width="600" height="400" loading="lazy" alt="At the Women in Power photo wall, PPCC 2026 luncheon. Photo 28."></a><span class="gal-n" aria-hidden="true">28</span></li>
+      <li id="p29"><a href="f/029.jpg" data-n="29" data-credit="Akash Maru Photography"><img src="t/029.jpg" width="600" height="400" loading="lazy" alt="At the Women in Power photo wall, PPCC 2026 luncheon. Photo 29."></a><span class="gal-n" aria-hidden="true">29</span></li>
+      <li id="p30"><a href="f/030.jpg" data-n="30" data-credit="Akash Maru Photography"><img src="t/030.jpg" width="400" height="600" loading="lazy" alt="At the Women in Power photo wall, PPCC 2026 luncheon. Photo 30."></a><span class="gal-n" aria-hidden="true">30</span></li>
+      <li id="p31"><a href="f/031.jpg" data-n="31" data-credit="Akash Maru Photography"><img src="t/031.jpg" width="400" height="600" loading="lazy" alt="At the Women in Power photo wall, PPCC 2026 luncheon. Photo 31."></a><span class="gal-n" aria-hidden="true">31</span></li>
+      <li id="p32"><a href="f/032.jpg" data-n="32" data-credit="Akash Maru Photography"><img src="t/032.jpg" width="400" height="600" loading="lazy" alt="At the Women in Power photo wall, PPCC 2026 luncheon. Photo 32."></a><span class="gal-n" aria-hidden="true">32</span></li>
+      <li id="p33"><a href="f/033.jpg" data-n="33" data-credit="Akash Maru Photography"><img src="t/033.jpg" width="400" height="600" loading="lazy" alt="At the Women in Power photo wall, PPCC 2026 luncheon. Photo 33."></a><span class="gal-n" aria-hidden="true">33</span></li>
+      <li id="p34"><a href="f/034.jpg" data-n="34" data-credit="Akash Maru Photography"><img src="t/034.jpg" width="600" height="400" loading="lazy" alt="At the Women in Power photo wall, PPCC 2026 luncheon. Photo 34."></a><span class="gal-n" aria-hidden="true">34</span></li>
+      <li id="p35"><a href="f/035.jpg" data-n="35" data-credit="Akash Maru Photography"><img src="t/035.jpg" width="400" height="600" loading="lazy" alt="At the Women in Power photo wall, PPCC 2026 luncheon. Photo 35."></a><span class="gal-n" aria-hidden="true">35</span></li>
+      <li id="p36"><a href="f/036.jpg" data-n="36" data-credit="Akash Maru Photography"><img src="t/036.jpg" width="400" height="600" loading="lazy" alt="At the Women in Power photo wall, PPCC 2026 luncheon. Photo 36."></a><span class="gal-n" aria-hidden="true">36</span></li>
+      <li id="p37"><a href="f/037.jpg" data-n="37" data-credit="Akash Maru Photography"><img src="t/037.jpg" width="400" height="600" loading="lazy" alt="At the Women in Power photo wall, PPCC 2026 luncheon. Photo 37."></a><span class="gal-n" aria-hidden="true">37</span></li>
+      <li id="p38"><a href="f/038.jpg" data-n="38" data-credit="Akash Maru Photography"><img src="t/038.jpg" width="400" height="600" loading="lazy" alt="At the Women in Power photo wall, PPCC 2026 luncheon. Photo 38."></a><span class="gal-n" aria-hidden="true">38</span></li>
+      <li id="p39"><a href="f/039.jpg" data-n="39" data-credit="Akash Maru Photography"><img src="t/039.jpg" width="400" height="600" loading="lazy" alt="At the Women in Power photo wall, PPCC 2026 luncheon. Photo 39."></a><span class="gal-n" aria-hidden="true">39</span></li>
+      <li id="p40"><a href="f/040.jpg" data-n="40" data-credit="Akash Maru Photography"><img src="t/040.jpg" width="400" height="600" loading="lazy" alt="At the Women in Power photo wall, PPCC 2026 luncheon. Photo 40."></a><span class="gal-n" aria-hidden="true">40</span></li>
+      <li id="p41"><a href="f/041.jpg" data-n="41" data-credit="Akash Maru Photography"><img src="t/041.jpg" width="400" height="600" loading="lazy" alt="At the Women in Power photo wall, PPCC 2026 luncheon. Photo 41."></a><span class="gal-n" aria-hidden="true">41</span></li>
+      <li id="p42"><a href="f/042.jpg" data-n="42" data-credit="Akash Maru Photography"><img src="t/042.jpg" width="400" height="600" loading="lazy" alt="At the Women in Power photo wall, PPCC 2026 luncheon. Photo 42."></a><span class="gal-n" aria-hidden="true">42</span></li>
+      <li id="p43"><a href="f/043.jpg" data-n="43" data-credit="Akash Maru Photography"><img src="t/043.jpg" width="600" height="400" loading="lazy" alt="At the Women in Power photo wall, PPCC 2026 luncheon. Photo 43."></a><span class="gal-n" aria-hidden="true">43</span></li>
+      <li id="p44"><a href="f/044.jpg" data-n="44" data-credit="Akash Maru Photography"><img src="t/044.jpg" width="400" height="600" loading="lazy" alt="At the Women in Power photo wall, PPCC 2026 luncheon. Photo 44."></a><span class="gal-n" aria-hidden="true">44</span></li>
+      <li id="p45"><a href="f/045.jpg" data-n="45" data-credit="Akash Maru Photography"><img src="t/045.jpg" width="400" height="600" loading="lazy" alt="At the Women in Power photo wall, PPCC 2026 luncheon. Photo 45."></a><span class="gal-n" aria-hidden="true">45</span></li>
+      <li id="p46"><a href="f/046.jpg" data-n="46" data-credit="Akash Maru Photography"><img src="t/046.jpg" width="400" height="600" loading="lazy" alt="At the Women in Power photo wall, PPCC 2026 luncheon. Photo 46."></a><span class="gal-n" aria-hidden="true">46</span></li>
+      <li id="p47"><a href="f/047.jpg" data-n="47" data-credit="Akash Maru Photography"><img src="t/047.jpg" width="400" height="600" loading="lazy" alt="At the Women in Power photo wall, PPCC 2026 luncheon. Photo 47."></a><span class="gal-n" aria-hidden="true">47</span></li>
+      <li id="p48"><a href="f/048.jpg" data-n="48" data-credit="Akash Maru Photography"><img src="t/048.jpg" width="400" height="600" loading="lazy" alt="At the Women in Power photo wall, PPCC 2026 luncheon. Photo 48."></a><span class="gal-n" aria-hidden="true">48</span></li>
+      <li id="p49"><a href="f/049.jpg" data-n="49" data-credit="Akash Maru Photography"><img src="t/049.jpg" width="400" height="600" loading="lazy" alt="At the Women in Power photo wall, PPCC 2026 luncheon. Photo 49."></a><span class="gal-n" aria-hidden="true">49</span></li>
+      <li id="p50"><a href="f/050.jpg" data-n="50" data-credit="Akash Maru Photography"><img src="t/050.jpg" width="400" height="600" loading="lazy" alt="At the Women in Power photo wall, PPCC 2026 luncheon. Photo 50."></a><span class="gal-n" aria-hidden="true">50</span></li>
+      <li id="p51"><a href="f/051.jpg" data-n="51" data-credit="Akash Maru Photography"><img src="t/051.jpg" width="400" height="600" loading="lazy" alt="At the Women in Power photo wall, PPCC 2026 luncheon. Photo 51."></a><span class="gal-n" aria-hidden="true">51</span></li>
+      <li id="p52"><a href="f/052.jpg" data-n="52" data-credit="Akash Maru Photography"><img src="t/052.jpg" width="400" height="600" loading="lazy" alt="At the Women in Power photo wall, PPCC 2026 luncheon. Photo 52."></a><span class="gal-n" aria-hidden="true">52</span></li>
+      <li id="p53"><a href="f/053.jpg" data-n="53" data-credit="Akash Maru Photography"><img src="t/053.jpg" width="400" height="600" loading="lazy" alt="At the Women in Power photo wall, PPCC 2026 luncheon. Photo 53."></a><span class="gal-n" aria-hidden="true">53</span></li>
+      <li id="p54"><a href="f/054.jpg" data-n="54" data-credit="Akash Maru Photography"><img src="t/054.jpg" width="600" height="400" loading="lazy" alt="At the Women in Power photo wall, PPCC 2026 luncheon. Photo 54."></a><span class="gal-n" aria-hidden="true">54</span></li>
+      <li id="p55"><a href="f/055.jpg" data-n="55" data-credit="Akash Maru Photography"><img src="t/055.jpg" width="456" height="600" loading="lazy" alt="At the Women in Power photo wall, PPCC 2026 luncheon. Photo 55."></a><span class="gal-n" aria-hidden="true">55</span></li>
+      <li id="p56"><a href="f/056.jpg" data-n="56" data-credit="Akash Maru Photography"><img src="t/056.jpg" width="400" height="600" loading="lazy" alt="At the Women in Power photo wall, PPCC 2026 luncheon. Photo 56."></a><span class="gal-n" aria-hidden="true">56</span></li>
+      <li id="p57"><a href="f/057.jpg" data-n="57" data-credit="Akash Maru Photography"><img src="t/057.jpg" width="400" height="600" loading="lazy" alt="At the Women in Power photo wall, PPCC 2026 luncheon. Photo 57."></a><span class="gal-n" aria-hidden="true">57</span></li>
+      <li id="p58"><a href="f/058.jpg" data-n="58" data-credit="Akash Maru Photography"><img src="t/058.jpg" width="400" height="600" loading="lazy" alt="At the Women in Power photo wall, PPCC 2026 luncheon. Photo 58."></a><span class="gal-n" aria-hidden="true">58</span></li>
+      <li id="p59"><a href="f/059.jpg" data-n="59" data-credit="Akash Maru Photography"><img src="t/059.jpg" width="400" height="600" loading="lazy" alt="At the Women in Power photo wall, PPCC 2026 luncheon. Photo 59."></a><span class="gal-n" aria-hidden="true">59</span></li>
+      <li id="p60"><a href="f/060.jpg" data-n="60" data-credit="Akash Maru Photography"><img src="t/060.jpg" width="400" height="600" loading="lazy" alt="At the Women in Power photo wall, PPCC 2026 luncheon. Photo 60."></a><span class="gal-n" aria-hidden="true">60</span></li>
+      <li id="p61"><a href="f/061.jpg" data-n="61" data-credit="Akash Maru Photography"><img src="t/061.jpg" width="400" height="600" loading="lazy" alt="At the Women in Power photo wall, PPCC 2026 luncheon. Photo 61."></a><span class="gal-n" aria-hidden="true">61</span></li>
+      <li id="p62"><a href="f/062.jpg" data-n="62" data-credit="Akash Maru Photography"><img src="t/062.jpg" width="400" height="600" loading="lazy" alt="At the Women in Power photo wall, PPCC 2026 luncheon. Photo 62."></a><span class="gal-n" aria-hidden="true">62</span></li>
+      <li id="p63"><a href="f/063.jpg" data-n="63" data-credit="Akash Maru Photography"><img src="t/063.jpg" width="400" height="600" loading="lazy" alt="At the Women in Power photo wall, PPCC 2026 luncheon. Photo 63."></a><span class="gal-n" aria-hidden="true">63</span></li>
+      <li id="p64"><a href="f/064.jpg" data-n="64" data-credit="Akash Maru Photography"><img src="t/064.jpg" width="400" height="600" loading="lazy" alt="At the Women in Power photo wall, PPCC 2026 luncheon. Photo 64."></a><span class="gal-n" aria-hidden="true">64</span></li>
+      <li id="p65"><a href="f/065.jpg" data-n="65" data-credit="Akash Maru Photography"><img src="t/065.jpg" width="400" height="600" loading="lazy" alt="At the Women in Power photo wall, PPCC 2026 luncheon. Photo 65."></a><span class="gal-n" aria-hidden="true">65</span></li>
+      <li id="p66"><a href="f/066.jpg" data-n="66" data-credit="Akash Maru Photography"><img src="t/066.jpg" width="400" height="600" loading="lazy" alt="At the Women in Power photo wall, PPCC 2026 luncheon. Photo 66."></a><span class="gal-n" aria-hidden="true">66</span></li>
+      <li id="p67"><a href="f/067.jpg" data-n="67" data-credit="Akash Maru Photography"><img src="t/067.jpg" width="400" height="600" loading="lazy" alt="At the Women in Power photo wall, PPCC 2026 luncheon. Photo 67."></a><span class="gal-n" aria-hidden="true">67</span></li>
+      <li id="p68"><a href="f/068.jpg" data-n="68" data-credit="Akash Maru Photography"><img src="t/068.jpg" width="400" height="600" loading="lazy" alt="At the Women in Power photo wall, PPCC 2026 luncheon. Photo 68."></a><span class="gal-n" aria-hidden="true">68</span></li>
+      <li id="p69"><a href="f/069.jpg" data-n="69" data-credit="Akash Maru Photography"><img src="t/069.jpg" width="400" height="600" loading="lazy" alt="At the Women in Power photo wall, PPCC 2026 luncheon. Photo 69."></a><span class="gal-n" aria-hidden="true">69</span></li>
+      <li id="p70"><a href="f/070.jpg" data-n="70" data-credit="Akash Maru Photography"><img src="t/070.jpg" width="400" height="600" loading="lazy" alt="At the Women in Power photo wall, PPCC 2026 luncheon. Photo 70."></a><span class="gal-n" aria-hidden="true">70</span></li>
+      <li id="p71"><a href="f/071.jpg" data-n="71" data-credit="Akash Maru Photography"><img src="t/071.jpg" width="400" height="600" loading="lazy" alt="At the Women in Power photo wall, PPCC 2026 luncheon. Photo 71."></a><span class="gal-n" aria-hidden="true">71</span></li>
+      <li id="p72"><a href="f/072.jpg" data-n="72" data-credit="Akash Maru Photography"><img src="t/072.jpg" width="400" height="600" loading="lazy" alt="At the Women in Power photo wall, PPCC 2026 luncheon. Photo 72."></a><span class="gal-n" aria-hidden="true">72</span></li>
+      <li id="p73"><a href="f/073.jpg" data-n="73" data-credit="Akash Maru Photography"><img src="t/073.jpg" width="400" height="600" loading="lazy" alt="At the Women in Power photo wall, PPCC 2026 luncheon. Photo 73."></a><span class="gal-n" aria-hidden="true">73</span></li>
+      <li id="p74"><a href="f/074.jpg" data-n="74" data-credit="Akash Maru Photography"><img src="t/074.jpg" width="400" height="600" loading="lazy" alt="At the Women in Power photo wall, PPCC 2026 luncheon. Photo 74."></a><span class="gal-n" aria-hidden="true">74</span></li>
+      <li id="p75"><a href="f/075.jpg" data-n="75" data-credit="Akash Maru Photography"><img src="t/075.jpg" width="400" height="600" loading="lazy" alt="At the Women in Power photo wall, PPCC 2026 luncheon. Photo 75."></a><span class="gal-n" aria-hidden="true">75</span></li>
+      <li id="p76"><a href="f/076.jpg" data-n="76" data-credit="Akash Maru Photography"><img src="t/076.jpg" width="400" height="600" loading="lazy" alt="At the Women in Power photo wall, PPCC 2026 luncheon. Photo 76."></a><span class="gal-n" aria-hidden="true">76</span></li>
+      <li id="p77"><a href="f/077.jpg" data-n="77" data-credit="Akash Maru Photography"><img src="t/077.jpg" width="400" height="600" loading="lazy" alt="At the Women in Power photo wall, PPCC 2026 luncheon. Photo 77."></a><span class="gal-n" aria-hidden="true">77</span></li>
+      <li id="p78"><a href="f/078.jpg" data-n="78" data-credit="Akash Maru Photography"><img src="t/078.jpg" width="400" height="600" loading="lazy" alt="At the Women in Power photo wall, PPCC 2026 luncheon. Photo 78."></a><span class="gal-n" aria-hidden="true">78</span></li>
+      <li id="p79"><a href="f/079.jpg" data-n="79" data-credit="Akash Maru Photography"><img src="t/079.jpg" width="400" height="600" loading="lazy" alt="At the Women in Power photo wall, PPCC 2026 luncheon. Photo 79."></a><span class="gal-n" aria-hidden="true">79</span></li>
+      <li id="p80"><a href="f/080.jpg" data-n="80" data-credit="Akash Maru Photography"><img src="t/080.jpg" width="400" height="600" loading="lazy" alt="At the Women in Power photo wall, PPCC 2026 luncheon. Photo 80."></a><span class="gal-n" aria-hidden="true">80</span></li>
+      <li id="p81"><a href="f/081.jpg" data-n="81" data-credit="Akash Maru Photography"><img src="t/081.jpg" width="400" height="600" loading="lazy" alt="At the Women in Power photo wall, PPCC 2026 luncheon. Photo 81."></a><span class="gal-n" aria-hidden="true">81</span></li>
+      <li id="p82"><a href="f/082.jpg" data-n="82" data-credit="Akash Maru Photography"><img src="t/082.jpg" width="400" height="600" loading="lazy" alt="At the Women in Power photo wall, PPCC 2026 luncheon. Photo 82."></a><span class="gal-n" aria-hidden="true">82</span></li>
+      <li id="p83"><a href="f/083.jpg" data-n="83" data-credit="Akash Maru Photography"><img src="t/083.jpg" width="400" height="600" loading="lazy" alt="At the Women in Power photo wall, PPCC 2026 luncheon. Photo 83."></a><span class="gal-n" aria-hidden="true">83</span></li>
+      <li id="p84"><a href="f/084.jpg" data-n="84" data-credit="Akash Maru Photography"><img src="t/084.jpg" width="400" height="600" loading="lazy" alt="At the Women in Power photo wall, PPCC 2026 luncheon. Photo 84."></a><span class="gal-n" aria-hidden="true">84</span></li>
+      <li id="p85"><a href="f/085.jpg" data-n="85" data-credit="Akash Maru Photography"><img src="t/085.jpg" width="400" height="600" loading="lazy" alt="At the Women in Power photo wall, PPCC 2026 luncheon. Photo 85."></a><span class="gal-n" aria-hidden="true">85</span></li>
+      <li id="p86"><a href="f/086.jpg" data-n="86" data-credit="Akash Maru Photography"><img src="t/086.jpg" width="400" height="600" loading="lazy" alt="At the Women in Power photo wall, PPCC 2026 luncheon. Photo 86."></a><span class="gal-n" aria-hidden="true">86</span></li>
+      <li id="p87"><a href="f/087.jpg" data-n="87" data-credit="Akash Maru Photography"><img src="t/087.jpg" width="400" height="600" loading="lazy" alt="At the Women in Power photo wall, PPCC 2026 luncheon. Photo 87."></a><span class="gal-n" aria-hidden="true">87</span></li>
+      <li id="p88"><a href="f/088.jpg" data-n="88" data-credit="Akash Maru Photography"><img src="t/088.jpg" width="600" height="400" loading="lazy" alt="At the Women in Power photo wall, PPCC 2026 luncheon. Photo 88."></a><span class="gal-n" aria-hidden="true">88</span></li>
+      <li id="p89"><a href="f/089.jpg" data-n="89" data-credit="Akash Maru Photography"><img src="t/089.jpg" width="400" height="600" loading="lazy" alt="At the Women in Power photo wall, PPCC 2026 luncheon. Photo 89."></a><span class="gal-n" aria-hidden="true">89</span></li>
+      <li id="p90"><a href="f/090.jpg" data-n="90" data-credit="Akash Maru Photography"><img src="t/090.jpg" width="400" height="600" loading="lazy" alt="At the Women in Power photo wall, PPCC 2026 luncheon. Photo 90."></a><span class="gal-n" aria-hidden="true">90</span></li>
+      <li id="p91"><a href="f/091.jpg" data-n="91" data-credit="Akash Maru Photography"><img src="t/091.jpg" width="400" height="600" loading="lazy" alt="At the Women in Power photo wall, PPCC 2026 luncheon. Photo 91."></a><span class="gal-n" aria-hidden="true">91</span></li>
+      <li id="p92"><a href="f/092.jpg" data-n="92" data-credit="Akash Maru Photography"><img src="t/092.jpg" width="400" height="600" loading="lazy" alt="At the Women in Power photo wall, PPCC 2026 luncheon. Photo 92."></a><span class="gal-n" aria-hidden="true">92</span></li>
+      <li id="p93"><a href="f/093.jpg" data-n="93" data-credit="Akash Maru Photography"><img src="t/093.jpg" width="400" height="600" loading="lazy" alt="At the Women in Power photo wall, PPCC 2026 luncheon. Photo 93."></a><span class="gal-n" aria-hidden="true">93</span></li>
+      <li id="p94"><a href="f/094.jpg" data-n="94" data-credit="Akash Maru Photography"><img src="t/094.jpg" width="600" height="400" loading="lazy" alt="At the Women in Power photo wall, PPCC 2026 luncheon. Photo 94."></a><span class="gal-n" aria-hidden="true">94</span></li>
+      <li id="p95"><a href="f/095.jpg" data-n="95" data-credit="Akash Maru Photography"><img src="t/095.jpg" width="455" height="600" loading="lazy" alt="At the Women in Power photo wall, PPCC 2026 luncheon. Photo 95."></a><span class="gal-n" aria-hidden="true">95</span></li>
+      <li id="p96"><a href="f/096.jpg" data-n="96" data-credit="Akash Maru Photography"><img src="t/096.jpg" width="600" height="400" loading="lazy" alt="At the Women in Power photo wall, PPCC 2026 luncheon. Photo 96."></a><span class="gal-n" aria-hidden="true">96</span></li>
+      <li id="p97"><a href="f/097.jpg" data-n="97" data-credit="Akash Maru Photography"><img src="t/097.jpg" width="400" height="600" loading="lazy" alt="At the Women in Power photo wall, PPCC 2026 luncheon. Photo 97."></a><span class="gal-n" aria-hidden="true">97</span></li>
+      <li id="p98"><a href="f/098.jpg" data-n="98" data-credit="Akash Maru Photography"><img src="t/098.jpg" width="400" height="600" loading="lazy" alt="At the Women in Power photo wall, PPCC 2026 luncheon. Photo 98."></a><span class="gal-n" aria-hidden="true">98</span></li>
+      <li id="p99"><a href="f/099.jpg" data-n="99" data-credit="Akash Maru Photography"><img src="t/099.jpg" width="400" height="600" loading="lazy" alt="At the Women in Power photo wall, PPCC 2026 luncheon. Photo 99."></a><span class="gal-n" aria-hidden="true">99</span></li>
+      <li id="p100"><a href="f/100.jpg" data-n="100" data-credit="Akash Maru Photography"><img src="t/100.jpg" width="600" height="400" loading="lazy" alt="At the Women in Power photo wall, PPCC 2026 luncheon. Photo 100."></a><span class="gal-n" aria-hidden="true">100</span></li>
+      <li id="p101"><a href="f/101.jpg" data-n="101" data-credit="Akash Maru Photography"><img src="t/101.jpg" width="600" height="400" loading="lazy" alt="At the Women in Power photo wall, PPCC 2026 luncheon. Photo 101."></a><span class="gal-n" aria-hidden="true">101</span></li>
+      <li id="p102"><a href="f/102.jpg" data-n="102" data-credit="Akash Maru Photography"><img src="t/102.jpg" width="400" height="600" loading="lazy" alt="At the Women in Power photo wall, PPCC 2026 luncheon. Photo 102."></a><span class="gal-n" aria-hidden="true">102</span></li>
+      <li id="p103"><a href="f/103.jpg" data-n="103" data-credit="Akash Maru Photography"><img src="t/103.jpg" width="400" height="600" loading="lazy" alt="At the Women in Power photo wall, PPCC 2026 luncheon. Photo 103."></a><span class="gal-n" aria-hidden="true">103</span></li>
+      <li id="p104"><a href="f/104.jpg" data-n="104" data-credit="Akash Maru Photography"><img src="t/104.jpg" width="400" height="600" loading="lazy" alt="At the Women in Power photo wall, PPCC 2026 luncheon. Photo 104."></a><span class="gal-n" aria-hidden="true">104</span></li>
+      <li id="p105"><a href="f/105.jpg" data-n="105" data-credit="Akash Maru Photography"><img src="t/105.jpg" width="400" height="600" loading="lazy" alt="At the Women in Power photo wall, PPCC 2026 luncheon. Photo 105."></a><span class="gal-n" aria-hidden="true">105</span></li>
+      <li id="p106"><a href="f/106.jpg" data-n="106" data-credit="Akash Maru Photography"><img src="t/106.jpg" width="400" height="600" loading="lazy" alt="At the Women in Power photo wall, PPCC 2026 luncheon. Photo 106."></a><span class="gal-n" aria-hidden="true">106</span></li>
+      <li id="p107"><a href="f/107.jpg" data-n="107" data-credit="Akash Maru Photography"><img src="t/107.jpg" width="400" height="600" loading="lazy" alt="At the Women in Power photo wall, PPCC 2026 luncheon. Photo 107."></a><span class="gal-n" aria-hidden="true">107</span></li>
+      <li id="p108"><a href="f/108.jpg" data-n="108" data-credit="Akash Maru Photography"><img src="t/108.jpg" width="400" height="600" loading="lazy" alt="At the Women in Power photo wall, PPCC 2026 luncheon. Photo 108."></a><span class="gal-n" aria-hidden="true">108</span></li>
+      <li id="p109"><a href="f/109.jpg" data-n="109" data-credit="Akash Maru Photography"><img src="t/109.jpg" width="400" height="600" loading="lazy" alt="At the Women in Power photo wall, PPCC 2026 luncheon. Photo 109."></a><span class="gal-n" aria-hidden="true">109</span></li>
+      <li id="p110"><a href="f/110.jpg" data-n="110" data-credit="Akash Maru Photography"><img src="t/110.jpg" width="400" height="600" loading="lazy" alt="At the Women in Power photo wall, PPCC 2026 luncheon. Photo 110."></a><span class="gal-n" aria-hidden="true">110</span></li>
+      <li id="p111"><a href="f/111.jpg" data-n="111" data-credit="Akash Maru Photography"><img src="t/111.jpg" width="400" height="600" loading="lazy" alt="At the Women in Power photo wall, PPCC 2026 luncheon. Photo 111."></a><span class="gal-n" aria-hidden="true">111</span></li>
+      <li id="p112"><a href="f/112.jpg" data-n="112" data-credit="Akash Maru Photography"><img src="t/112.jpg" width="400" height="600" loading="lazy" alt="At the Women in Power photo wall, PPCC 2026 luncheon. Photo 112."></a><span class="gal-n" aria-hidden="true">112</span></li>
+      <li id="p113"><a href="f/113.jpg" data-n="113" data-credit="Akash Maru Photography"><img src="t/113.jpg" width="400" height="600" loading="lazy" alt="At the Women in Power photo wall, PPCC 2026 luncheon. Photo 113."></a><span class="gal-n" aria-hidden="true">113</span></li>
+      <li id="p114"><a href="f/114.jpg" data-n="114" data-credit="Akash Maru Photography"><img src="t/114.jpg" width="400" height="600" loading="lazy" alt="At the Women in Power photo wall, PPCC 2026 luncheon. Photo 114."></a><span class="gal-n" aria-hidden="true">114</span></li>
+      <li id="p115"><a href="f/115.jpg" data-n="115" data-credit="Akash Maru Photography"><img src="t/115.jpg" width="400" height="600" loading="lazy" alt="At the Women in Power photo wall, PPCC 2026 luncheon. Photo 115."></a><span class="gal-n" aria-hidden="true">115</span></li>
+      <li id="p116"><a href="f/116.jpg" data-n="116" data-credit="Akash Maru Photography"><img src="t/116.jpg" width="400" height="600" loading="lazy" alt="At the Women in Power photo wall, PPCC 2026 luncheon. Photo 116."></a><span class="gal-n" aria-hidden="true">116</span></li>
+      <li id="p117"><a href="f/117.jpg" data-n="117" data-credit="Akash Maru Photography"><img src="t/117.jpg" width="400" height="600" loading="lazy" alt="At the Women in Power photo wall, PPCC 2026 luncheon. Photo 117."></a><span class="gal-n" aria-hidden="true">117</span></li>
+      <li id="p118"><a href="f/118.jpg" data-n="118" data-credit="Akash Maru Photography"><img src="t/118.jpg" width="400" height="600" loading="lazy" alt="At the Women in Power photo wall, PPCC 2026 luncheon. Photo 118."></a><span class="gal-n" aria-hidden="true">118</span></li>
+      <li id="p119"><a href="f/119.jpg" data-n="119" data-credit="Akash Maru Photography"><img src="t/119.jpg" width="400" height="600" loading="lazy" alt="At the Women in Power photo wall, PPCC 2026 luncheon. Photo 119."></a><span class="gal-n" aria-hidden="true">119</span></li>
+      <li id="p120"><a href="f/120.jpg" data-n="120" data-credit="Akash Maru Photography"><img src="t/120.jpg" width="400" height="600" loading="lazy" alt="At the Women in Power photo wall, PPCC 2026 luncheon. Photo 120."></a><span class="gal-n" aria-hidden="true">120</span></li>
+      <li id="p121"><a href="f/121.jpg" data-n="121" data-credit="Akash Maru Photography"><img src="t/121.jpg" width="400" height="600" loading="lazy" alt="At the Women in Power photo wall, PPCC 2026 luncheon. Photo 121."></a><span class="gal-n" aria-hidden="true">121</span></li>
+      <li id="p122"><a href="f/122.jpg" data-n="122" data-credit="Akash Maru Photography"><img src="t/122.jpg" width="400" height="600" loading="lazy" alt="At the Women in Power photo wall, PPCC 2026 luncheon. Photo 122."></a><span class="gal-n" aria-hidden="true">122</span></li>
+      <li id="p123"><a href="f/123.jpg" data-n="123" data-credit="Akash Maru Photography"><img src="t/123.jpg" width="400" height="600" loading="lazy" alt="At the Women in Power photo wall, PPCC 2026 luncheon. Photo 123."></a><span class="gal-n" aria-hidden="true">123</span></li>
+      <li id="p124"><a href="f/124.jpg" data-n="124" data-credit="Akash Maru Photography"><img src="t/124.jpg" width="400" height="600" loading="lazy" alt="At the Women in Power photo wall, PPCC 2026 luncheon. Photo 124."></a><span class="gal-n" aria-hidden="true">124</span></li>
+      <li id="p125"><a href="f/125.jpg" data-n="125" data-credit="Akash Maru Photography"><img src="t/125.jpg" width="400" height="600" loading="lazy" alt="At the Women in Power photo wall, PPCC 2026 luncheon. Photo 125."></a><span class="gal-n" aria-hidden="true">125</span></li>
+      <li id="p126"><a href="f/126.jpg" data-n="126" data-credit="Akash Maru Photography"><img src="t/126.jpg" width="400" height="600" loading="lazy" alt="At the Women in Power photo wall, PPCC 2026 luncheon. Photo 126."></a><span class="gal-n" aria-hidden="true">126</span></li>
+      <li id="p127"><a href="f/127.jpg" data-n="127" data-credit="Akash Maru Photography"><img src="t/127.jpg" width="400" height="600" loading="lazy" alt="At the Women in Power photo wall, PPCC 2026 luncheon. Photo 127."></a><span class="gal-n" aria-hidden="true">127</span></li>
+      <li id="p128"><a href="f/128.jpg" data-n="128" data-credit="Akash Maru Photography"><img src="t/128.jpg" width="400" height="600" loading="lazy" alt="At the Women in Power photo wall, PPCC 2026 luncheon. Photo 128."></a><span class="gal-n" aria-hidden="true">128</span></li>
+      <li id="p129"><a href="f/129.jpg" data-n="129" data-credit="Akash Maru Photography"><img src="t/129.jpg" width="400" height="600" loading="lazy" alt="At the Women in Power photo wall, PPCC 2026 luncheon. Photo 129."></a><span class="gal-n" aria-hidden="true">129</span></li>
+      <li id="p130"><a href="f/130.jpg" data-n="130" data-credit="Akash Maru Photography"><img src="t/130.jpg" width="400" height="600" loading="lazy" alt="At the Women in Power photo wall, PPCC 2026 luncheon. Photo 130."></a><span class="gal-n" aria-hidden="true">130</span></li>
+      <li id="p131"><a href="f/131.jpg" data-n="131" data-credit="Akash Maru Photography"><img src="t/131.jpg" width="400" height="600" loading="lazy" alt="At the Women in Power photo wall, PPCC 2026 luncheon. Photo 131."></a><span class="gal-n" aria-hidden="true">131</span></li>
+      <li id="p132"><a href="f/132.jpg" data-n="132" data-credit="Akash Maru Photography"><img src="t/132.jpg" width="400" height="600" loading="lazy" alt="At the Women in Power photo wall, PPCC 2026 luncheon. Photo 132."></a><span class="gal-n" aria-hidden="true">132</span></li>
+      <li id="p133"><a href="f/133.jpg" data-n="133" data-credit="Akash Maru Photography"><img src="t/133.jpg" width="400" height="600" loading="lazy" alt="At the Women in Power photo wall, PPCC 2026 luncheon. Photo 133."></a><span class="gal-n" aria-hidden="true">133</span></li>
+      <li id="p134"><a href="f/134.jpg" data-n="134" data-credit="Akash Maru Photography"><img src="t/134.jpg" width="400" height="600" loading="lazy" alt="At the Women in Power photo wall, PPCC 2026 luncheon. Photo 134."></a><span class="gal-n" aria-hidden="true">134</span></li>
+      <li id="p135"><a href="f/135.jpg" data-n="135" data-credit="Akash Maru Photography"><img src="t/135.jpg" width="400" height="600" loading="lazy" alt="At the Women in Power photo wall, PPCC 2026 luncheon. Photo 135."></a><span class="gal-n" aria-hidden="true">135</span></li>
+      <li id="p136"><a href="f/136.jpg" data-n="136" data-credit="Akash Maru Photography"><img src="t/136.jpg" width="400" height="600" loading="lazy" alt="At the Women in Power photo wall, PPCC 2026 luncheon. Photo 136."></a><span class="gal-n" aria-hidden="true">136</span></li>
+      <li id="p137"><a href="f/137.jpg" data-n="137" data-credit="Akash Maru Photography"><img src="t/137.jpg" width="400" height="600" loading="lazy" alt="At the Women in Power photo wall, PPCC 2026 luncheon. Photo 137."></a><span class="gal-n" aria-hidden="true">137</span></li>
+      <li id="p138"><a href="f/138.jpg" data-n="138" data-credit="Akash Maru Photography"><img src="t/138.jpg" width="600" height="400" loading="lazy" alt="At the Women in Power photo wall, PPCC 2026 luncheon. Photo 138."></a><span class="gal-n" aria-hidden="true">138</span></li>
+      <li id="p139"><a href="f/139.jpg" data-n="139" data-credit="Akash Maru Photography"><img src="t/139.jpg" width="412" height="600" loading="lazy" alt="At the Women in Power photo wall, PPCC 2026 luncheon. Photo 139."></a><span class="gal-n" aria-hidden="true">139</span></li>
+      <li id="p140"><a href="f/140.jpg" data-n="140" data-credit="Akash Maru Photography"><img src="t/140.jpg" width="400" height="600" loading="lazy" alt="At the Women in Power photo wall, PPCC 2026 luncheon. Photo 140."></a><span class="gal-n" aria-hidden="true">140</span></li>
+      <li id="p141"><a href="f/141.jpg" data-n="141" data-credit="Akash Maru Photography"><img src="t/141.jpg" width="400" height="600" loading="lazy" alt="At the Women in Power photo wall, PPCC 2026 luncheon. Photo 141."></a><span class="gal-n" aria-hidden="true">141</span></li>
+      <li id="p142"><a href="f/142.jpg" data-n="142" data-credit="Akash Maru Photography"><img src="t/142.jpg" width="400" height="600" loading="lazy" alt="At the Women in Power photo wall, PPCC 2026 luncheon. Photo 142."></a><span class="gal-n" aria-hidden="true">142</span></li>
+      <li id="p143"><a href="f/143.jpg" data-n="143" data-credit="Akash Maru Photography"><img src="t/143.jpg" width="400" height="600" loading="lazy" alt="At the Women in Power photo wall, PPCC 2026 luncheon. Photo 143."></a><span class="gal-n" aria-hidden="true">143</span></li>
+      <li id="p144"><a href="f/144.jpg" data-n="144" data-credit="Akash Maru Photography"><img src="t/144.jpg" width="400" height="600" loading="lazy" alt="At the Women in Power photo wall, PPCC 2026 luncheon. Photo 144."></a><span class="gal-n" aria-hidden="true">144</span></li>
+      <li id="p145"><a href="f/145.jpg" data-n="145" data-credit="Akash Maru Photography"><img src="t/145.jpg" width="400" height="600" loading="lazy" alt="At the Women in Power photo wall, PPCC 2026 luncheon. Photo 145."></a><span class="gal-n" aria-hidden="true">145</span></li>
+      <li id="p146"><a href="f/146.jpg" data-n="146" data-credit="Akash Maru Photography"><img src="t/146.jpg" width="400" height="600" loading="lazy" alt="At the Women in Power photo wall, PPCC 2026 luncheon. Photo 146."></a><span class="gal-n" aria-hidden="true">146</span></li>
+      <li id="p147"><a href="f/147.jpg" data-n="147"><img src="t/147.jpg" width="450" height="600" loading="lazy" alt="At the Women in Power photo wall, PPCC 2026 luncheon. Photo 147."></a><span class="gal-n" aria-hidden="true">147</span></li>
+    </ul>
+  </section>
+  <section class="gal-group" id="luncheon" data-group="luncheon" aria-labelledby="h-luncheon">
+    <h2 id="h-luncheon">The luncheon <span class="gal-count">19 photos</span></h2>
+    <ul class="gal">
+      <li id="p148"><a href="f/148.jpg" data-n="148" data-credit="Akash Maru Photography"><img src="t/148.jpg" width="600" height="400" loading="lazy" alt="The Women in Power Networking Luncheon, PPCC 2026. Photo 148."></a><span class="gal-n" aria-hidden="true">148</span></li>
+      <li id="p149"><a href="f/149.jpg" data-n="149" data-credit="Akash Maru Photography"><img src="t/149.jpg" width="600" height="400" loading="lazy" alt="The Women in Power Networking Luncheon, PPCC 2026. Photo 149."></a><span class="gal-n" aria-hidden="true">149</span></li>
+      <li id="p150"><a href="f/150.jpg" data-n="150" data-credit="Akash Maru Photography"><img src="t/150.jpg" width="600" height="400" loading="lazy" alt="The Women in Power Networking Luncheon, PPCC 2026. Photo 150."></a><span class="gal-n" aria-hidden="true">150</span></li>
+      <li id="p151"><a href="f/151.jpg" data-n="151" data-credit="Akash Maru Photography"><img src="t/151.jpg" width="600" height="400" loading="lazy" alt="The Women in Power Networking Luncheon, PPCC 2026. Photo 151."></a><span class="gal-n" aria-hidden="true">151</span></li>
+      <li id="p152"><a href="f/152.jpg" data-n="152" data-credit="Akash Maru Photography"><img src="t/152.jpg" width="600" height="400" loading="lazy" alt="The Women in Power Networking Luncheon, PPCC 2026. Photo 152."></a><span class="gal-n" aria-hidden="true">152</span></li>
+      <li id="p153"><a href="f/153.jpg" data-n="153" data-credit="Akash Maru Photography"><img src="t/153.jpg" width="600" height="400" loading="lazy" alt="The Women in Power Networking Luncheon, PPCC 2026. Photo 153."></a><span class="gal-n" aria-hidden="true">153</span></li>
+      <li id="p154"><a href="f/154.jpg" data-n="154" data-credit="Akash Maru Photography"><img src="t/154.jpg" width="600" height="400" loading="lazy" alt="The Women in Power Networking Luncheon, PPCC 2026. Photo 154."></a><span class="gal-n" aria-hidden="true">154</span></li>
+      <li id="p155"><a href="f/155.jpg" data-n="155" data-credit="Akash Maru Photography"><img src="t/155.jpg" width="600" height="400" loading="lazy" alt="The Women in Power Networking Luncheon, PPCC 2026. Photo 155."></a><span class="gal-n" aria-hidden="true">155</span></li>
+      <li id="p156"><a href="f/156.jpg" data-n="156" data-credit="Akash Maru Photography"><img src="t/156.jpg" width="600" height="400" loading="lazy" alt="The Women in Power Networking Luncheon, PPCC 2026. Photo 156."></a><span class="gal-n" aria-hidden="true">156</span></li>
+      <li id="p157"><a href="f/157.jpg" data-n="157" data-credit="Akash Maru Photography"><img src="t/157.jpg" width="600" height="400" loading="lazy" alt="The Women in Power Networking Luncheon, PPCC 2026. Photo 157."></a><span class="gal-n" aria-hidden="true">157</span></li>
+      <li id="p158"><a href="f/158.jpg" data-n="158" data-credit="Akash Maru Photography"><img src="t/158.jpg" width="600" height="400" loading="lazy" alt="The Women in Power Networking Luncheon, PPCC 2026. Photo 158."></a><span class="gal-n" aria-hidden="true">158</span></li>
+      <li id="p159"><a href="f/159.jpg" data-n="159" data-credit="Akash Maru Photography"><img src="t/159.jpg" width="600" height="400" loading="lazy" alt="The Women in Power Networking Luncheon, PPCC 2026. Photo 159."></a><span class="gal-n" aria-hidden="true">159</span></li>
+      <li id="p160"><a href="f/160.jpg" data-n="160"><img src="t/160.jpg" width="600" height="450" loading="lazy" alt="The Women in Power Networking Luncheon, PPCC 2026. Photo 160."></a><span class="gal-n" aria-hidden="true">160</span></li>
+      <li id="p161"><a href="f/161.jpg" data-n="161"><img src="t/161.jpg" width="600" height="463" loading="lazy" alt="The Women in Power Networking Luncheon, PPCC 2026. Photo 161."></a><span class="gal-n" aria-hidden="true">161</span></li>
+      <li id="p162"><a href="f/162.jpg" data-n="162"><img src="t/162.jpg" width="600" height="450" loading="lazy" alt="The Women in Power Networking Luncheon, PPCC 2026. Photo 162."></a><span class="gal-n" aria-hidden="true">162</span></li>
+      <li id="p163"><a href="f/163.jpg" data-n="163"><img src="t/163.jpg" width="450" height="600" loading="lazy" alt="The Women in Power Networking Luncheon, PPCC 2026. Photo 163."></a><span class="gal-n" aria-hidden="true">163</span></li>
+      <li id="p164"><a href="f/164.jpg" data-n="164"><img src="t/164.jpg" width="600" height="551" loading="lazy" alt="The Women in Power Networking Luncheon, PPCC 2026. Photo 164."></a><span class="gal-n" aria-hidden="true">164</span></li>
+      <li id="p165"><a href="f/165.jpg" data-n="165"><img src="t/165.jpg" width="600" height="450" loading="lazy" alt="The Women in Power Networking Luncheon, PPCC 2026. Photo 165."></a><span class="gal-n" aria-hidden="true">165</span></li>
+      <li id="p166"><a href="f/166.jpg" data-n="166"><img src="t/166.jpg" width="600" height="450" loading="lazy" alt="The Women in Power Networking Luncheon, PPCC 2026. Photo 166."></a><span class="gal-n" aria-hidden="true">166</span></li>
+    </ul>
+  </section>
+  <section class="gal-group" id="panel" data-group="panel" aria-labelledby="h-panel">
+    <h2 id="h-panel">The panel <span class="gal-count">57 photos</span></h2>
+    <ul class="gal">
+      <li id="p167"><a href="f/167.jpg" data-n="167"><img src="t/167.jpg" width="400" height="600" loading="lazy" alt="The Women in Power panel, PPCC 2026. Photo 167."></a><span class="gal-n" aria-hidden="true">167</span></li>
+      <li id="p168"><a href="f/168.jpg" data-n="168"><img src="t/168.jpg" width="400" height="600" loading="lazy" alt="The Women in Power panel, PPCC 2026. Photo 168."></a><span class="gal-n" aria-hidden="true">168</span></li>
+      <li id="p169"><a href="f/169.jpg" data-n="169"><img src="t/169.jpg" width="400" height="600" loading="lazy" alt="The Women in Power panel, PPCC 2026. Photo 169."></a><span class="gal-n" aria-hidden="true">169</span></li>
+      <li id="p170"><a href="f/170.jpg" data-n="170"><img src="t/170.jpg" width="600" height="400" loading="lazy" alt="The Women in Power panel, PPCC 2026. Photo 170."></a><span class="gal-n" aria-hidden="true">170</span></li>
+      <li id="p171"><a href="f/171.jpg" data-n="171"><img src="t/171.jpg" width="600" height="400" loading="lazy" alt="The Women in Power panel, PPCC 2026. Photo 171."></a><span class="gal-n" aria-hidden="true">171</span></li>
+      <li id="p172"><a href="f/172.jpg" data-n="172"><img src="t/172.jpg" width="600" height="400" loading="lazy" alt="The Women in Power panel, PPCC 2026. Photo 172."></a><span class="gal-n" aria-hidden="true">172</span></li>
+      <li id="p173"><a href="f/173.jpg" data-n="173"><img src="t/173.jpg" width="600" height="400" loading="lazy" alt="The Women in Power panel, PPCC 2026. Photo 173."></a><span class="gal-n" aria-hidden="true">173</span></li>
+      <li id="p174"><a href="f/174.jpg" data-n="174"><img src="t/174.jpg" width="600" height="400" loading="lazy" alt="The Women in Power panel, PPCC 2026. Photo 174."></a><span class="gal-n" aria-hidden="true">174</span></li>
+      <li id="p175"><a href="f/175.jpg" data-n="175"><img src="t/175.jpg" width="600" height="400" loading="lazy" alt="The Women in Power panel, PPCC 2026. Photo 175."></a><span class="gal-n" aria-hidden="true">175</span></li>
+      <li id="p176"><a href="f/176.jpg" data-n="176"><img src="t/176.jpg" width="600" height="400" loading="lazy" alt="The Women in Power panel, PPCC 2026. Photo 176."></a><span class="gal-n" aria-hidden="true">176</span></li>
+      <li id="p177"><a href="f/177.jpg" data-n="177"><img src="t/177.jpg" width="600" height="400" loading="lazy" alt="The Women in Power panel, PPCC 2026. Photo 177."></a><span class="gal-n" aria-hidden="true">177</span></li>
+      <li id="p178"><a href="f/178.jpg" data-n="178"><img src="t/178.jpg" width="600" height="400" loading="lazy" alt="The Women in Power panel, PPCC 2026. Photo 178."></a><span class="gal-n" aria-hidden="true">178</span></li>
+      <li id="p179"><a href="f/179.jpg" data-n="179"><img src="t/179.jpg" width="400" height="600" loading="lazy" alt="The Women in Power panel, PPCC 2026. Photo 179."></a><span class="gal-n" aria-hidden="true">179</span></li>
+      <li id="p180"><a href="f/180.jpg" data-n="180"><img src="t/180.jpg" width="400" height="600" loading="lazy" alt="The Women in Power panel, PPCC 2026. Photo 180."></a><span class="gal-n" aria-hidden="true">180</span></li>
+      <li id="p181"><a href="f/181.jpg" data-n="181"><img src="t/181.jpg" width="400" height="600" loading="lazy" alt="The Women in Power panel, PPCC 2026. Photo 181."></a><span class="gal-n" aria-hidden="true">181</span></li>
+      <li id="p182"><a href="f/182.jpg" data-n="182"><img src="t/182.jpg" width="400" height="600" loading="lazy" alt="The Women in Power panel, PPCC 2026. Photo 182."></a><span class="gal-n" aria-hidden="true">182</span></li>
+      <li id="p183"><a href="f/183.jpg" data-n="183"><img src="t/183.jpg" width="600" height="400" loading="lazy" alt="The Women in Power panel, PPCC 2026. Photo 183."></a><span class="gal-n" aria-hidden="true">183</span></li>
+      <li id="p184"><a href="f/184.jpg" data-n="184"><img src="t/184.jpg" width="400" height="600" loading="lazy" alt="The Women in Power panel, PPCC 2026. Photo 184."></a><span class="gal-n" aria-hidden="true">184</span></li>
+      <li id="p185"><a href="f/185.jpg" data-n="185"><img src="t/185.jpg" width="400" height="600" loading="lazy" alt="The Women in Power panel, PPCC 2026. Photo 185."></a><span class="gal-n" aria-hidden="true">185</span></li>
+      <li id="p186"><a href="f/186.jpg" data-n="186"><img src="t/186.jpg" width="600" height="400" loading="lazy" alt="The Women in Power panel, PPCC 2026. Photo 186."></a><span class="gal-n" aria-hidden="true">186</span></li>
+      <li id="p187"><a href="f/187.jpg" data-n="187"><img src="t/187.jpg" width="600" height="400" loading="lazy" alt="The Women in Power panel, PPCC 2026. Photo 187."></a><span class="gal-n" aria-hidden="true">187</span></li>
+      <li id="p188"><a href="f/188.jpg" data-n="188"><img src="t/188.jpg" width="600" height="400" loading="lazy" alt="The Women in Power panel, PPCC 2026. Photo 188."></a><span class="gal-n" aria-hidden="true">188</span></li>
+      <li id="p189"><a href="f/189.jpg" data-n="189"><img src="t/189.jpg" width="600" height="400" loading="lazy" alt="The Women in Power panel, PPCC 2026. Photo 189."></a><span class="gal-n" aria-hidden="true">189</span></li>
+      <li id="p190"><a href="f/190.jpg" data-n="190"><img src="t/190.jpg" width="600" height="400" loading="lazy" alt="The Women in Power panel, PPCC 2026. Photo 190."></a><span class="gal-n" aria-hidden="true">190</span></li>
+      <li id="p191"><a href="f/191.jpg" data-n="191"><img src="t/191.jpg" width="600" height="400" loading="lazy" alt="The Women in Power panel, PPCC 2026. Photo 191."></a><span class="gal-n" aria-hidden="true">191</span></li>
+      <li id="p192"><a href="f/192.jpg" data-n="192"><img src="t/192.jpg" width="600" height="400" loading="lazy" alt="The Women in Power panel, PPCC 2026. Photo 192."></a><span class="gal-n" aria-hidden="true">192</span></li>
+      <li id="p193"><a href="f/193.jpg" data-n="193"><img src="t/193.jpg" width="600" height="400" loading="lazy" alt="The Women in Power panel, PPCC 2026. Photo 193."></a><span class="gal-n" aria-hidden="true">193</span></li>
+      <li id="p194"><a href="f/194.jpg" data-n="194"><img src="t/194.jpg" width="600" height="400" loading="lazy" alt="The Women in Power panel, PPCC 2026. Photo 194."></a><span class="gal-n" aria-hidden="true">194</span></li>
+      <li id="p195"><a href="f/195.jpg" data-n="195"><img src="t/195.jpg" width="600" height="400" loading="lazy" alt="The Women in Power panel, PPCC 2026. Photo 195."></a><span class="gal-n" aria-hidden="true">195</span></li>
+      <li id="p196"><a href="f/196.jpg" data-n="196"><img src="t/196.jpg" width="400" height="600" loading="lazy" alt="The Women in Power panel, PPCC 2026. Photo 196."></a><span class="gal-n" aria-hidden="true">196</span></li>
+      <li id="p197"><a href="f/197.jpg" data-n="197"><img src="t/197.jpg" width="450" height="600" loading="lazy" alt="The Women in Power panel, PPCC 2026. Photo 197."></a><span class="gal-n" aria-hidden="true">197</span></li>
+      <li id="p198"><a href="f/198.jpg" data-n="198"><img src="t/198.jpg" width="450" height="600" loading="lazy" alt="The Women in Power panel, PPCC 2026. Photo 198."></a><span class="gal-n" aria-hidden="true">198</span></li>
+      <li id="p199"><a href="f/199.jpg" data-n="199"><img src="t/199.jpg" width="600" height="450" loading="lazy" alt="The Women in Power panel, PPCC 2026. Photo 199."></a><span class="gal-n" aria-hidden="true">199</span></li>
+      <li id="p200"><a href="f/200.jpg" data-n="200"><img src="t/200.jpg" width="600" height="450" loading="lazy" alt="The Women in Power panel, PPCC 2026. Photo 200."></a><span class="gal-n" aria-hidden="true">200</span></li>
+      <li id="p201"><a href="f/201.jpg" data-n="201"><img src="t/201.jpg" width="600" height="450" loading="lazy" alt="The Women in Power panel, PPCC 2026. Photo 201."></a><span class="gal-n" aria-hidden="true">201</span></li>
+      <li id="p202"><a href="f/202.jpg" data-n="202"><img src="t/202.jpg" width="450" height="600" loading="lazy" alt="The Women in Power panel, PPCC 2026. Photo 202."></a><span class="gal-n" aria-hidden="true">202</span></li>
+      <li id="p203"><a href="f/203.jpg" data-n="203"><img src="t/203.jpg" width="450" height="600" loading="lazy" alt="The Women in Power panel, PPCC 2026. Photo 203."></a><span class="gal-n" aria-hidden="true">203</span></li>
+      <li id="p204"><a href="f/204.jpg" data-n="204"><img src="t/204.jpg" width="600" height="450" loading="lazy" alt="The Women in Power panel, PPCC 2026. Photo 204."></a><span class="gal-n" aria-hidden="true">204</span></li>
+      <li id="p205"><a href="f/205.jpg" data-n="205"><img src="t/205.jpg" width="450" height="600" loading="lazy" alt="The Women in Power panel, PPCC 2026. Photo 205."></a><span class="gal-n" aria-hidden="true">205</span></li>
+      <li id="p206"><a href="f/206.jpg" data-n="206"><img src="t/206.jpg" width="450" height="600" loading="lazy" alt="The Women in Power panel, PPCC 2026. Photo 206."></a><span class="gal-n" aria-hidden="true">206</span></li>
+      <li id="p207"><a href="f/207.jpg" data-n="207"><img src="t/207.jpg" width="450" height="600" loading="lazy" alt="The Women in Power panel, PPCC 2026. Photo 207."></a><span class="gal-n" aria-hidden="true">207</span></li>
+      <li id="p208"><a href="f/208.jpg" data-n="208"><img src="t/208.jpg" width="450" height="600" loading="lazy" alt="The Women in Power panel, PPCC 2026. Photo 208."></a><span class="gal-n" aria-hidden="true">208</span></li>
+      <li id="p209"><a href="f/209.jpg" data-n="209"><img src="t/209.jpg" width="450" height="600" loading="lazy" alt="The Women in Power panel, PPCC 2026. Photo 209."></a><span class="gal-n" aria-hidden="true">209</span></li>
+      <li id="p210"><a href="f/210.jpg" data-n="210"><img src="t/210.jpg" width="450" height="600" loading="lazy" alt="The Women in Power panel, PPCC 2026. Photo 210."></a><span class="gal-n" aria-hidden="true">210</span></li>
+      <li id="p211"><a href="f/211.jpg" data-n="211"><img src="t/211.jpg" width="450" height="600" loading="lazy" alt="The Women in Power panel, PPCC 2026. Photo 211."></a><span class="gal-n" aria-hidden="true">211</span></li>
+      <li id="p212"><a href="f/212.jpg" data-n="212"><img src="t/212.jpg" width="450" height="600" loading="lazy" alt="The Women in Power panel, PPCC 2026. Photo 212."></a><span class="gal-n" aria-hidden="true">212</span></li>
+      <li id="p213"><a href="f/213.jpg" data-n="213"><img src="t/213.jpg" width="450" height="600" loading="lazy" alt="The Women in Power panel, PPCC 2026. Photo 213."></a><span class="gal-n" aria-hidden="true">213</span></li>
+      <li id="p214"><a href="f/214.jpg" data-n="214"><img src="t/214.jpg" width="450" height="600" loading="lazy" alt="The Women in Power panel, PPCC 2026. Photo 214."></a><span class="gal-n" aria-hidden="true">214</span></li>
+      <li id="p215"><a href="f/215.jpg" data-n="215"><img src="t/215.jpg" width="450" height="600" loading="lazy" alt="The Women in Power panel, PPCC 2026. Photo 215."></a><span class="gal-n" aria-hidden="true">215</span></li>
+      <li id="p216"><a href="f/216.jpg" data-n="216"><img src="t/216.jpg" width="450" height="600" loading="lazy" alt="The Women in Power panel, PPCC 2026. Photo 216."></a><span class="gal-n" aria-hidden="true">216</span></li>
+      <li id="p217"><a href="f/217.jpg" data-n="217"><img src="t/217.jpg" width="450" height="600" loading="lazy" alt="The Women in Power panel, PPCC 2026. Photo 217."></a><span class="gal-n" aria-hidden="true">217</span></li>
+      <li id="p218"><a href="f/218.jpg" data-n="218"><img src="t/218.jpg" width="600" height="450" loading="lazy" alt="The Women in Power panel, PPCC 2026. Photo 218."></a><span class="gal-n" aria-hidden="true">218</span></li>
+      <li id="p219"><a href="f/219.jpg" data-n="219"><img src="t/219.jpg" width="600" height="450" loading="lazy" alt="The Women in Power panel, PPCC 2026. Photo 219."></a><span class="gal-n" aria-hidden="true">219</span></li>
+      <li id="p220"><a href="f/220.jpg" data-n="220"><img src="t/220.jpg" width="600" height="450" loading="lazy" alt="The Women in Power panel, PPCC 2026. Photo 220."></a><span class="gal-n" aria-hidden="true">220</span></li>
+      <li id="p221"><a href="f/221.jpg" data-n="221"><img src="t/221.jpg" width="450" height="600" loading="lazy" alt="The Women in Power panel, PPCC 2026. Photo 221."></a><span class="gal-n" aria-hidden="true">221</span></li>
+      <li id="p222"><a href="f/222.jpg" data-n="222"><img src="t/222.jpg" width="600" height="450" loading="lazy" alt="The Women in Power panel, PPCC 2026. Photo 222."></a><span class="gal-n" aria-hidden="true">222</span></li>
+      <li id="p223"><a href="f/223.jpg" data-n="223"><img src="t/223.jpg" width="600" height="450" loading="lazy" alt="The Women in Power panel, PPCC 2026. Photo 223."></a><span class="gal-n" aria-hidden="true">223</span></li>
+    </ul>
+  </section>
+  <section class="gal-group" id="roundtable" data-group="roundtable" aria-labelledby="h-roundtable">
+    <h2 id="h-roundtable">The roundtable <span class="gal-count">12 photos</span></h2>
+    <ul class="gal">
+      <li id="p224"><a href="f/224.jpg" data-n="224"><img src="t/224.jpg" width="450" height="600" loading="lazy" alt="The Women in Power roundtable in Room 351, PPCC 2026. Photo 224."></a><span class="gal-n" aria-hidden="true">224</span></li>
+      <li id="p225"><a href="f/225.jpg" data-n="225"><img src="t/225.jpg" width="600" height="450" loading="lazy" alt="The Women in Power roundtable in Room 351, PPCC 2026. Photo 225."></a><span class="gal-n" aria-hidden="true">225</span></li>
+      <li id="p226"><a href="f/226.jpg" data-n="226"><img src="t/226.jpg" width="450" height="600" loading="lazy" alt="The Women in Power roundtable in Room 351, PPCC 2026. Photo 226."></a><span class="gal-n" aria-hidden="true">226</span></li>
+      <li id="p227"><a href="f/227.jpg" data-n="227"><img src="t/227.jpg" width="600" height="450" loading="lazy" alt="The Women in Power roundtable in Room 351, PPCC 2026. Photo 227."></a><span class="gal-n" aria-hidden="true">227</span></li>
+      <li id="p228"><a href="f/228.jpg" data-n="228"><img src="t/228.jpg" width="600" height="450" loading="lazy" alt="The Women in Power roundtable in Room 351, PPCC 2026. Photo 228."></a><span class="gal-n" aria-hidden="true">228</span></li>
+      <li id="p229"><a href="f/229.jpg" data-n="229"><img src="t/229.jpg" width="600" height="450" loading="lazy" alt="The Women in Power roundtable in Room 351, PPCC 2026. Photo 229."></a><span class="gal-n" aria-hidden="true">229</span></li>
+      <li id="p230"><a href="f/230.jpg" data-n="230"><img src="t/230.jpg" width="600" height="450" loading="lazy" alt="The Women in Power roundtable in Room 351, PPCC 2026. Photo 230."></a><span class="gal-n" aria-hidden="true">230</span></li>
+      <li id="p231"><a href="f/231.jpg" data-n="231"><img src="t/231.jpg" width="600" height="450" loading="lazy" alt="The Women in Power roundtable in Room 351, PPCC 2026. Photo 231."></a><span class="gal-n" aria-hidden="true">231</span></li>
+      <li id="p232"><a href="f/232.jpg" data-n="232"><img src="t/232.jpg" width="600" height="450" loading="lazy" alt="The Women in Power roundtable in Room 351, PPCC 2026. Photo 232."></a><span class="gal-n" aria-hidden="true">232</span></li>
+      <li id="p233"><a href="f/233.jpg" data-n="233"><img src="t/233.jpg" width="600" height="450" loading="lazy" alt="The Women in Power roundtable in Room 351, PPCC 2026. Photo 233."></a><span class="gal-n" aria-hidden="true">233</span></li>
+      <li id="p234"><a href="f/234.jpg" data-n="234"><img src="t/234.jpg" width="600" height="450" loading="lazy" alt="The Women in Power roundtable in Room 351, PPCC 2026. Photo 234."></a><span class="gal-n" aria-hidden="true">234</span></li>
+      <li id="p235"><a href="f/235.jpg" data-n="235"><img src="t/235.jpg" width="450" height="600" loading="lazy" alt="The Women in Power roundtable in Room 351, PPCC 2026. Photo 235."></a><span class="gal-n" aria-hidden="true">235</span></li>
+    </ul>
+  </section>
+  <section class="gal-group" id="around" data-group="around" aria-labelledby="h-around">
+    <h2 id="h-around">Around PPCC <span class="gal-count">10 photos</span></h2>
+    <ul class="gal">
+      <li id="p236"><a href="f/236.jpg" data-n="236"><img src="t/236.jpg" width="600" height="450" loading="lazy" alt="Around PPCC 2026. Photo 236."></a><span class="gal-n" aria-hidden="true">236</span></li>
+      <li id="p237"><a href="f/237.jpg" data-n="237"><img src="t/237.jpg" width="600" height="450" loading="lazy" alt="Around PPCC 2026. Photo 237."></a><span class="gal-n" aria-hidden="true">237</span></li>
+      <li id="p238"><a href="f/238.jpg" data-n="238"><img src="t/238.jpg" width="600" height="450" loading="lazy" alt="Around PPCC 2026. Photo 238."></a><span class="gal-n" aria-hidden="true">238</span></li>
+      <li id="p239"><a href="f/239.jpg" data-n="239"><img src="t/239.jpg" width="450" height="600" loading="lazy" alt="Around PPCC 2026. Photo 239."></a><span class="gal-n" aria-hidden="true">239</span></li>
+      <li id="p240"><a href="f/240.jpg" data-n="240"><img src="t/240.jpg" width="450" height="600" loading="lazy" alt="Around PPCC 2026. Photo 240."></a><span class="gal-n" aria-hidden="true">240</span></li>
+      <li id="p241"><a href="f/241.jpg" data-n="241"><img src="t/241.jpg" width="450" height="600" loading="lazy" alt="Around PPCC 2026. Photo 241."></a><span class="gal-n" aria-hidden="true">241</span></li>
+      <li id="p242"><a href="f/242.jpg" data-n="242"><img src="t/242.jpg" width="600" height="450" loading="lazy" alt="Around PPCC 2026. Photo 242."></a><span class="gal-n" aria-hidden="true">242</span></li>
+      <li id="p243"><a href="f/243.jpg" data-n="243"><img src="t/243.jpg" width="450" height="600" loading="lazy" alt="Around PPCC 2026. Photo 243."></a><span class="gal-n" aria-hidden="true">243</span></li>
+      <li id="p244"><a href="f/244.jpg" data-n="244"><img src="t/244.jpg" width="450" height="600" loading="lazy" alt="Around PPCC 2026. Photo 244."></a><span class="gal-n" aria-hidden="true">244</span></li>
+      <li id="p245"><a href="f/245.jpg" data-n="245"><img src="t/245.jpg" width="450" height="600" loading="lazy" alt="Around PPCC 2026. Photo 245."></a><span class="gal-n" aria-hidden="true">245</span></li>
+    </ul>
+  </section>
+  <!-- GRID:END -->
+
+</div>
+</main>
+
+<dialog class="lb" id="lb" aria-label="Photo viewer">
+  <div class="lb-in">
+    <div class="lb-top">
+      <p class="lb-title" id="lb-title"></p>
+      <button type="button" class="lb-btn" data-lb-close>Close <span aria-hidden="true">&times;</span></button>
+    </div>
+    <div class="lb-stage">
+      <img id="lb-img" alt="">
+      <button type="button" class="lb-btn lb-nav lb-prev" data-lb-prev aria-label="Previous photo">&lsaquo;</button>
+      <button type="button" class="lb-btn lb-nav lb-next" data-lb-next aria-label="Next photo">&rsaquo;</button>
+    </div>
+    <div class="lb-bot">
+      <p class="lb-credit" id="lb-credit"></p>
+      <div class="lb-actions">
+        <a class="lb-btn" id="lb-dl" download>Download</a>
+        <button type="button" class="lb-btn" id="lb-link">Copy link</button>
+        <a class="lb-btn" id="lb-take">Ask to take it down</a>
+        <span class="lb-copied" id="lb-copied" role="status"></span>
+      </div>
+    </div>
+  </div>
+</dialog>
+
+<footer class="site-footer">
+  <div class="wrap-wide foot-row">
+    <div>
+      <img class="win-logo" src="../../../assets/img/win-logo.png" alt="Women's Innovation Network (WIN)">
+      <p class="tagline">When women innovate, the future follows.</p>
+      <p class="small" style="margin-top:var(--s-2)">Women in Power is a program of the Women&rsquo;s Innovation Network.</p>
+    </div>
+    <nav aria-label="Footer">
+      <a href="../../../">Women in Power</a>
+      <a href="../../../about/">About us</a>
+      <a href="../../../mentoring/">Mentoring</a>
+      <a href="../../../skilling/">Skilling Series</a>
+      <a href="../../">Networking</a>
+      <a href="../">PPCC 2026</a>
+      <a href="https://www.linkedin.com/company/women-in-power-platform" target="_blank" rel="noopener">Women in Power on LinkedIn</a>
+    </nav>
+  </div>
+</footer>
+
+<a class="to-top" href="#top" title="Back to top">
+  <span class="visually-hidden">Back to top</span>
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="M5 12l7-7 7 7"/></svg>
+</a>
+
+<script src="../../../assets/js/wip.js" defer></script>
+<script>
+/* The gallery. Without JavaScript every thumbnail is a plain link to its
+   full-size photo, and that is a complete page. This adds the filters and
+   a viewer with download, a shareable link and a takedown request. */
+(function () {
+  'use strict';
+  var TAKEDOWN = 'sravani.r.seethi@gmail.com';
+  var lb = document.getElementById('lb');
+  if (!lb || typeof lb.showModal !== 'function') return;   // very old browser: links still work
+
+  var groups = Array.prototype.slice.call(document.querySelectorAll('.gal-group'));
+  var titles = {};
+  groups.forEach(function (g) { titles[g.dataset.group] = g.querySelector('h2').firstChild.textContent.trim(); });
+  var TOTAL = document.querySelectorAll('.gal a[data-n]').length;
+
+  /* --- Filters --------------------------------------------------------- */
+  var chips = Array.prototype.slice.call(document.querySelectorAll('.gal-filters .chip'));
+  chips.forEach(function (c) {
+    c.addEventListener('click', function () {
+      var f = c.dataset.filter;
+      chips.forEach(function (x) { x.setAttribute('aria-pressed', String(x === c)); });
+      groups.forEach(function (g) { g.hidden = !(f === 'all' || g.dataset.group === f); });
+    });
+  });
+
+  /* --- The viewer ------------------------------------------------------ */
+  var img = document.getElementById('lb-img'), title = document.getElementById('lb-title'),
+      credit = document.getElementById('lb-credit'), dl = document.getElementById('lb-dl'),
+      take = document.getElementById('lb-take'), copied = document.getElementById('lb-copied');
+  var current = null;
+
+  // Only photos whose group is showing, so next and previous follow the filter.
+  function visible() {
+    return Array.prototype.slice.call(document.querySelectorAll('.gal-group:not([hidden]) .gal a[data-n]'));
+  }
+  function show(a) {
+    current = a;
+    var n = a.dataset.n, g = a.closest('.gal-group').dataset.group, num = ('00' + n).slice(-3);
+    img.src = a.getAttribute('href');
+    img.alt = a.querySelector('img').alt;
+    title.innerHTML = '<b>Photo ' + n + '</b> of ' + TOTAL + ' &middot; ' + titles[g];
+    credit.innerHTML = a.dataset.credit
+      ? 'Photo: <a href="https://www.akashmaru.com/" target="_blank" rel="noopener">' + a.dataset.credit + '</a>'
+      : 'Shared by the community';
+    dl.href = a.getAttribute('href');
+    dl.setAttribute('download', 'women-in-power-ppcc-2026-' + num + '.jpg');
+    take.href = 'mailto:' + TAKEDOWN + '?subject=' + encodeURIComponent('PPCC 2026 photo takedown: photo ' + n);
+    copied.textContent = '';
+    history.replaceState(null, '', '#p' + n);
+  }
+  function step(d) {
+    var v = visible(), i = v.indexOf(current);
+    if (i < 0) return;
+    show(v[(i + d + v.length) % v.length]);
+  }
+  function open(a) { show(a); if (!lb.open) lb.showModal(); }
+
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest('.gal a[data-n]');
+    if (!a || e.metaKey || e.ctrlKey || e.shiftKey) return;   // modified clicks open the photo as a plain link
+    e.preventDefault(); open(a);
+  });
+  lb.querySelector('[data-lb-prev]').addEventListener('click', function () { step(-1); });
+  lb.querySelector('[data-lb-next]').addEventListener('click', function () { step(1); });
+  lb.querySelector('[data-lb-close]').addEventListener('click', function () { lb.close(); });
+  lb.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowLeft') { e.preventDefault(); step(-1); }
+    else if (e.key === 'ArrowRight') { e.preventDefault(); step(1); }
+  });
+  // Clicking the dark area around the photo closes it, like most viewers.
+  lb.addEventListener('click', function (e) { if (e.target === lb || e.target.classList.contains('lb-stage')) lb.close(); });
+  lb.addEventListener('close', function () {
+    var back = current; current = null;
+    history.replaceState(null, '', location.pathname + location.search);
+    if (back) { back.focus({ preventScroll: true }); back.closest('li').scrollIntoView({ block: 'nearest' }); }
+  });
+
+  document.getElementById('lb-link').addEventListener('click', function () {
+    var url = location.href;
+    function ok() { copied.textContent = 'Link copied'; }
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(ok, function () { copied.textContent = url; });
+    else copied.textContent = url;
+  });
+
+  /* --- A shared link: #p47 opens photo 47 ---------------------------- */
+  var m = /^#p(\d+)$/.exec(location.hash);
+  if (m) {
+    var a = document.querySelector('.gal a[data-n="' + m[1] + '"]');
+    if (a) open(a);
+  }
+})();
+</script>
+</body>
+</html>
