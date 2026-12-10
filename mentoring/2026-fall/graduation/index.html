@@ -22,13 +22,49 @@
   .tally .stat-num sup { font-size: .5em; vertical-align: .55em; margin-left: .05em; color: var(--accent); }
 
   /* The awards. Names and a sentence, never a score: on a page that stays up,
-     a count is a ranking, and everyone below it reads as "less". */
-  .awards { display: grid; gap: var(--s-4); grid-template-columns: repeat(3, 1fr); }
+     a count is a ranking, and everyone below it reads as "less".
+     Each card sets its own --hue and --wash; the badge, the confetti and the
+     top edge take the hue. Text stays in the heading and body colours, so
+     contrast never depends on which award it is. */
+  .awards { display: grid; gap: var(--s-5); grid-template-columns: repeat(3, 1fr); }
   @media (max-width: 900px) { .awards { grid-template-columns: repeat(2, 1fr); } }
   @media (max-width: 600px) { .awards { grid-template-columns: 1fr; } }
-  .award { border-top: 4px solid var(--joint); }
-  .award .eyebrow { margin: 0; }
-  .award-who { font-family: var(--font-display, inherit); font-size: var(--t-lg); font-weight: 600; color: var(--ink); line-height: 1.25; }
+  .award {
+    --hue: var(--joint); --wash: var(--joint-wash);
+    text-align: center; padding: var(--s-6) var(--s-5) var(--s-5);
+    border-top: 4px solid var(--hue);
+    background:
+      radial-gradient(circle at 12% 16%, var(--hue) 0 3px, transparent 3.5px),
+      radial-gradient(circle at 22% 8%, color-mix(in srgb, var(--hue) 45%, transparent) 0 2px, transparent 2.5px),
+      radial-gradient(circle at 86% 12%, var(--gold) 0 3px, transparent 3.5px),
+      radial-gradient(circle at 92% 26%, color-mix(in srgb, var(--hue) 55%, transparent) 0 2.5px, transparent 3px),
+      radial-gradient(circle at 78% 6%, color-mix(in srgb, var(--hue) 35%, transparent) 0 2px, transparent 2.5px),
+      radial-gradient(circle at 8% 34%, color-mix(in srgb, var(--gold) 60%, transparent) 0 2px, transparent 2.5px),
+      linear-gradient(180deg, var(--wash) 0%, var(--surface) 62%);
+    transition: transform .35s var(--ease, ease), box-shadow .35s var(--ease, ease);
+  }
+  .award > * + * { margin-top: var(--s-2); }
+  .award-badge { display: block; width: 76px; height: 92px; margin: 0 auto var(--s-3); color: var(--hue); overflow: visible; }
+  .award-badge .tails { opacity: .78; }
+  .award-name { font-family: var(--font-serif); font-style: italic; font-weight: 600; font-size: clamp(1.5rem, 1.25rem + .8vw, 1.85rem); line-height: 1.1; color: var(--heading); }
+  .award-who { font-family: var(--font-display); font-size: var(--t-lg); font-weight: 600; color: var(--heading); line-height: 1.3; margin-top: var(--s-3) !important; }
+  .award-why { color: var(--ink-3); font-size: var(--t-sm); max-width: 28ch; margin-left: auto; margin-right: auto; }
+
+  .award-room  { --hue: var(--tier1); --wash: var(--tier1-wash); }
+  .award-chat  { --hue: var(--joint); --wash: var(--joint-wash); }
+  .award-mic   { --hue: var(--tier2); --wash: var(--tier2-wash); }
+  .award-story { --hue: var(--accent); --wash: var(--blush); }
+  .award-stars { --hue: var(--gold); --wash: var(--gold-soft); }
+  .award-voice { --hue: var(--ok); --wash: var(--ok-wash); }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .award:hover { transform: translateY(-5px); box-shadow: var(--sh-2, var(--sh-1)); }
+    .award-badge { transition: transform .45s cubic-bezier(.34, 1.56, .64, 1); transform-origin: 50% 40%; }
+    .award:hover .award-badge { transform: rotate(-8deg) scale(1.08); }
+    /* The badge pins itself on as each card is revealed. */
+    .rv-on .award.in .award-badge { animation: pin-on .7s cubic-bezier(.34, 1.56, .64, 1) both; animation-delay: calc(var(--rv-delay, 0ms) + 150ms); }
+    @keyframes pin-on { from { transform: scale(.3) rotate(-25deg); opacity: 0; } to { transform: none; opacity: 1; } }
+  }
 
   /* The Power Hour speakers, week by week. A definition list, so a screen
      reader hears "week 4, Saniya Ahmed, Your Story, Your Brand" together. */
@@ -38,9 +74,6 @@
   .speakers dd { margin: 0; }
   .speakers dd + dd { color: var(--ink-3); font-size: var(--t-sm); }
 
-  .crew { display: flex; flex-wrap: wrap; gap: var(--s-3); padding: 0; margin: 0; list-style: none; }
-  .crew li { margin: 0; border: 1px solid var(--line); border-radius: 999px; padding: .45em 1em; background: var(--surface); }
-  .crew li span { color: var(--ink-3); font-size: var(--t-sm); margin-left: .4em; }
 
   /* The graduation presentations. Each card links out to YouTube, as the
      schedule's recordings do: nothing from YouTube loads until someone asks
@@ -174,13 +207,21 @@
       <h2>And the awards go to&hellip;</h2>
     </div>
     <p class="lead" style="max-width:64ch">Every message, every reaction and every question asked out loud made the room braver for someone else. These are a few of the people who did it week after week.</p>
+    <!-- One rosette, drawn once and reused by every award below. -->
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+      <symbol id="rosette" viewBox="0 0 76 92">
+        <g class="tails" fill="currentColor"><path d="M26 52 L14 90 L23 84 L30 91 L38 56 Z"/><path d="M50 52 L62 90 L53 84 L46 91 L38 56 Z"/></g>
+        <g fill="currentColor"><circle cx="62.00" cy="36.00" r="6.5"/><circle cx="60.17" cy="45.18" r="6.5"/><circle cx="54.97" cy="52.97" r="6.5"/><circle cx="47.18" cy="58.17" r="6.5"/><circle cx="38.00" cy="60.00" r="6.5"/><circle cx="28.82" cy="58.17" r="6.5"/><circle cx="21.03" cy="52.97" r="6.5"/><circle cx="15.83" cy="45.18" r="6.5"/><circle cx="14.00" cy="36.00" r="6.5"/><circle cx="15.83" cy="26.82" r="6.5"/><circle cx="21.03" cy="19.03" r="6.5"/><circle cx="28.82" cy="13.83" r="6.5"/><circle cx="38.00" cy="12.00" r="6.5"/><circle cx="47.18" cy="13.83" r="6.5"/><circle cx="54.97" cy="19.03" r="6.5"/><circle cx="60.17" cy="26.82" r="6.5"/><circle cx="38" cy="36" r="25"/></g>
+        <circle cx="38" cy="36" r="20" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="1.5" stroke-dasharray="2 3"/>
+      </symbol>
+    </svg>
     <div class="awards" style="margin-top:var(--s-5)">
-      <div class="card award"><p class="eyebrow">Always in the room</p><p class="award-who">Rachel Schulz, Lily Cho &amp; Chichi Iwuorie</p><p class="small muted">Live at nearly every Power Hour of the season.</p></div>
-      <div class="card award"><p class="eyebrow">Chat champion</p><p class="award-who">Aleksandra Kruse</p><p class="small muted">The busiest voice in the chat, and the one everyone else kept reacting to.</p></div>
-      <div class="card award"><p class="eyebrow">Mic drop</p><p class="award-who">Lily Cho</p><p class="small muted">Never afraid to come off mute.</p></div>
-      <div class="card award"><p class="eyebrow">Storyteller</p><p class="award-who">Chichi Iwuorie</p><p class="small muted">Shared more of her story out loud than anyone.</p></div>
-      <div class="card award"><p class="eyebrow">Showcase stars</p><p class="award-who">Rachel Schulz, Rebekah N&iacute; &Eacute;ide&aacute;in &amp; Chichi Iwuorie</p><p class="small muted">Presented their own work at <a href="../#schedule">Community Showcase Night</a> in week 9.</p></div>
-      <div class="card award"><p class="eyebrow">Steady voice</p><p class="award-who">Olivia Russo</p><p class="small muted">Spoke up session after session, all season long.</p></div>
+      <div class="card award award-room"><svg class="award-badge" viewBox="0 0 76 92" aria-hidden="true" focusable="false"><use href="#rosette"/><g transform="translate(24.8 22.8) scale(1.1)" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M9 15.5l2 2 4-4"/></g></svg><h3 class="award-name">Always in the room</h3><p class="award-who">Rachel Schulz, Lily Cho &amp; Chichi Iwuorie</p><p class="award-why">Live at nearly every Power Hour of the season.</p></div>
+      <div class="card award award-chat"><svg class="award-badge" viewBox="0 0 76 92" aria-hidden="true" focusable="false"><use href="#rosette"/><g transform="translate(24.8 22.8) scale(1.1)" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-12.2 7.5L3 20.5l1.6-5A8.4 8.4 0 1 1 21 11.5z"/><path d="M8.5 11.5h.01M12.5 11.5h.01M16.5 11.5h.01"/></g></svg><h3 class="award-name">Chat champion</h3><p class="award-who">Aleksandra Kruse</p><p class="award-why">The busiest voice in the chat, and the one everyone else kept reacting to.</p></div>
+      <div class="card award award-mic"><svg class="award-badge" viewBox="0 0 76 92" aria-hidden="true" focusable="false"><use href="#rosette"/><g transform="translate(24.8 22.8) scale(1.1)" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2.5" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3.5M8.5 21.5h7"/></g></svg><h3 class="award-name">Mic drop</h3><p class="award-who">Lily Cho</p><p class="award-why">Never afraid to come off mute.</p></div>
+      <div class="card award award-story"><svg class="award-badge" viewBox="0 0 76 92" aria-hidden="true" focusable="false"><use href="#rosette"/><g transform="translate(24.8 22.8) scale(1.1)" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 5h6a3.5 3.5 0 0 1 3.5 3.5V20a2.6 2.6 0 0 0-2.6-2.6H2.5zM21.5 5h-6A3.5 3.5 0 0 0 12 8.5V20a2.6 2.6 0 0 1 2.6-2.6h6.9z"/></g></svg><h3 class="award-name">Storyteller</h3><p class="award-who">Chichi Iwuorie</p><p class="award-why">Shared more of her story out loud than anyone.</p></div>
+      <div class="card award award-stars"><svg class="award-badge" viewBox="0 0 76 92" aria-hidden="true" focusable="false"><use href="#rosette"/><g transform="translate(24.8 22.8) scale(1.1)" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.8l2.8 5.8 6.4.9-4.6 4.5 1.1 6.3L12 17.3l-5.7 3 1.1-6.3-4.6-4.5 6.4-.9z"/></g></svg><h3 class="award-name">Showcase stars</h3><p class="award-who">Rachel Schulz, Rebekah N&iacute; &Eacute;ide&aacute;in &amp; Chichi Iwuorie</p><p class="award-why">Presented their own work at <a href="../#schedule">Community Showcase Night</a> in week&nbsp;9.</p></div>
+      <div class="card award award-voice"><svg class="award-badge" viewBox="0 0 76 92" aria-hidden="true" focusable="false"><use href="#rosette"/><g transform="translate(24.8 22.8) scale(1.1)" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21v-8.5M12 12.5C12 8.4 9 5.5 4 5.5c0 4.1 3 7 8 7zM12 15c0-3.6 2.7-6.2 7.5-6.2 0 3.6-2.7 6.2-7.5 6.2z"/></g></svg><h3 class="award-name">Steady voice</h3><p class="award-who">Olivia Russo</p><p class="award-why">Spoke up session after session, all season long.</p></div>
     </div>
   </section>
 
@@ -205,15 +246,6 @@
       <div><dt>Wk 10</dt><dd>Christina Wheeler</dd><dd>Resumes That Read Like Leadership</dd></div>
       <div><dt>Wk 11</dt><dd>Geetha Sivasailam</dd><dd>Interviewing with Impact</dd></div>
     </dl>
-
-    <h3 style="margin-top:var(--s-7)">Host and program team</h3>
-    <ul class="crew" style="margin-top:var(--s-4)">
-      <li>Danielle Moon<span>Host</span></li>
-      <li>Sravani Seethi<span>Program team</span></li>
-      <li>Drew Tattam<span>Program team</span></li>
-      <li>Shriya Malhotra<span>Program team</span></li>
-      <li>Geetha Sivasailam<span>Program team</span></li>
-    </ul>
   </section>
 
   <!-- ============================== CLOSE ============================== -->
