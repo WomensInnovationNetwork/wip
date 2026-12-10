@@ -19,6 +19,8 @@ Published with GitHub Pages from `main` at
 | `networking/` | [`/networking/`](https://womensinnovationnetwork.github.io/wip/networking/) | Introducing yourself, the question to ask next, ten things that work at a conference |
 | `networking/ppcc-2026/` | [`/networking/ppcc-2026/`](https://womensinnovationnetwork.github.io/wip/networking/ppcc-2026/) | The PPCC 2026 archive: what happened, the highlights reel, the Hype Squad |
 | `networking/ppcc-2026/photos/` | [`/networking/ppcc-2026/photos/`](https://womensinnovationnetwork.github.io/wip/networking/ppcc-2026/photos/) | Every PPCC 2026 photo, 245 of them: filter, view, download, link |
+| `networking/eppc-2026/` | [`/networking/eppc-2026/`](https://womensinnovationnetwork.github.io/wip/networking/eppc-2026/) | The EPPC 2026 archive: our Copenhagen session, the highlights reel, the Prompt Pack talk |
+| `networking/eppc-2026/photos/` | [`/networking/eppc-2026/photos/`](https://womensinnovationnetwork.github.io/wip/networking/eppc-2026/photos/) | Every EPPC 2026 photo, 78 of them |
 | `ppcc-2026/` | redirect | The old campaign address, kept alive for the QR codes. See below |
 | `about/` | [`/about/`](https://womensinnovationnetwork.github.io/wip/about/) | Leadership, and the community roll |
 | `style-guide/` | [`/style-guide/`](https://womensinnovationnetwork.github.io/wip/style-guide/) | Living style guide. **Maintainers only; not linked from member pages.** |
@@ -35,8 +37,10 @@ Three pillars at the top level. Everything else lives inside one of them.
 ├── /skilling/                 pillar 2
 │     └── speaker-guide/
 ├── /networking/               pillar 3
-│     └── ppcc-2026/           the event archive
-│           └── photos/        the full gallery
+│     ├── ppcc-2026/           an event archive
+│     │     └── photos/        its full gallery
+│     └── eppc-2026/           another, same shape
+│           └── photos/
 └── /about/                    site-level, not a pillar
 ```
 
@@ -272,10 +276,47 @@ from a plan file kept **outside** this repo, because it holds local paths.
   `python tools/make-event-gallery.py --grid-only PLAN.json`, and leave the
   gap. Takedown requests go to the address on the page.
 
+### How every event archive works
+
+PPCC and EPPC are built from the same parts, and the next event should be too.
+None of it is page-specific any more: it lives in `wip.css` (section 11) and
+`wip.js` (sections 6 and 7).
+
+- **The archive page**, `networking/<event>/`: `.hero`, the day-by-day
+  `.prog-day` and `.slot` recap (not `.day`, which the Skilling page uses for
+  something else), the dark `.allies` band, and a `.reel` of highlights.
+- **The highlights reel** plays on its own, crossfading, with a slow push-in.
+  It stops off screen, in a hidden tab, under the pointer and while it holds
+  focus, and with "reduce motion" set it waits for the reader to press play.
+  The pause button is not optional: anything that moves by itself for more
+  than five seconds must have one (WCAG 2.2.2). Each slide names its own
+  thumbnail in `data-bg`, which becomes the blurred backdrop, so a portrait
+  is never cropped to fit. A video slide plays muted and hands on when it ends.
+  Without JavaScript the reel is a strip that scrolls sideways.
+- **The gallery page**, `networking/<event>/photos/`: a `.gallery` element
+  with `data-event`, `data-slug` and `data-takedown`, the filter chips, and the
+  grid that `tools/make-event-gallery.py` writes between the GRID markers. The
+  viewer is built by `wip.js`; there is no dialog markup in the page.
+- **The Networking sub-menu** lists every event. Past about four it will stop
+  fitting: at that point give the events one index page (`networking/events/`)
+  and point the sub-menu at that instead of at each event.
+
+**Credits are one line, at the foot of the gallery page**, and nowhere else on
+the site (Sravani, 9 Dec 2026: "reduce it to minimum"). The credit also stays
+inside every downloaded file, where it costs nothing.
+
+### EPPC 2026
+
+78 photos of our Copenhagen session: 77 by Matteo Cogliati and one of the
+"Make the ask, with AI" talk that introduced the Prompt Pack, added to the
+folder on 9 Dec 2026. Grouped as "The room" (first, so people can find their
+table) and "On stage". The speakers are named from the session slide, without
+their employers. **The dates are not on the page**: the photos carry none and
+the conference's site now shows only 2027. Add them when someone confirms them.
+
 ### The next event
 
 The same structure takes the next one with no new design: a folder under
-`networking/`, a plan file, one run of the script, and a card in the Networking
-page's "Where we've been". The EPPC 2026 photos (77, by Matteo Cogliati,
-already web-sized) are the obvious next candidate; check the photographer's
-terms first.
+`networking/`, a plan file, one run of the script, an archive page copied from
+`networking/eppc-2026/` (the simpler of the two), a line in every Networking
+page's sub-menu, and a card in the Networking page's "Where we've been".

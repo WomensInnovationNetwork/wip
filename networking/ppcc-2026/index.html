@@ -18,192 +18,12 @@
 <style>
   /* ======================================================================
      PPCC 2026, the archive. Page-specific.
-     The hero, the day-by-day slots, the dark band and the Hype Squad cards
-     are the campaign page's own styles, carried over so the archive looks
-     like the page people saw before the event.
+     The hero, the day-by-day slots, the dark band and the highlights reel
+     are shared by every event archive and live in wip.css (section 11).
+     Only the Hype Squad is this page's own.
      ====================================================================== */
 
-/* --- Hero -------------------------------------------------------------
-     Two columns: copy left, photo right. The photo used to sit full-bleed
-     BEHIND the copy, which buried "Hi, Women in Power!" on the screen under
-     this page's own headline — two headlines fighting, one of them blurred.
-     Giving each its own column means the photo is fully legible, including
-     that line, and nothing is scrimmed into mush.
-     ---------------------------------------------------------------------- */
-  .hero {
-    position: relative; overflow: hidden;
-    background: var(--mast-b);
-    color: #fff;
-    padding-block: var(--s-7) var(--s-8);
-    isolation: isolate;
-  }
-  .hero::before {
-    content: ""; position: absolute; inset: 0; z-index: -1;
-    background:
-      var(--bloom-rose) right -60px bottom -90px / 240px 240px no-repeat,
-      radial-gradient(900px 520px at 84% -10%, rgba(236,112,168,.38), transparent 62%),
-      radial-gradient(760px 460px at 2% 6%, rgba(255,184,150,.20), transparent 58%),
-      linear-gradient(160deg, rgba(59,11,78,.95) 0%, rgba(15,18,54,.98) 74%);
-  }
-
-  .hero-grid { display: grid; gap: var(--s-6); align-items: center; }
-  @media (min-width: 1020px) {
-    .hero-grid { grid-template-columns: 1.02fr .98fr; gap: var(--s-7); }
-  }
-
-  .hero-figure { margin: 0; position: relative; }
-  .hero-figure img {
-    width: 100%; display: block;
-    border-radius: var(--r-xl);
-    border: 1px solid rgba(255,255,255,.16);
-    box-shadow: 0 30px 70px rgba(0,0,0,.55);
-  }
-  /* A soft gradient bloom behind the frame, so it sits in the page rather
-     than looking pasted onto it. */
-  .hero-figure::before {
-    content: ""; position: absolute; inset: -14px -14px -18px -14px; z-index: -1;
-    border-radius: calc(var(--r-xl) + 12px);
-    background: linear-gradient(135deg, #e7a3bb, #ae12a7 55%, #f1d09f); opacity: .45; filter: blur(28px);
-  }
-  .hero-figure figcaption {
-    margin-top: var(--s-3); font-size: var(--t-xs); color: rgba(255,255,255,.6);
-    letter-spacing: .04em;
-  }
-  .hero::after {
-    content: ""; position: absolute; inset: auto 0 0 0; height: 4px;
-    background: var(--ribbon);
-  }
-  .hero-badge {
-    display: inline-flex; align-items: center; gap: .6em;
-    border: 1px solid rgba(255,255,255,.26); border-radius: var(--r-pill);
-    padding: .45em 1.1em; font-family: var(--font-display);
-    font-size: var(--t-xs); font-weight: 700; letter-spacing: .13em;
-    text-transform: uppercase; color: rgba(255,255,255,.9);
-    backdrop-filter: blur(6px); background: rgba(255,255,255,.06);
-  }
-  .hero-badge .dot {
-    width: 7px; height: 7px; border-radius: 50%; background: var(--grad-magenta);
-    box-shadow: 0 0 0 4px rgba(215,32,208,.22);
-  }
-  .hero h1 {
-    font-size: clamp(2.4rem, 1.4rem + 4.6vw, 5rem);
-    line-height: 1.02; letter-spacing: -.02em; font-weight: 600;
-    margin-top: var(--s-5); max-width: 16ch; color: #fff;
-  }
-  .hero h1 .grad {
-    font-style: italic; font-weight: 500; padding-right: .06em;
-    background: linear-gradient(90deg, #f7b3cf, #f1d09f); -webkit-background-clip: text; background-clip: text; color: transparent;
-  }
-  .hero-sub {
-    font-size: clamp(1rem, .95rem + .4vw, 1.25rem);
-    color: rgba(255,255,255,.82); max-width: 54ch; margin-top: var(--s-5);
-  }
-  /* Base <strong> uses the body ink, which is dark: invisible on this hero. */
-  .hero-sub strong { color: #fff; }
-  /* Grid rather than flex: in the narrower left column these were wrapping
-     two-then-one, which reads as a mistake. auto-fit keeps them even at any
-     width. */
-  .hero-facts {
-    display: grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
-    gap: var(--s-4); margin-top: var(--s-6);
-    font-size: var(--t-sm); color: rgba(255,255,255,.72);
-  }
-  .hero-facts strong { color: #fff; font-weight: 600; display: block; font-family: var(--font-display); font-size: var(--t-base); }
-  .hero-cta { display: flex; gap: var(--s-3); flex-wrap: wrap; margin-top: var(--s-6); }
-  .hero .btn-ghost { color: #fff; border-color: rgba(255,255,255,.32); }
-  .hero .btn-ghost:hover { border-color: #fff; background: rgba(255,255,255,.08); color: #fff; }
-
-  
-/* --- Day programme --------------------------------------------------- */
-  .day { margin-top: var(--s-6); }
-  .day-head { display: flex; align-items: baseline; gap: var(--s-4); flex-wrap: wrap; margin-bottom: var(--s-4); }
-  .day-num {
-    font-family: var(--font-serif); font-size-adjust: var(--serif-adjust); font-weight: 600; font-size: clamp(2.4rem, 1.7rem + 2.2vw, 3.8rem);
-    line-height: 1; letter-spacing: -.02em;
-    background: var(--bloom-text); -webkit-background-clip: text; background-clip: text; color: transparent;
-  }
-  .day-date { font-family: var(--font-serif); font-size-adjust: var(--serif-adjust); font-weight: 600; font-size: var(--t-xl); color: var(--heading); }
-  .day-tag {
-    font-family: var(--font-display); font-size: var(--t-xs); font-weight: 700;
-    letter-spacing: .12em; text-transform: uppercase; color: var(--ink-3);
-  }
-
-  .slot {
-    background: var(--surface); border: 1px solid var(--line);
-    border-radius: var(--r-lg); padding: var(--s-5) var(--s-5) var(--s-5) calc(var(--s-5) + 6px);
-    box-shadow: var(--sh-2); position: relative; overflow: hidden;
-  }
-  .slot + .slot { margin-top: var(--s-4); }
-  .slot::before {
-    content: ""; position: absolute; inset: 0 auto 0 0; width: 6px; background: linear-gradient(180deg, var(--petal), var(--rose));
-  }
-  .slot-when {
-    font-family: var(--font-display); font-size: var(--t-xs); font-weight: 700;
-    letter-spacing: .1em; text-transform: uppercase; color: var(--accent);
-  }
-  .slot h3 { font-size: var(--t-2xl); margin-top: var(--s-2); letter-spacing: -.02em; }
-  /* A session title links to its page in the PPCC catalog. It keeps the
-     heading colour, with a soft underline so it still reads as a link. */
-  .slot h3 a { color: inherit; text-decoration: underline; text-decoration-thickness: 1.5px;
-               text-decoration-color: var(--petal); text-underline-offset: 5px; }
-  .slot h3 a:hover { text-decoration-color: var(--rose); color: var(--rose); }
-  .slot-where { font-size: var(--t-sm); color: var(--ink-3); margin-top: var(--s-2); }
-  .slot-body { margin-top: var(--s-4); color: var(--ink-2); }
-  .slot ul { margin-top: var(--s-3); padding-left: 1.1rem; }
-  .slot li { font-size: 0.9375rem; color: var(--ink-2); }
-  .slot-flag {
-    display: inline-flex; align-items: center; gap: .5em; margin-top: var(--s-4);
-    font-family: var(--font-display); font-size: var(--t-xs); font-weight: 700;
-    letter-spacing: .06em; text-transform: uppercase;
-    color: var(--joint); background: var(--joint-wash); border: 1px solid var(--joint-line);
-    border-radius: var(--r-pill); padding: .4em 1em;
-  }
-
-  /* Photos inside a programme slot. Each one evidences the claim in the
-     card above it — the packed room proves 600 seats is real, the stage
-     proves the panel is a proper production. A photo that is not doing
-     that job does not belong here. */
-  /* On a wide screen the photo sits BESIDE the text rather than under it, so
-     it costs no vertical space at all. Stacked underneath, these were 808px
-     tall each — most of a screen per photo, on a page that already asks for
-     a lot of scrolling. */
-  @media (min-width: 900px) {
-    .slot-split {
-      display: grid; grid-template-columns: 1fr minmax(0, 400px);
-      gap: var(--s-5); align-items: start;
-    }
-    .slot-split .slot-figure { margin-top: 0; }
-  }
-  .slot-figure { margin: var(--s-5) 0 0; }
-  .slot-figure img {
-    width: 100%; display: block; border-radius: var(--r-md);
-    border: 1px solid var(--line);
-  }
-  /* Stacked on narrow screens, 4:3 is still tall. Crop to a band. */
-  @media (max-width: 899px) {
-    .slot-figure img { aspect-ratio: 16 / 9; object-fit: cover; }
-  }
-  .slot-figure figcaption {
-    font-size: var(--t-xs); color: var(--ink-3); margin-top: var(--s-2);
-    letter-spacing: .03em;
-  }
-
-  /* --- Allies band ----------------------------------------------------- */
-  .allies {
-    border-radius: var(--r-xl); padding: var(--s-6);
-    background:
-      var(--bloom-rose) right -60px top -60px / 220px 220px no-repeat,
-      radial-gradient(700px 320px at 88% -30%, var(--mast-glow-1), transparent 62%),
-      linear-gradient(150deg, var(--mast-a) 0%, var(--mast-b) 100%);
-    color: #fff; position: relative; overflow: hidden; border: 1px solid var(--line);
-  }
-  .allies::after { content: ""; position: absolute; inset: auto 0 0 0; height: 4px; background: var(--ribbon); }
-  .allies h2, .allies h3 { color: #fff; }
-  .allies p { color: rgba(255,255,255,.82); }
-  .allies .eyebrow { color: #f7b3cf; }
-
-  
-/* --- The Hype Squad -------------------------------------------------
+  /* --- The Hype Squad -------------------------------------------------
      Five people, all visible at once: a grid, not a carousel. The point is
      that someone recognises these faces in the hall, and a carousel hides
      four of them behind a click most people never make. Plain cards with
@@ -231,46 +51,6 @@
     letter-spacing: .1em; text-transform: uppercase; color: var(--accent); margin-top: 4px;
   }
   .squad-close { margin-top: var(--s-5); font-weight: 600; color: var(--heading); }
-
-  
-  /* --- The highlights reel ---------------------------------------------
-     Swipe, scroll or use the arrows. It never moves on its own: a carousel
-     that advances by itself moves while people are looking at it, and that
-     is the part of carousels that makes them a nuisance. */
-  .reel { margin-top: var(--s-5); }
-  .reel-track {
-    display: flex; gap: var(--s-4); overflow-x: auto; overscroll-behavior-x: contain;
-    scroll-snap-type: x mandatory; padding: 2px 2px var(--s-3);
-  }
-  .reel-track:focus-visible { outline-offset: 4px; }
-  .reel-slide { flex: 0 0 auto; scroll-snap-align: start; margin: 0; }
-  .reel-slide img, .reel-slide video {
-    display: block; height: clamp(300px, 54vh, 460px); width: auto; max-width: min(82vw, 720px);
-    object-fit: cover; border-radius: var(--r-lg); border: 1px solid var(--line); background: var(--surface-2);
-  }
-  .reel-slide figcaption { font-size: var(--t-sm); color: var(--ink-2); margin-top: var(--s-2); max-width: 40ch; }
-  .reel-n { display: block; font-family: var(--font-display); font-size: var(--t-xs); font-weight: 600; color: var(--ink-3); margin-top: 2px; }
-  .reel-nav { display: flex; gap: var(--s-2); justify-content: flex-end; margin-top: var(--s-2); }
-  .reel-btn {
-    appearance: none; cursor: pointer; width: 44px; height: 44px; border-radius: 50%;
-    border: 1px solid var(--line); background: var(--surface); color: var(--heading); font-size: 1.1rem;
-  }
-  .reel-btn:hover { border-color: var(--accent); color: var(--accent); }
-  .slot-figure a { display: block; }
-  /* The dark band carries links here, which it never did on the campaign page:
-     the site's link colour is dark purple and vanished on the plum. */
-  .allies a:not(.btn) { color: #f7b3cf; text-decoration-color: rgba(247, 179, 207, .5); }
-  .allies a:not(.btn):hover { color: #fff; }
-
-  @media print {
-    .hero { background: #fff; color: #000; padding-block: var(--s-4); }
-    .hero::before, .hero::after, .hero-figure::before { display: none; }
-    .hero h1, .hero-sub, .hero-facts, .hero-facts strong { color: #000; }
-    .hero h1 .grad { -webkit-text-fill-color: #3b0b4e; color: #3b0b4e; }
-    .hero-cta, .reel-nav { display: none; }
-    .reel-track { flex-wrap: wrap; overflow: visible; }
-    .slot { box-shadow: none; break-inside: avoid; }
-  }
 </style>
 </head>
 <body>
@@ -301,6 +81,7 @@
     <ul>
         <li><a href="../">Overview</a></li>
         <li><a href="./" aria-current="page">PPCC 2026</a></li>
+        <li><a href="../eppc-2026/">EPPC 2026</a></li>
     </ul>
   </div>
 </nav>
@@ -378,89 +159,85 @@
       <p class="eyebrow">The highlights</p>
       <h2>Three days, in <em>fifteen</em> moments</h2>
     </div>
-    <p class="lead">Swipe or use the arrows. Every photo opens in the full gallery, where you can download it.</p>
+    <p class="lead">It plays on its own; pause it any time. Every photo opens in the full gallery, where you can download it.</p>
 
-    <div class="reel" aria-roledescription="carousel" aria-label="Highlights from PPCC 2026">
-      <div class="reel-track" id="reel" tabindex="0">
-        <figure class="reel-slide">
-          <a href="photos/#p148"><img src="photos/f/148.jpg" srcset="photos/t/148.jpg 600w, photos/f/148.jpg 2048w" sizes="(max-width: 640px) 82vw, 700px"
+    <div class="reel" data-interval="6000" aria-roledescription="carousel" aria-label="Highlights from PPCC 2026">
+      <div class="reel-stage">
+        <figure class="reel-slide" data-bg="photos/t/148.jpg">
+          <a href="photos/#p148"><img src="photos/f/148.jpg" srcset="photos/t/148.jpg 600w, photos/f/148.jpg 2048w" sizes="(max-width: 700px) 92vw, 1200px"
                width="2048" height="1366" alt="The Women in Power Networking Luncheon: a packed ballroom of round tables under chandeliers."></a>
           <figcaption>Tuesday&rsquo;s luncheon. Every table full. <span class="reel-n">Photo 148</span></figcaption>
         </figure>
-        <figure class="reel-slide">
-          <a href="photos/#p152"><img src="photos/f/152.jpg" srcset="photos/t/152.jpg 600w, photos/f/152.jpg 2048w" sizes="(max-width: 640px) 82vw, 700px"
+        <figure class="reel-slide" data-bg="photos/t/152.jpg">
+          <a href="photos/#p152"><img src="photos/f/152.jpg" srcset="photos/t/152.jpg 600w, photos/f/152.jpg 2048w" sizes="(max-width: 700px) 92vw, 1200px"
                width="2048" height="1366" alt="A sign reading &ldquo;Find Your People!&rdquo; inviting guests to pick a table by what they love."></a>
           <figcaption>Pick a table by what you love, not who you know. <span class="reel-n">Photo 152</span></figcaption>
         </figure>
-        <figure class="reel-slide">
-          <a href="photos/#p156"><img src="photos/f/156.jpg" srcset="photos/t/156.jpg 600w, photos/f/156.jpg 2048w" sizes="(max-width: 640px) 82vw, 700px" loading="lazy"
+        <figure class="reel-slide" data-bg="photos/t/156.jpg">
+          <a href="photos/#p156"><img src="photos/f/156.jpg" srcset="photos/t/156.jpg 600w, photos/f/156.jpg 2048w" sizes="(max-width: 700px) 92vw, 1200px" loading="lazy"
                width="2048" height="1366" alt="The EMPOWER board, covered in handwritten sticky notes from luncheon guests."></a>
           <figcaption>The EMPOWER wall, one note at a time. <span class="reel-n">Photo 156</span></figcaption>
         </figure>
-        <figure class="reel-slide">
+        <figure class="reel-slide" data-bg="photos/v/empower.jpg">
           <video src="photos/v/empower.mp4" poster="photos/v/empower.jpg" controls muted playsinline preload="none" width="464" height="832"
                  aria-label="Video, no sound: A sticky note reading &ldquo;You can do hard things&rdquo; being added to the EMPOWER board."></video>
           <figcaption>&ldquo;You can do hard things.&rdquo;</figcaption>
         </figure>
-        <figure class="reel-slide">
-          <a href="photos/#p151"><img src="photos/f/151.jpg" srcset="photos/t/151.jpg 600w, photos/f/151.jpg 2048w" sizes="(max-width: 640px) 82vw, 700px" loading="lazy"
+        <figure class="reel-slide" data-bg="photos/t/151.jpg">
+          <a href="photos/#p151"><img src="photos/f/151.jpg" srcset="photos/t/151.jpg 600w, photos/f/151.jpg 2048w" sizes="(max-width: 700px) 92vw, 1200px" loading="lazy"
                width="2048" height="1366" alt="Guests talking in the buffet line at the luncheon."></a>
           <figcaption>The buffet line, which is also a networking event. <span class="reel-n">Photo 151</span></figcaption>
         </figure>
-        <figure class="reel-slide">
-          <a href="photos/#p73"><img src="photos/f/073.jpg" srcset="photos/t/073.jpg 600w, photos/f/073.jpg 2048w" sizes="(max-width: 640px) 82vw, 700px" loading="lazy"
+        <figure class="reel-slide" data-bg="photos/t/073.jpg">
+          <a href="photos/#p73"><img src="photos/f/073.jpg" srcset="photos/t/073.jpg 600w, photos/f/073.jpg 2048w" sizes="(max-width: 700px) 92vw, 1200px" loading="lazy"
                width="1366" height="2048" alt="A woman in a green jacket with &ldquo;Women in Power&rdquo; across the back, at the photo wall."></a>
           <figcaption>Wearing it. <span class="reel-n">Photo 73</span></figcaption>
         </figure>
-        <figure class="reel-slide">
-          <a href="photos/#p101"><img src="photos/f/101.jpg" srcset="photos/t/101.jpg 600w, photos/f/101.jpg 2048w" sizes="(max-width: 640px) 82vw, 700px" loading="lazy"
+        <figure class="reel-slide" data-bg="photos/t/101.jpg">
+          <a href="photos/#p101"><img src="photos/f/101.jpg" srcset="photos/t/101.jpg 600w, photos/f/101.jpg 2048w" sizes="(max-width: 700px) 92vw, 1200px" loading="lazy"
                width="2048" height="1366" alt="A group in matching teal jackets jumping and cheering at the photo wall."></a>
           <figcaption>The photo wall never had a quiet minute. <span class="reel-n">Photo 101</span></figcaption>
         </figure>
-        <figure class="reel-slide">
-          <a href="photos/#p27"><img src="photos/f/027.jpg" srcset="photos/t/027.jpg 600w, photos/f/027.jpg 2048w" sizes="(max-width: 640px) 82vw, 700px" loading="lazy"
+        <figure class="reel-slide" data-bg="photos/t/027.jpg">
+          <a href="photos/#p27"><img src="photos/f/027.jpg" srcset="photos/t/027.jpg 600w, photos/f/027.jpg 2048w" sizes="(max-width: 700px) 92vw, 1200px" loading="lazy"
                width="2048" height="1366" alt="A line of women in pink and lilac feather boas at the photo wall."></a>
           <figcaption>Boas were not optional. <span class="reel-n">Photo 27</span></figcaption>
         </figure>
-        <figure class="reel-slide">
-          <a href="photos/#p33"><img src="photos/f/033.jpg" srcset="photos/t/033.jpg 600w, photos/f/033.jpg 2048w" sizes="(max-width: 640px) 82vw, 700px" loading="lazy"
+        <figure class="reel-slide" data-bg="photos/t/033.jpg">
+          <a href="photos/#p33"><img src="photos/f/033.jpg" srcset="photos/t/033.jpg 600w, photos/f/033.jpg 2048w" sizes="(max-width: 700px) 92vw, 1200px" loading="lazy"
                width="1366" height="2048" alt="A woman throwing a pink feather boa in the air at the photo wall."></a>
           <figcaption>Some of us committed fully. <span class="reel-n">Photo 33</span></figcaption>
         </figure>
-        <figure class="reel-slide">
-          <a href="photos/#p4"><img src="photos/f/004.jpg" srcset="photos/t/004.jpg 600w, photos/f/004.jpg 2048w" sizes="(max-width: 640px) 82vw, 700px" loading="lazy"
+        <figure class="reel-slide" data-bg="photos/t/004.jpg">
+          <a href="photos/#p4"><img src="photos/f/004.jpg" srcset="photos/t/004.jpg 600w, photos/f/004.jpg 2048w" sizes="(max-width: 700px) 92vw, 1200px" loading="lazy"
                width="2048" height="1366" alt="A group in teal jackets and bright outfits posing together at the photo wall."></a>
           <figcaption>Found them. <span class="reel-n">Photo 4</span></figcaption>
         </figure>
-        <figure class="reel-slide">
-          <a href="photos/#p188"><img src="photos/f/188.jpg" srcset="photos/t/188.jpg 600w, photos/f/188.jpg 2048w" sizes="(max-width: 640px) 82vw, 700px" loading="lazy"
+        <figure class="reel-slide" data-bg="photos/t/188.jpg">
+          <a href="photos/#p188"><img src="photos/f/188.jpg" srcset="photos/t/188.jpg 600w, photos/f/188.jpg 2048w" sizes="(max-width: 700px) 92vw, 1200px" loading="lazy"
                width="2048" height="1366" alt="The six women of the Women in Power panel, together on stage."></a>
           <figcaption>Wednesday&rsquo;s panel. <span class="reel-n">Photo 188</span></figcaption>
         </figure>
-        <figure class="reel-slide">
-          <a href="photos/#p186"><img src="photos/f/186.jpg" srcset="photos/t/186.jpg 600w, photos/f/186.jpg 2048w" sizes="(max-width: 640px) 82vw, 700px" loading="lazy"
+        <figure class="reel-slide" data-bg="photos/t/186.jpg">
+          <a href="photos/#p186"><img src="photos/f/186.jpg" srcset="photos/t/186.jpg 600w, photos/f/186.jpg 2048w" sizes="(max-width: 700px) 92vw, 1200px" loading="lazy"
                width="2048" height="1366" alt="A packed audience at the Women in Power panel, many of them smiling and waving."></a>
           <figcaption>A bigger room this year. Still full. <span class="reel-n">Photo 186</span></figcaption>
         </figure>
-        <figure class="reel-slide">
-          <a href="photos/#p231"><img src="photos/f/231.jpg" srcset="photos/t/231.jpg 600w, photos/f/231.jpg 2048w" sizes="(max-width: 640px) 82vw, 700px" loading="lazy"
+        <figure class="reel-slide" data-bg="photos/t/231.jpg">
+          <a href="photos/#p231"><img src="photos/f/231.jpg" srcset="photos/t/231.jpg 600w, photos/f/231.jpg 2048w" sizes="(max-width: 700px) 92vw, 1200px" loading="lazy"
                width="1024" height="768" alt="Two women taking a selfie in the roundtable room."></a>
           <figcaption>Thursday&rsquo;s roundtable, Room 351. <span class="reel-n">Photo 231</span></figcaption>
         </figure>
-        <figure class="reel-slide">
-          <a href="photos/#p237"><img src="photos/f/237.jpg" srcset="photos/t/237.jpg 600w, photos/f/237.jpg 2048w" sizes="(max-width: 640px) 82vw, 700px" loading="lazy"
+        <figure class="reel-slide" data-bg="photos/t/237.jpg">
+          <a href="photos/#p237"><img src="photos/f/237.jpg" srcset="photos/t/237.jpg 600w, photos/f/237.jpg 2048w" sizes="(max-width: 700px) 92vw, 1200px" loading="lazy"
                width="1024" height="768" alt="The Grand Garden Arena during the opening keynote, lit up and full."></a>
           <figcaption>Around PPCC: the keynote arena. <span class="reel-n">Photo 237</span></figcaption>
         </figure>
-        <figure class="reel-slide">
-          <a href="photos/#p113"><img src="photos/f/113.jpg" srcset="photos/t/113.jpg 600w, photos/f/113.jpg 2048w" sizes="(max-width: 640px) 82vw, 700px" loading="lazy"
+        <figure class="reel-slide" data-bg="photos/t/113.jpg">
+          <a href="photos/#p113"><img src="photos/f/113.jpg" srcset="photos/t/113.jpg 600w, photos/f/113.jpg 2048w" sizes="(max-width: 700px) 92vw, 1200px" loading="lazy"
                width="1366" height="2048" alt="Two women in teal and green at the photo wall."></a>
           <figcaption>Teal, everywhere. <span class="reel-n">Photo 113</span></figcaption>
         </figure>
-      </div>
-      <div class="reel-nav js-only">
-        <button type="button" class="reel-btn" data-reel="-1" aria-label="Previous highlight">&larr;</button>
-        <button type="button" class="reel-btn" data-reel="1" aria-label="Next highlight">&rarr;</button>
       </div>
     </div>
   </section>
@@ -473,7 +250,7 @@
     </div>
 
     <!-- ---------------------------- TUESDAY --------------------------- -->
-    <div class="day">
+    <div class="prog-day">
       <div class="day-head">
         <span class="day-num">01</span>
         <span class="day-date">Tuesday 27 October</span>
@@ -506,7 +283,7 @@
     </div>
 
     <!-- --------------------------- WEDNESDAY -------------------------- -->
-    <div class="day">
+    <div class="prog-day">
       <div class="day-head">
         <span class="day-num">02</span>
         <span class="day-date">Wednesday 28 October</span>
@@ -532,7 +309,7 @@
     </div>
 
     <!-- --------------------------- THURSDAY --------------------------- -->
-    <div class="day">
+    <div class="prog-day">
       <div class="day-head">
         <span class="day-num">03</span>
         <span class="day-date">Thursday 29 October</span>
@@ -585,7 +362,7 @@
       <p class="row" style="margin-top:var(--s-5)">
         <a class="btn btn-accent" href="photos/">Open the gallery &rarr;</a>
       </p>
-      <p class="small" style="margin-top:var(--s-4);max-width:62ch">Photo wall and luncheon photos by <a href="https://www.akashmaru.com/" target="_blank" rel="noopener">Akash Maru Photography</a>. Want a photo of you taken down? Email <a href="mailto:sravani.r.seethi@gmail.com?subject=PPCC%202026%20photo%20takedown">sravani.r.seethi@gmail.com</a> with its number.</p>
+      <p class="small" style="margin-top:var(--s-4);max-width:62ch">Want a photo of you taken down? Email <a href="mailto:sravani.r.seethi@gmail.com?subject=PPCC%202026%20photo%20takedown">sravani.r.seethi@gmail.com</a> with its number.</p>
     </div>
   </section>
 
@@ -627,23 +404,5 @@
 </a>
 
 <script src="../../assets/js/wip.js" defer></script>
-<script>
-/* The highlights reel. It never moves on its own: the arrows scroll one
-   slide, and the track also swipes and scrolls natively. */
-(function () {
-  'use strict';
-  var track = document.getElementById('reel');
-  if (!track) return;
-  function slideWidth() {
-    var s = track.querySelector('.reel-slide');
-    return s ? s.getBoundingClientRect().width + parseFloat(getComputedStyle(track).columnGap || 0) : track.clientWidth;
-  }
-  Array.prototype.forEach.call(document.querySelectorAll('[data-reel]'), function (b) {
-    b.addEventListener('click', function () {
-      track.scrollBy({ left: slideWidth() * +b.dataset.reel, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
-    });
-  });
-})();
-</script>
 </body>
 </html>

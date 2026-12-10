@@ -16,6 +16,7 @@
    8. Journey explorer (the interactive mentor / mentee journeys)
    9. Utilities
   10. Print
+  11. Events: archive pages, highlight reels and galleries
 
    THEMING RULE
    Every color has its base value on bare :root. Dark mode only *redefines*
@@ -1286,4 +1287,358 @@ img.person-avatar { object-fit: cover; }
   table { min-width: 0; font-size: 9pt; }
   thead th { position: static; }
   a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 8pt; color: #666; }
+}
+
+/* ==========================================================================
+   11. EVENTS: THE ARCHIVE PAGES AND THEIR GALLERIES
+   Shared by every event under networking/ (PPCC 2026, EPPC 2026, and the
+   next). Promoted from the PPCC page on 9 Dec 2026, when EPPC became the
+   second page to need them.
+
+   An archive page: .hero, the day-by-day .prog-day / .slot recap, the dark
+   .allies band, and a .reel of highlights.
+   A gallery page: .gallery holding .gal-filters and the .gal-group grids
+   that tools/make-event-gallery.py writes, plus the .lb viewer, which
+   wip.js builds. Markup contract in networking/ppcc-2026/.
+   ========================================================================== */
+
+/* --- Hero -------------------------------------------------------------
+   Two columns: copy left, photo right. The photo used to sit full-bleed
+   BEHIND the copy, which buried "Hi, Women in Power!" on the screen under
+   this page's own headline — two headlines fighting, one of them blurred.
+   Giving each its own column means the photo is fully legible, including
+   that line, and nothing is scrimmed into mush.
+   ---------------------------------------------------------------------- */
+.hero {
+  position: relative; overflow: hidden;
+  background: var(--mast-b);
+  color: #fff;
+  padding-block: var(--s-7) var(--s-8);
+  isolation: isolate;
+}
+.hero::before {
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  background:
+    var(--bloom-rose) right -60px bottom -90px / 240px 240px no-repeat,
+    radial-gradient(900px 520px at 84% -10%, rgba(236,112,168,.38), transparent 62%),
+    radial-gradient(760px 460px at 2% 6%, rgba(255,184,150,.20), transparent 58%),
+    linear-gradient(160deg, rgba(59,11,78,.95) 0%, rgba(15,18,54,.98) 74%);
+}
+
+.hero-grid { display: grid; gap: var(--s-6); align-items: center; }
+@media (min-width: 1020px) {
+  .hero-grid { grid-template-columns: 1.02fr .98fr; gap: var(--s-7); }
+}
+
+.hero-figure { margin: 0; position: relative; }
+.hero-figure img {
+  width: 100%; display: block;
+  border-radius: var(--r-xl);
+  border: 1px solid rgba(255,255,255,.16);
+  box-shadow: 0 30px 70px rgba(0,0,0,.55);
+}
+/* A soft gradient bloom behind the frame, so it sits in the page rather
+   than looking pasted onto it. */
+.hero-figure::before {
+  content: ""; position: absolute; inset: -14px -14px -18px -14px; z-index: -1;
+  border-radius: calc(var(--r-xl) + 12px);
+  background: linear-gradient(135deg, #e7a3bb, #ae12a7 55%, #f1d09f); opacity: .45; filter: blur(28px);
+}
+.hero-figure figcaption {
+  margin-top: var(--s-3); font-size: var(--t-xs); color: rgba(255,255,255,.6);
+  letter-spacing: .04em;
+}
+.hero::after {
+  content: ""; position: absolute; inset: auto 0 0 0; height: 4px;
+  background: var(--ribbon);
+}
+.hero-badge {
+  display: inline-flex; align-items: center; gap: .6em;
+  border: 1px solid rgba(255,255,255,.26); border-radius: var(--r-pill);
+  padding: .45em 1.1em; font-family: var(--font-display);
+  font-size: var(--t-xs); font-weight: 700; letter-spacing: .13em;
+  text-transform: uppercase; color: rgba(255,255,255,.9);
+  backdrop-filter: blur(6px); background: rgba(255,255,255,.06);
+}
+.hero-badge .dot {
+  width: 7px; height: 7px; border-radius: 50%; background: var(--grad-magenta);
+  box-shadow: 0 0 0 4px rgba(215,32,208,.22);
+}
+.hero h1 {
+  font-size: clamp(2.4rem, 1.4rem + 4.6vw, 5rem);
+  line-height: 1.02; letter-spacing: -.02em; font-weight: 600;
+  margin-top: var(--s-5); max-width: 16ch; color: #fff;
+}
+.hero h1 .grad {
+  font-style: italic; font-weight: 500; padding-right: .06em;
+  background: linear-gradient(90deg, #f7b3cf, #f1d09f); -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.hero-sub {
+  font-size: clamp(1rem, .95rem + .4vw, 1.25rem);
+  color: rgba(255,255,255,.82); max-width: 54ch; margin-top: var(--s-5);
+}
+/* Base <strong> uses the body ink, which is dark: invisible on this hero. */
+.hero-sub strong { color: #fff; }
+/* Grid rather than flex: in the narrower left column these were wrapping
+   two-then-one, which reads as a mistake. auto-fit keeps them even at any
+   width. */
+.hero-facts {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+  gap: var(--s-4); margin-top: var(--s-6);
+  font-size: var(--t-sm); color: rgba(255,255,255,.72);
+}
+.hero-facts strong { color: #fff; font-weight: 600; display: block; font-family: var(--font-display); font-size: var(--t-base); }
+.hero-cta { display: flex; gap: var(--s-3); flex-wrap: wrap; margin-top: var(--s-6); }
+.hero .btn-ghost { color: #fff; border-color: rgba(255,255,255,.32); }
+.hero .btn-ghost:hover { border-color: #fff; background: rgba(255,255,255,.08); color: #fff; }
+
+/* --- Day programme --------------------------------------------------- */
+.prog-day { margin-top: var(--s-6); }
+.day-head { display: flex; align-items: baseline; gap: var(--s-4); flex-wrap: wrap; margin-bottom: var(--s-4); }
+.day-num {
+  font-family: var(--font-serif); font-size-adjust: var(--serif-adjust); font-weight: 600; font-size: clamp(2.4rem, 1.7rem + 2.2vw, 3.8rem);
+  line-height: 1; letter-spacing: -.02em;
+  background: var(--bloom-text); -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.day-date { font-family: var(--font-serif); font-size-adjust: var(--serif-adjust); font-weight: 600; font-size: var(--t-xl); color: var(--heading); }
+.day-tag {
+  font-family: var(--font-display); font-size: var(--t-xs); font-weight: 700;
+  letter-spacing: .12em; text-transform: uppercase; color: var(--ink-3);
+}
+
+.slot {
+  background: var(--surface); border: 1px solid var(--line);
+  border-radius: var(--r-lg); padding: var(--s-5) var(--s-5) var(--s-5) calc(var(--s-5) + 6px);
+  box-shadow: var(--sh-2); position: relative; overflow: hidden;
+}
+.slot + .slot { margin-top: var(--s-4); }
+.slot::before {
+  content: ""; position: absolute; inset: 0 auto 0 0; width: 6px; background: linear-gradient(180deg, var(--petal), var(--rose));
+}
+.slot-when {
+  font-family: var(--font-display); font-size: var(--t-xs); font-weight: 700;
+  letter-spacing: .1em; text-transform: uppercase; color: var(--accent);
+}
+.slot h3 { font-size: var(--t-2xl); margin-top: var(--s-2); letter-spacing: -.02em; }
+/* A session title links to its page in the PPCC catalog. It keeps the
+   heading colour, with a soft underline so it still reads as a link. */
+.slot h3 a { color: inherit; text-decoration: underline; text-decoration-thickness: 1.5px;
+             text-decoration-color: var(--petal); text-underline-offset: 5px; }
+.slot h3 a:hover { text-decoration-color: var(--rose); color: var(--rose); }
+.slot-where { font-size: var(--t-sm); color: var(--ink-3); margin-top: var(--s-2); }
+.slot-body { margin-top: var(--s-4); color: var(--ink-2); }
+.slot ul { margin-top: var(--s-3); padding-left: 1.1rem; }
+.slot li { font-size: 0.9375rem; color: var(--ink-2); }
+.slot-flag {
+  display: inline-flex; align-items: center; gap: .5em; margin-top: var(--s-4);
+  font-family: var(--font-display); font-size: var(--t-xs); font-weight: 700;
+  letter-spacing: .06em; text-transform: uppercase;
+  color: var(--joint); background: var(--joint-wash); border: 1px solid var(--joint-line);
+  border-radius: var(--r-pill); padding: .4em 1em;
+}
+
+/* Photos inside a programme slot. Each one evidences the claim in the
+   card above it — the packed room proves 600 seats is real, the stage
+   proves the panel is a proper production. A photo that is not doing
+   that job does not belong here. */
+/* On a wide screen the photo sits BESIDE the text rather than under it, so
+   it costs no vertical space at all. Stacked underneath, these were 808px
+   tall each — most of a screen per photo, on a page that already asks for
+   a lot of scrolling. */
+@media (min-width: 900px) {
+  .slot-split {
+    display: grid; grid-template-columns: 1fr minmax(0, 400px);
+    gap: var(--s-5); align-items: start;
+  }
+  .slot-split .slot-figure { margin-top: 0; }
+}
+.slot-figure { margin: var(--s-5) 0 0; }
+.slot-figure img {
+  width: 100%; display: block; border-radius: var(--r-md);
+  border: 1px solid var(--line);
+}
+/* Stacked on narrow screens, 4:3 is still tall. Crop to a band. */
+@media (max-width: 899px) {
+  .slot-figure img { aspect-ratio: 16 / 9; object-fit: cover; }
+}
+.slot-figure figcaption {
+  font-size: var(--t-xs); color: var(--ink-3); margin-top: var(--s-2);
+  letter-spacing: .03em;
+}
+
+/* --- Allies band ----------------------------------------------------- */
+.allies {
+  border-radius: var(--r-xl); padding: var(--s-6);
+  background:
+    var(--bloom-rose) right -60px top -60px / 220px 220px no-repeat,
+    radial-gradient(700px 320px at 88% -30%, var(--mast-glow-1), transparent 62%),
+    linear-gradient(150deg, var(--mast-a) 0%, var(--mast-b) 100%);
+  color: #fff; position: relative; overflow: hidden; border: 1px solid var(--line);
+}
+.allies::after { content: ""; position: absolute; inset: auto 0 0 0; height: 4px; background: var(--ribbon); }
+.allies h2, .allies h3 { color: #fff; }
+.allies p { color: rgba(255,255,255,.82); }
+.allies .eyebrow { color: #f7b3cf; }
+
+/* The band carries links on archive pages; the site's link colour is dark
+   purple and vanished on the plum. */
+.allies a:not(.btn) { color: #f7b3cf; text-decoration-color: rgba(247, 179, 207, .5); }
+.allies a:not(.btn):hover { color: #fff; }
+.slot-figure a { display: block; }
+
+/* --- The highlights reel ------------------------------------------------
+   Without JavaScript: a strip of photos you scroll sideways.
+   With it (wip.js adds .is-live): one stage where the slides crossfade on
+   their own, each with a slow push-in, and a video plays when its turn
+   comes. A pause button, a dot per slide and arrows sit underneath.
+
+   It stops itself when it is off screen, when the tab is hidden, while the
+   pointer is over it and while anything inside it has focus. With "reduce
+   motion" set, it never starts on its own: the reader presses play. A pause
+   control is not optional for anything that moves by itself for more than
+   five seconds (WCAG 2.2.2).
+
+   Each slide names its own thumbnail in data-bg; wip.js turns it into
+   --bg, which fills the frame behind
+   the photo as a soft blur, so a portrait shot is never cropped to fit a
+   landscape stage. */
+.reel { margin-top: var(--s-5); }
+.reel-stage { display: flex; gap: var(--s-4); overflow-x: auto; overscroll-behavior-x: contain;
+              scroll-snap-type: x mandatory; padding: 2px 2px var(--s-3); }
+.reel-slide { flex: 0 0 auto; scroll-snap-align: start; margin: 0; position: relative; }
+.reel-slide img, .reel-slide video {
+  display: block; height: clamp(300px, 54vh, 460px); width: auto; max-width: min(82vw, 720px);
+  object-fit: cover; border-radius: var(--r-lg); border: 1px solid var(--line); background: var(--surface-2);
+}
+.reel-slide figcaption { font-size: var(--t-sm); color: var(--ink-2); margin-top: var(--s-2); max-width: 40ch; }
+.reel-n { display: block; font-family: var(--font-display); font-size: var(--t-xs); font-weight: 600; color: var(--ink-3); margin-top: 2px; }
+.reel-bar { display: none; }
+
+.reel.is-live .reel-stage {
+  display: block; position: relative; overflow: hidden; padding: 0; scroll-snap-type: none;
+  aspect-ratio: 16 / 9; border-radius: var(--r-xl); background: #120a1e; box-shadow: var(--sh-2);
+  isolation: isolate;
+}
+@media (max-width: 700px) { .reel.is-live .reel-stage { aspect-ratio: 4 / 5; } }
+.reel.is-live .reel-slide { position: absolute; inset: 0; opacity: 0; visibility: hidden;
+                            transition: opacity 1.2s var(--ease), visibility 0s linear 1.2s; }
+.reel.is-live .reel-slide.is-on { opacity: 1; visibility: visible; z-index: 1;
+                                  transition: opacity 1.2s var(--ease), visibility 0s; }
+.reel.is-live .reel-slide::before {
+  content: ""; position: absolute; inset: -40px; z-index: -1;
+  background: var(--bg) center / cover no-repeat; filter: blur(28px) brightness(.45) saturate(1.15);
+}
+.reel.is-live .reel-slide > a, .reel.is-live .reel-slide > video { position: absolute; inset: 0; }
+.reel.is-live .reel-slide > a { display: block; overflow: hidden; }
+.reel.is-live .reel-slide img, .reel.is-live .reel-slide video {
+  width: 100%; height: 100%; max-width: none; object-fit: contain;
+  border: 0; border-radius: 0; background: transparent;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .reel.is-live .reel-slide img { transform: scale(1); }
+  .reel.is-live .reel-slide.is-on img { transform: scale(1.07); transition: transform var(--reel-ms, 6s) linear; }
+  .reel.is-live.is-paused .reel-slide.is-on img { transition: none; }
+}
+.reel.is-live .reel-slide figcaption {
+  position: absolute; left: 0; right: 0; bottom: 0; margin: 0; max-width: none; pointer-events: none;
+  padding: var(--s-7) var(--s-5) var(--s-4); color: #fff; font-family: var(--font-serif);
+  font-size-adjust: var(--serif-adjust); font-size: clamp(1.1rem, .9rem + .8vw, 1.5rem);
+  background: linear-gradient(to top, rgba(10, 5, 20, .85), rgba(10, 5, 20, .35) 60%, transparent);
+}
+.reel.is-live .reel-n { color: rgba(255, 255, 255, .72); font-size: var(--t-xs); }
+
+.reel.is-live .reel-bar { display: flex; align-items: center; gap: var(--s-3); margin-top: var(--s-3); flex-wrap: wrap; }
+.reel-btn {
+  appearance: none; cursor: pointer; min-width: 44px; height: 44px; padding: 0 var(--s-3);
+  border-radius: var(--r-pill); border: 1px solid var(--line); background: var(--surface);
+  color: var(--heading); font-family: var(--font-display); font-weight: 600; font-size: var(--t-sm);
+}
+.reel-btn:hover { border-color: var(--accent); color: var(--accent); }
+.reel-dots { display: flex; gap: 6px; flex-wrap: wrap; flex: 1; align-items: center; }
+.reel-dot { appearance: none; cursor: pointer; border: 0; padding: 0; width: 22px; height: 6px;
+            border-radius: var(--r-pill); background: var(--line); position: relative; overflow: hidden; }
+.reel-dot:hover { background: var(--ink-3); }
+.reel-dot[aria-current="true"]::after {
+  content: ""; position: absolute; inset: 0; background: var(--ribbon); transform-origin: left center;
+  animation: reel-fill var(--reel-ms, 6s) linear forwards;
+}
+.reel.is-paused .reel-dot[aria-current="true"]::after { animation-play-state: paused; }
+@keyframes reel-fill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@media (prefers-reduced-motion: reduce) {
+  .reel.is-live .reel-slide, .reel.is-live .reel-slide.is-on { transition: none; }
+  .reel-dot[aria-current="true"]::after { animation: none; transform: none; }
+}
+
+/* --- The gallery ---------------------------------------------------------- */
+.crumb { margin-top: var(--s-6); font-family: var(--font-display); font-size: var(--t-sm); font-weight: 600; }
+.crumb a { text-decoration: none; }
+.gal-head h1 { font-size: clamp(2.2rem, 1.5rem + 3vw, 3.6rem); letter-spacing: -.02em; line-height: 1.05; margin-top: var(--s-3); }
+.gal-head p { color: var(--ink-2); max-width: 64ch; margin-top: var(--s-3); }
+.gal-head .fine { font-size: var(--t-sm); color: var(--ink-3); }
+
+/* The filters reuse the community roll's chips and their bar, so they look
+   and behave like the only other filter on the site. */
+.gal-filters { margin-top: var(--s-5); position: sticky; top: 0; z-index: 15; }
+
+.gal-group { margin-top: var(--s-6); }
+.gal-group h2 { font-size: var(--t-2xl); display: flex; align-items: baseline; gap: var(--s-3); flex-wrap: wrap; }
+.gal-count { font-family: var(--font-display); font-size: var(--t-sm); font-weight: 600; color: var(--ink-3); letter-spacing: 0; }
+
+/* Uniform tiles. Most of these are full-length portraits at the photo
+   wall, so the crop sits high, where the faces are. The whole photo is
+   one click away. */
+.gal { list-style: none; padding: 0; margin: var(--s-4) 0 0; max-width: none;
+       display: grid; gap: 8px; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+.gal li { margin: 0; position: relative; }
+.gal a { display: block; border-radius: var(--r-md); overflow: hidden; background: var(--surface-2);
+         outline-offset: 3px; }
+.gal img { width: 100%; aspect-ratio: 4 / 5; height: auto; object-fit: cover; object-position: 50% 28%;
+           transition: transform .35s var(--ease), filter .35s var(--ease); }
+.gal a:hover img { transform: scale(1.03); }
+@media (prefers-reduced-motion: reduce) { .gal img { transition: none; } .gal a:hover img { transform: none; } }
+.gal-n { position: absolute; left: 6px; bottom: 6px; pointer-events: none;
+         font-family: var(--font-display); font-size: 11px; font-weight: 700; letter-spacing: .02em;
+         color: #fff; background: rgba(20, 10, 35, .62); border-radius: var(--r-pill); padding: .1em .6em;
+         font-variant-numeric: lining-nums tabular-nums; }
+.gal li:target a { box-shadow: 0 0 0 3px var(--accent); }
+
+/* --- The viewer ------------------------------------------------------ */
+.lb { padding: 0; border: 0; width: 100vw; height: 100vh; max-width: none; max-height: none;
+      background: rgba(12, 6, 22, .96); color: #fff; }
+.lb::backdrop { background: rgba(12, 6, 22, .96); }
+.lb-in { height: 100vh; height: 100dvh; display: grid; grid-template-rows: auto minmax(0, 1fr) auto; }
+.lb-top, .lb-bot { display: flex; align-items: center; justify-content: space-between; gap: var(--s-3);
+                   flex-wrap: wrap; padding: var(--s-3) var(--s-4); }
+.lb-title { font-family: var(--font-display); font-weight: 600; font-size: var(--t-sm); color: rgba(255,255,255,.86); }
+.lb-title b { color: #fff; }
+.lb-stage { position: relative; min-height: 0; overflow: hidden; display: grid; place-items: center; padding: 0 var(--s-6); }
+/* A percentage height does not resolve inside this grid cell, so a tall
+   photo grew past it and pushed Download off the bottom of the screen.
+   Size it from the screen instead, leaving room for both bars. */
+.lb-stage img { max-width: 100%; max-height: calc(100vh - 150px); max-height: calc(100dvh - 150px);
+                width: auto; height: auto; object-fit: contain; border-radius: 6px; }
+.lb-btn { appearance: none; cursor: pointer; border: 1px solid rgba(255,255,255,.28); background: rgba(255,255,255,.06);
+          color: #fff; border-radius: var(--r-pill); padding: .5em 1.05em; font-family: var(--font-display);
+          font-weight: 600; font-size: var(--t-sm); text-decoration: none; display: inline-flex; align-items: center; gap: .4em; }
+.lb-btn:hover { background: rgba(255,255,255,.16); color: #fff; }
+.lb-nav { position: absolute; top: 50%; transform: translateY(-50%); width: 48px; height: 48px; border-radius: 50%;
+          display: grid; place-items: center; font-size: 1.4rem; padding: 0; }
+.lb-prev { left: var(--s-3); } .lb-next { right: var(--s-3); }
+.lb-actions { display: flex; gap: var(--s-2); flex-wrap: wrap; }
+.lb-copied { font-size: var(--t-xs); color: #7ee2b8; min-width: 6em; }
+@media (max-width: 640px) {
+  .lb-stage { padding: 0 var(--s-2); }
+  .lb-stage img { max-height: calc(100vh - 220px); max-height: calc(100dvh - 220px); }
+  .lb-nav { width: 40px; height: 40px; top: auto; bottom: var(--s-2); transform: none; }
+}
+
+@media print {
+  .hero { background: #fff; color: #000; padding-block: var(--s-4); }
+  .hero::before, .hero::after, .hero-figure::before { display: none; }
+  .hero h1, .hero-sub, .hero-facts, .hero-facts strong { color: #000; }
+  .hero h1 .grad { -webkit-text-fill-color: #3b0b4e; color: #3b0b4e; }
+  .hero-cta, .reel-bar, .gal-filters, .lb { display: none; }
+  .reel.is-live .reel-stage { aspect-ratio: auto; }
+  .slot { box-shadow: none; break-inside: avoid; }
+  .gal img { aspect-ratio: auto; }
 }

@@ -124,8 +124,9 @@ def write_grid(out, manifest):
         rows.append('    <ul class="gal">')
         for p in ps:
             n, f = p["n"], p["file"]
-            cr = f' data-credit="{html.escape(p["credit"])}"' if p.get("credit") else ""
-            rows.append(f'      <li id="p{n}"><a href="f/{f}" data-n="{n}"{cr}><img src="t/{f}" width="{p["tw"]}" height="{p["th"]}" '
+            # No per-photo credit in the page: one credit line on the page is
+            # enough, and the credit stays inside each downloaded file.
+            rows.append(f'      <li id="p{n}"><a href="f/{f}" data-n="{n}"><img src="t/{f}" width="{p["tw"]}" height="{p["th"]}" '
                         f'loading="lazy" alt="{alt}. Photo {n}."></a><span class="gal-n" aria-hidden="true">{n}</span></li>')
         rows.append('    </ul>')
         rows.append('  </section>')
