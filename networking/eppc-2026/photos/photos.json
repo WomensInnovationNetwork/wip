@@ -1,0 +1,798 @@
+{
+ "groups": [
+  {
+   "id": "room",
+   "title": "The room",
+   "alt": "Women in Power at EPPC 2026, Copenhagen: the room",
+   "count": 40
+  },
+  {
+   "id": "stage",
+   "title": "On stage",
+   "alt": "Women in Power at EPPC 2026, Copenhagen: on stage",
+   "count": 38
+  }
+ ],
+ "photos": [
+  {
+   "n": 1,
+   "file": "001.jpg",
+   "group": "room",
+   "w": 2048,
+   "h": 1365,
+   "tw": 600,
+   "th": 400,
+   "credit": "Matteo Cogliati"
+  },
+  {
+   "n": 2,
+   "file": "002.jpg",
+   "group": "room",
+   "w": 2048,
+   "h": 1365,
+   "tw": 600,
+   "th": 400,
+   "credit": "Matteo Cogliati"
+  },
+  {
+   "n": 3,
+   "file": "003.jpg",
+   "group": "room",
+   "w": 2048,
+   "h": 1365,
+   "tw": 600,
+   "th": 400,
+   "credit": "Matteo Cogliati"
+  },
+  {
+   "n": 4,
+   "file": "004.jpg",
+   "group": "room",
+   "w": 2048,
+   "h": 1365,
+   "tw": 600,
+   "th": 400,
+   "credit": "Matteo Cogliati"
+  },
+  {
+   "n": 5,
+   "file": "005.jpg",
+   "group": "room",
+   "w": 2048,
+   "h": 1365,
+   "tw": 600,
+   "th": 400,
+   "credit": "Matteo Cogliati"
+  },
+  {
+   "n": 6,
+   "file": "006.jpg",
+   "group": "room",
+   "w": 2048,
+   "h": 1365,
+   "tw": 600,
+   "th": 400,
+   "credit": "Matteo Cogliati"
+  },
+  {
+   "n": 7,
+   "file": "007.jpg",
+   "group": "room",
+   "w": 2048,
+   "h": 1365,
+   "tw": 600,
+   "th": 400,
+   "credit": "Matteo Cogliati"
+  },
+  {
+   "n": 8,
+   "file": "008.jpg",
+   "group": "room",
+   "w": 2048,
+   "h": 1365,
+   "tw": 600,
+   "th": 400,
+   "credit": "Matteo Cogliati"
+  },
+  {
+   "n": 9,
+   "file": "009.jpg",
+   "group": "room",
+   "w": 2048,
+   "h": 1365,
+   "tw": 600,
+   "th": 400,
+   "credit": "Matteo Cogliati"
+  },
+  {
+   "n": 10,
+   "file": "010.jpg",
+   "group": "room",
+   "w": 2048,
+   "h": 1365,
+   "tw": 600,
+   "th": 400,
+   "credit": "Matteo Cogliati"
+  },
+  {
+   "n": 11,
+   "file": "011.jpg",
+   "group": "room",
+   "w": 2048,
+   "h": 1365,
+   "tw": 600,
+   "th": 400,
+   "credit": "Matteo Cogliati"
+  },
+  {
+   "n": 12,
+   "file": "012.jpg",
+   "group": "room",
+   "w": 2048,
+   "h": 1365,
+   "tw": 600,
+   "th": 400,
+   "credit": "Matteo Cogliati"
+  },
+  {
+   "n": 13,
+   "file": "013.jpg",
+   "group": "room",
+   "w": 2048,
+   "h": 1365,
+   "tw": 600,
+   "th": 400,
+   "credit": "Matteo Cogliati"
+  },
+  {
+   "n": 14,
+   "file": "014.jpg",
+   "group": "room",
+   "w": 2048,
+   "h": 1365,
+   "tw": 600,
+   "th": 400,
+   "credit": "Matteo Cogliati"
+  },
+  {
+   "n": 15,
+   "file": "015.jpg",
+   "group": "room",
+   "w": 2048,
+   "h": 1365,
+   "tw": 600,
+   "th": 400,
+   "credit": "Matteo Cogliati"
+  },
+  {
+   "n": 16,
+   "file": "016.jpg",
+   "group": "room",
+   "w": 2048,
+   "h": 1365,
+   "tw": 600,
+   "th": 400,
+   "credit": "Matteo Cogliati"
+  },
+  {
+   "n": 17,
+   "file": "017.jpg",
+   "group": "room",
+   "w": 2048,
+   "h": 1365,
+   "tw": 600,
+   "th": 400,
+   "credit": "Matteo Cogliati"
+  },
+  {
+   "n": 18,
+   "file": "018.jpg",
+   "group": "room",
+   "w": 2048,
+   "h": 1365,
+   "tw": 600,
+   "th": 400,
+   "credit": "Matteo Cogliati"
+  },
+  {
+   "n": 19,
+   "file": "019.jpg",
+   "group": "room",
+   "w": 2048,
+   "h": 1365,
+   "tw": 600,
+   "th": 400,
+   "credit": "Matteo Cogliati"
+  },
+  {
+   "n": 20,
+   "file": "020.jpg",
+   "group": "room",
+   "w": 2048,
+   "h": 1365,
+   "tw": 600,
+   "th": 400,
+   "credit": "Matteo Cogliati"
+  },
+  {
+   "n": 21,
+   "file": "021.jpg",
+   "group": "room",
+   "w": 2048,
+   "h": 1365,
+   "tw": 600,
+   "th": 400,
+   "credit": "Matteo Cogliati"
+  },
+  {
+   "n": 22,
+   "file": "022.jpg",
+   "group": "room",
+   "w": 2048,
+   "h": 1365,
+   "tw": 600,
+   "th": 400,
+   "credit": "Matteo Cogliati"
+  },
+  {
+   "n": 23,
+   "file": "023.jpg",
+   "group": "room",
+   "w": 2048,
+   "h": 1365,
+   "tw": 600,
+   "th": 400,
+   "credit": "Matteo Cogliati"
+  },
+  {
+   "n": 24,
+   "file": "024.jpg",
+   "group": "room",
+   "w": 2048,
+   "h": 1365,
+   "tw": 600,
+   "th": 400,
+   "credit": "Matteo Cogliati"
+  },
+  {
+   "n": 25,
+   "file": "025.jpg",
+   "group": "room",
+   "w": 2048,
+   "h": 1365,
+   "tw": 600,
+   "th": 400,
+   "credit": "Matteo Cogliati"
+  },
+  {
+   "n": 26,
+   "file": "026.jpg",
+   "group": "room",
+   "w": 2048,
+   "h": 1365,
+   "tw": 600,
+   "th": 400,
+   "credit": "Matteo Cogliati"
+  },
+  {
+   "n": 27,
+   "file": "027.jpg",
+   "group": "room",
+   "w": 2048,
+   "h": 1365,
+   "tw": 600,
+   "th": 400,
+   "credit": "Matteo Cogliati"
+  },
+  {
+   "n": 28,
+   "file": "028.jpg",
+   "group": "room",
+   "w": 2048,
+   "h": 1365,
+   "tw": 600,
+   "th": 400,
+   "credit": "Matteo Cogliati"
+  },
+  {
+   "n": 29,
+   "file": "029.jpg",
+   "group": "room",
+   "w": 2048,
+   "h": 1365,
+   "tw": 600,
+   "th": 400,
+   "credit": "Matteo Cogliati"
+  },
+  {
+   "n": 30,
+   "file": "030.jpg",
+   "group": "room",
+   "w": 2048,
+   "h": 1364,
+   "tw": 600,
+   "th": 400,
+   "credit": "Matteo Cogliati"
+  },
+  {
+   "n": 31,
+   "file": "031.jpg",
+   "group": "room",
+   "w": 2048,
+   "h": 1365,
+   "tw": 600,
+   "th": 400,
+   "credit": "Matteo Cogliati"
+  },
+  {
+   "n": 32,
+   "file": "032.jpg",
+   "group": "room",
+   "w": 2048,
+   "h": 1365,
+   "tw": 600,
+   "th": 400,
+   "credit": "Matteo Cogliati"
+  },
+  {
+   "n": 33,
+   "file": "033.jpg",
+   "group": "room",
+   "w": 2048,
+   "h": 1365,
+   "tw": 600,
+   "th": 400,
+   "credit": "Matteo Cogliati"
+  },
+  {
+   "n": 34,
+   "file": "034.jpg",
+   "group": "room",
+   "w": 2048,
+   "h": 1365,
+   "tw": 600,
+   "th": 400,
+   "credit": "Matteo Cogliati"
+  },
+  {
+   "n": 35,
+   "file": "035.jpg",
+   "group": "room",
+   "w": 2048,
+   "h": 1365,
+   "tw": 600,
+   "th": 400,
+   "credit": "Matteo Cogliati"
+  },
+  {
+   "n": 36,
+   "file": "036.jpg",
+   "group": "room",
+   "w": 2048,
+   "h": 1365,
+   "tw": 600,
+   "th": 400,
+   "credit": "Matteo Cogliati"
+  },
+  {
+   "n": 37,
+   "file": "037.jpg",
+   "group": "room",
+   "w": 2048,
+   "h": 1365,
+   "tw": 600,
+   "th": 400,
+   "credit": "Matteo Cogliati"
+  },
+  {
+   "n": 38,
+   "file": "038.jpg",
+   "group": "room",
+   "w": 2048,
+   "h": 1365,
+   "tw": 600,
+   "th": 400,
+   "credit": "Matteo Cogliati"
+  },
+  {
+   "n": 39,
+   "file": "039.jpg",
+   "group": "room",
+   "w": 2048,
+   "h": 1365,
+   "tw": 600,
+   "th": 400,
+   "credit": "Matteo Cogliati"
+  },
+  {
+   "n": 40,
+   "file": "040.jpg",
+   "group": "room",
+   "w": 2048,
+   "h": 1365,
+   "tw": 600,
+   "th": 400,
+   "credit": "Matteo Cogliati"
+  },
+  {
+   "n": 41,
+   "file": "041.jpg",
+   "group": "stage",
+   "w": 2048,
+   "h": 1365,
+   "tw": 600,
+   "th": 400,
+   "credit": "Matteo Cogliati"
+  },
+  {
+   "n": 42,
+   "file": "042.jpg",
+   "group": "stage",
+   "w": 2048,
+   "h": 1365,
+   "tw": 600,
+   "th": 400,
+   "credit": "Matteo Cogliati"
+  },
+  {
+   "n": 43,
+   "file": "043.jpg",
+   "group": "stage",
+   "w": 2048,
+   "h": 1365,
+   "tw": 600,
+   "th": 400,
+   "credit": "Matteo Cogliati"
+  },
+  {
+   "n": 44,
+   "file": "044.jpg",
+   "group": "stage",
+   "w": 2048,
+   "h": 1365,
+   "tw": 600,
+   "th": 400,
+   "credit": "Matteo Cogliati"
+  },
+  {
+   "n": 45,
+   "file": "045.jpg",
+   "group": "stage",
+   "w": 2048,
+   "h": 1365,
+   "tw": 600,
+   "th": 400,
+   "credit": "Matteo Cogliati"
+  },
+  {
+   "n": 46,
+   "file": "046.jpg",
+   "group": "stage",
+   "w": 2048,
+   "h": 1365,
+   "tw": 600,
+   "th": 400,
+   "credit": "Matteo Cogliati"
+  },
+  {
+   "n": 47,
+   "file": "047.jpg",
+   "group": "stage",
+   "w": 2048,
+   "h": 1365,
+   "tw": 600,
+   "th": 400,
+   "credit": "Matteo Cogliati"
+  },
+  {
+   "n": 48,
+   "file": "048.jpg",
+   "group": "stage",
+   "w": 2048,
+   "h": 1365,
+   "tw": 600,
+   "th": 400,
+   "credit": "Matteo Cogliati"
+  },
+  {
+   "n": 49,
+   "file": "049.jpg",
+   "group": "stage",
+   "w": 2048,
+   "h": 1365,
+   "tw": 600,
+   "th": 400,
+   "credit": "Matteo Cogliati"
+  },
+  {
+   "n": 50,
+   "file": "050.jpg",
+   "group": "stage",
+   "w": 2048,
+   "h": 1365,
+   "tw": 600,
+   "th": 400,
+   "credit": "Matteo Cogliati"
+  },
+  {
+   "n": 51,
+   "file": "051.jpg",
+   "group": "stage",
+   "w": 2048,
+   "h": 1365,
+   "tw": 600,
+   "th": 400,
+   "credit": "Matteo Cogliati"
+  },
+  {
+   "n": 52,
+   "file": "052.jpg",
+   "group": "stage",
+   "w": 2048,
+   "h": 1365,
+   "tw": 600,
+   "th": 400,
+   "credit": "Matteo Cogliati"
+  },
+  {
+   "n": 53,
+   "file": "053.jpg",
+   "group": "stage",
+   "w": 2048,
+   "h": 1365,
+   "tw": 600,
+   "th": 400,
+   "credit": "Matteo Cogliati"
+  },
+  {
+   "n": 54,
+   "file": "054.jpg",
+   "group": "stage",
+   "w": 2048,
+   "h": 1364,
+   "tw": 600,
+   "th": 400,
+   "credit": "Matteo Cogliati"
+  },
+  {
+   "n": 55,
+   "file": "055.jpg",
+   "group": "stage",
+   "w": 2048,
+   "h": 1365,
+   "tw": 600,
+   "th": 400,
+   "credit": "Matteo Cogliati"
+  },
+  {
+   "n": 56,
+   "file": "056.jpg",
+   "group": "stage",
+   "w": 2048,
+   "h": 1365,
+   "tw": 600,
+   "th": 400,
+   "credit": "Matteo Cogliati"
+  },
+  {
+   "n": 57,
+   "file": "057.jpg",
+   "group": "stage",
+   "w": 2048,
+   "h": 1365,
+   "tw": 600,
+   "th": 400,
+   "credit": "Matteo Cogliati"
+  },
+  {
+   "n": 58,
+   "file": "058.jpg",
+   "group": "stage",
+   "w": 2048,
+   "h": 1365,
+   "tw": 600,
+   "th": 400,
+   "credit": "Matteo Cogliati"
+  },
+  {
+   "n": 59,
+   "file": "059.jpg",
+   "group": "stage",
+   "w": 2048,
+   "h": 1365,
+   "tw": 600,
+   "th": 400,
+   "credit": "Matteo Cogliati"
+  },
+  {
+   "n": 60,
+   "file": "060.jpg",
+   "group": "stage",
+   "w": 2048,
+   "h": 1365,
+   "tw": 600,
+   "th": 400,
+   "credit": "Matteo Cogliati"
+  },
+  {
+   "n": 61,
+   "file": "061.jpg",
+   "group": "stage",
+   "w": 2048,
+   "h": 1365,
+   "tw": 600,
+   "th": 400,
+   "credit": "Matteo Cogliati"
+  },
+  {
+   "n": 62,
+   "file": "062.jpg",
+   "group": "stage",
+   "w": 2048,
+   "h": 1365,
+   "tw": 600,
+   "th": 400,
+   "credit": "Matteo Cogliati"
+  },
+  {
+   "n": 63,
+   "file": "063.jpg",
+   "group": "stage",
+   "w": 2048,
+   "h": 1365,
+   "tw": 600,
+   "th": 400,
+   "credit": "Matteo Cogliati"
+  },
+  {
+   "n": 64,
+   "file": "064.jpg",
+   "group": "stage",
+   "w": 2048,
+   "h": 1364,
+   "tw": 600,
+   "th": 400,
+   "credit": "Matteo Cogliati"
+  },
+  {
+   "n": 65,
+   "file": "065.jpg",
+   "group": "stage",
+   "w": 2048,
+   "h": 1365,
+   "tw": 600,
+   "th": 400,
+   "credit": "Matteo Cogliati"
+  },
+  {
+   "n": 66,
+   "file": "066.jpg",
+   "group": "stage",
+   "w": 2048,
+   "h": 1365,
+   "tw": 600,
+   "th": 400,
+   "credit": "Matteo Cogliati"
+  },
+  {
+   "n": 67,
+   "file": "067.jpg",
+   "group": "stage",
+   "w": 2048,
+   "h": 1365,
+   "tw": 600,
+   "th": 400,
+   "credit": "Matteo Cogliati"
+  },
+  {
+   "n": 68,
+   "file": "068.jpg",
+   "group": "stage",
+   "w": 2048,
+   "h": 1365,
+   "tw": 600,
+   "th": 400,
+   "credit": "Matteo Cogliati"
+  },
+  {
+   "n": 69,
+   "file": "069.jpg",
+   "group": "stage",
+   "w": 2048,
+   "h": 1365,
+   "tw": 600,
+   "th": 400,
+   "credit": "Matteo Cogliati"
+  },
+  {
+   "n": 70,
+   "file": "070.jpg",
+   "group": "stage",
+   "w": 2048,
+   "h": 1365,
+   "tw": 600,
+   "th": 400,
+   "credit": "Matteo Cogliati"
+  },
+  {
+   "n": 71,
+   "file": "071.jpg",
+   "group": "stage",
+   "w": 2048,
+   "h": 1365,
+   "tw": 600,
+   "th": 400,
+   "credit": "Matteo Cogliati"
+  },
+  {
+   "n": 72,
+   "file": "072.jpg",
+   "group": "stage",
+   "w": 2048,
+   "h": 1364,
+   "tw": 600,
+   "th": 400,
+   "credit": "Matteo Cogliati"
+  },
+  {
+   "n": 73,
+   "file": "073.jpg",
+   "group": "stage",
+   "w": 2048,
+   "h": 1365,
+   "tw": 600,
+   "th": 400,
+   "credit": "Matteo Cogliati"
+  },
+  {
+   "n": 74,
+   "file": "074.jpg",
+   "group": "stage",
+   "w": 2048,
+   "h": 1365,
+   "tw": 600,
+   "th": 400,
+   "credit": "Matteo Cogliati"
+  },
+  {
+   "n": 75,
+   "file": "075.jpg",
+   "group": "stage",
+   "w": 2048,
+   "h": 1365,
+   "tw": 600,
+   "th": 400,
+   "credit": "Matteo Cogliati"
+  },
+  {
+   "n": 76,
+   "file": "076.jpg",
+   "group": "stage",
+   "w": 2048,
+   "h": 1365,
+   "tw": 600,
+   "th": 400,
+   "credit": "Matteo Cogliati"
+  },
+  {
+   "n": 77,
+   "file": "077.jpg",
+   "group": "stage",
+   "w": 2048,
+   "h": 1365,
+   "tw": 600,
+   "th": 400,
+   "credit": "Matteo Cogliati"
+  },
+  {
+   "n": 78,
+   "file": "078.jpg",
+   "group": "stage",
+   "w": 640,
+   "h": 427,
+   "tw": 600,
+   "th": 400,
+   "credit": ""
+  }
+ ]
+}

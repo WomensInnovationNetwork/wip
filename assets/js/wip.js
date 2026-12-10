@@ -4,6 +4,7 @@
    Two things live here:
      1. Theme control  — light / dark / follow the system, remembered.
      2. Journey explorer — the interactive mentor and mentee walkthroughs.
+     6. Event highlights reel, and 7. event gallery, for networking/<event>/.
 
    Both are progressive enhancements. With JavaScript off, the theme follows
    the operating system and every journey renders in full as a plain list.
@@ -604,6 +605,239 @@
     });
   }
 
+  /* ======================================================================
+     6. EVENT HIGHLIGHTS REEL
+
+     Turns a scrollable strip of .reel-slide figures into one stage where
+     the slides crossfade on their own. Without JavaScript the strip is
+     still there and scrolls, so nothing is lost.
+
+     It only moves when someone can see it: never off screen, never in a
+     hidden tab, never under the pointer or while it holds focus. With
+     "reduce motion" set it waits for the reader to press play. A video
+     slide plays (muted) when its turn comes and hands on when it ends.
+     ====================================================================== */
+
+  function initReel(root) {
+    var stage = root.querySelector('.reel-stage');
+    var slides = Array.prototype.slice.call(root.querySelectorAll('.reel-slide'));
+    if (!stage || slides.length < 2) return;
+
+    var MS = parseInt(root.getAttribute('data-interval'), 10) || 6000;
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var i = 0, timer = null;
+    var userPaused = reduce, hover = false, focused = false, inView = false;
+
+    root.classList.add('is-live');
+    stage.setAttribute('aria-live', 'off');
+    slides.forEach(function (s, n) {
+      // The blurred backdrop. A relative url() in a custom property resolves
+      // against the stylesheet that uses it (assets/css/), not the page, so
+      // the address is made absolute here, from the page.
+      var bg = s.getAttribute('data-bg');
+      if (bg) s.style.setProperty('--bg', 'url("' + new URL(bg, document.baseURI).href + '")');
+      s.setAttribute('role', 'group');
+      s.setAttribute('aria-roledescription', 'slide');
+      s.setAttribute('aria-label', (n + 1) + ' of ' + slides.length);
+    });
+
+    var bar = document.createElement('div');
+    bar.className = 'reel-bar';
+    bar.innerHTML =
+      '<button type="button" class="reel-btn" data-reel-play aria-pressed="false"></button>' +
+      '<div class="reel-dots" role="group" aria-label="Choose a highlight"></div>' +
+      '<button type="button" class="reel-btn" data-reel-step="-1" aria-label="Previous highlight">&larr;</button>' +
+      '<button type="button" class="reel-btn" data-reel-step="1" aria-label="Next highlight">&rarr;</button>';
+    root.appendChild(bar);
+    var playBtn = bar.querySelector('[data-reel-play]');
+    var dotsBox = bar.querySelector('.reel-dots');
+    var dots = slides.map(function (s, n) {
+      var d = document.createElement('button');
+      d.type = 'button'; d.className = 'reel-dot';
+      d.setAttribute('aria-label', 'Highlight ' + (n + 1));
+      d.addEventListener('click', function () { go(n); });
+      dotsBox.appendChild(d);
+      return d;
+    });
+
+    function video(s) { return s.querySelector('video'); }
+    function running() { return !userPaused && !hover && !focused && inView && !document.hidden; }
+
+    // Restart the progress fill on the current dot: dropping and re-adding
+    // aria-current re-creates the ::after, which restarts its animation.
+    function restartFill() {
+      dots.forEach(function (d) { d.removeAttribute('aria-current'); });
+      void dotsBox.offsetWidth;
+      dots[i].setAttribute('aria-current', 'true');
+    }
+
+    function schedule() {
+      window.clearTimeout(timer);
+      if (!running()) return;
+      var v = video(slides[i]);
+      if (v) {
+        v.muted = true;
+        root.style.setProperty('--reel-ms', (isFinite(v.duration) && v.duration ? v.duration : 12) + 's');
+        var p = v.play(); if (p && p.catch) p.catch(function () {});
+        v.onended = function () { if (running()) go(i + 1); };
+      } else {
+        root.style.setProperty('--reel-ms', (MS / 1000) + 's');
+        timer = window.setTimeout(function () { go(i + 1); }, MS);
+      }
+    }
+
+    function go(n) {
+      var old = video(slides[i]); if (old) { old.pause(); old.onended = null; }
+      slides[i].classList.remove('is-on');
+      i = (n + slides.length) % slides.length;
+      slides[i].classList.add('is-on');
+      var v = video(slides[i]); if (v) v.currentTime = 0;
+      restartFill();
+      schedule();
+    }
+
+    function sync() {
+      var on = running();
+      root.classList.toggle('is-paused', !on);
+      // A rotating region must not chatter at a screen reader; a still one may speak.
+      stage.setAttribute('aria-live', on ? 'off' : 'polite');
+      playBtn.textContent = userPaused ? 'Play' : 'Pause';
+      playBtn.setAttribute('aria-pressed', String(userPaused));
+      playBtn.setAttribute('aria-label', userPaused ? 'Play the highlights' : 'Pause the highlights');
+      if (on) { restartFill(); schedule(); }
+      else {
+        window.clearTimeout(timer);
+        var v = video(slides[i]); if (v && !v.paused && userPaused) v.pause();
+      }
+    }
+
+    playBtn.addEventListener('click', function () { userPaused = !userPaused; sync(); });
+    Array.prototype.forEach.call(bar.querySelectorAll('[data-reel-step]'), function (b) {
+      b.addEventListener('click', function () { go(i + parseInt(b.getAttribute('data-reel-step'), 10)); });
+    });
+    stage.addEventListener('mouseenter', function () { hover = true; sync(); });
+    stage.addEventListener('mouseleave', function () { hover = false; sync(); });
+    root.addEventListener('focusin', function (e) { if (stage.contains(e.target)) { focused = true; sync(); } });
+    root.addEventListener('focusout', function (e) { if (!stage.contains(e.relatedTarget)) { focused = false; sync(); } });
+    document.addEventListener('visibilitychange', sync);
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (en) { inView = en[0].isIntersecting; sync(); }, { threshold: 0.4 }).observe(stage);
+    } else { inView = true; }
+
+    slides[0].classList.add('is-on');
+    dots[0].setAttribute('aria-current', 'true');
+    sync();
+  }
+
+  /* ======================================================================
+     7. EVENT GALLERY
+
+     Without JavaScript every thumbnail is a link to its full-size photo,
+     and that is a complete page. This adds the group filters and a viewer
+     with Download, a shareable link (#p47) and a takedown request.
+
+     The page supplies three things on .gallery: data-event ("PPCC 2026",
+     used in the takedown email), data-slug (the download filename prefix)
+     and data-takedown (the address requests go to).
+     ====================================================================== */
+
+  function initGallery(root) {
+    var EVENT = root.getAttribute('data-event') || 'event';
+    var SLUG = root.getAttribute('data-slug') || 'photo';
+    var TAKEDOWN = root.getAttribute('data-takedown') || '';
+    var groups = Array.prototype.slice.call(root.querySelectorAll('.gal-group'));
+    var titles = {};
+    groups.forEach(function (g) { titles[g.getAttribute('data-group')] = g.querySelector('h2').firstChild.textContent.trim(); });
+    var TOTAL = root.querySelectorAll('.gal a[data-n]').length;
+
+    /* --- Filters ------------------------------------------------------- */
+    var chips = Array.prototype.slice.call(root.querySelectorAll('.gal-filters .chip'));
+    chips.forEach(function (c) {
+      c.addEventListener('click', function () {
+        var f = c.getAttribute('data-filter');
+        chips.forEach(function (x) { x.setAttribute('aria-pressed', String(x === c)); });
+        groups.forEach(function (g) { g.hidden = !(f === 'all' || g.getAttribute('data-group') === f); });
+      });
+    });
+
+    /* --- The viewer ---------------------------------------------------- */
+    var lb = document.createElement('dialog');
+    if (typeof lb.showModal !== 'function') return;   // very old browser: the links still work
+    lb.className = 'lb';
+    lb.setAttribute('aria-label', 'Photo viewer');
+    lb.innerHTML =
+      '<div class="lb-in">' +
+        '<div class="lb-top"><p class="lb-title"></p>' +
+          '<button type="button" class="lb-btn" data-lb-close>Close <span aria-hidden="true">&times;</span></button></div>' +
+        '<div class="lb-stage"><img alt="">' +
+          '<button type="button" class="lb-btn lb-nav lb-prev" data-lb-step="-1" aria-label="Previous photo">&lsaquo;</button>' +
+          '<button type="button" class="lb-btn lb-nav lb-next" data-lb-step="1" aria-label="Next photo">&rsaquo;</button></div>' +
+        '<div class="lb-bot"><span></span><div class="lb-actions">' +
+          '<a class="lb-btn" data-lb-dl download>Download</a>' +
+          '<button type="button" class="lb-btn" data-lb-link>Copy link</button>' +
+          (TAKEDOWN ? '<a class="lb-btn" data-lb-take>Ask to take it down</a>' : '') +
+          '<span class="lb-copied" role="status"></span></div></div>' +
+      '</div>';
+    document.body.appendChild(lb);
+    var img = lb.querySelector('.lb-stage img'), title = lb.querySelector('.lb-title'),
+        dl = lb.querySelector('[data-lb-dl]'), take = lb.querySelector('[data-lb-take]'),
+        copied = lb.querySelector('.lb-copied');
+    var current = null;
+
+    // Only photos whose group is showing, so next and previous follow the filter.
+    function visible() {
+      return Array.prototype.slice.call(root.querySelectorAll('.gal-group:not([hidden]) .gal a[data-n]'));
+    }
+    function show(a) {
+      current = a;
+      var n = a.getAttribute('data-n'), g = a.closest('.gal-group').getAttribute('data-group');
+      img.src = a.getAttribute('href');
+      img.alt = a.querySelector('img').alt;
+      title.innerHTML = '<b>Photo ' + n + '</b> of ' + TOTAL + ' &middot; ' + titles[g];
+      dl.href = a.getAttribute('href');
+      dl.setAttribute('download', 'women-in-power-' + SLUG + '-' + ('00' + n).slice(-3) + '.jpg');
+      if (take) take.href = 'mailto:' + TAKEDOWN + '?subject=' + encodeURIComponent(EVENT + ' photo takedown: photo ' + n);
+      copied.textContent = '';
+      history.replaceState(null, '', '#p' + n);
+    }
+    function step(d) {
+      var v = visible(), k = v.indexOf(current);
+      if (k >= 0) show(v[(k + d + v.length) % v.length]);
+    }
+    function open(a) { show(a); if (!lb.open) lb.showModal(); }
+
+    root.addEventListener('click', function (e) {
+      var a = e.target.closest('.gal a[data-n]');
+      if (!a || e.metaKey || e.ctrlKey || e.shiftKey) return;   // modified clicks open the photo as a plain link
+      e.preventDefault(); open(a);
+    });
+    Array.prototype.forEach.call(lb.querySelectorAll('[data-lb-step]'), function (b) {
+      b.addEventListener('click', function () { step(parseInt(b.getAttribute('data-lb-step'), 10)); });
+    });
+    lb.querySelector('[data-lb-close]').addEventListener('click', function () { lb.close(); });
+    lb.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowLeft') { e.preventDefault(); step(-1); }
+      else if (e.key === 'ArrowRight') { e.preventDefault(); step(1); }
+    });
+    // Clicking the dark area around the photo closes it, like most viewers.
+    lb.addEventListener('click', function (e) { if (e.target === lb || e.target.classList.contains('lb-stage')) lb.close(); });
+    lb.addEventListener('close', function () {
+      var back = current; current = null;
+      history.replaceState(null, '', location.pathname + location.search);
+      if (back) { back.focus({ preventScroll: true }); back.closest('li').scrollIntoView({ block: 'nearest' }); }
+    });
+    lb.querySelector('[data-lb-link]').addEventListener('click', function () {
+      var url = location.href;
+      function ok() { copied.textContent = 'Link copied'; }
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(ok, function () { copied.textContent = url; });
+      else copied.textContent = url;
+    });
+
+    // A shared link: #p47 opens photo 47.
+    var m = /^#p(\d+)$/.exec(location.hash);
+    if (m) { var a = root.querySelector('.gal a[data-n="' + m[1] + '"]'); if (a) open(a); }
+  }
+
   function init() {
     initTheme();
     initReveal();
@@ -618,6 +852,8 @@
       document.querySelectorAll('.journey-explorer'),
       initExplorer
     );
+    Array.prototype.forEach.call(document.querySelectorAll('.reel'), initReel);
+    Array.prototype.forEach.call(document.querySelectorAll('.gallery'), initGallery);
   }
 
   if (document.readyState === 'loading') {
