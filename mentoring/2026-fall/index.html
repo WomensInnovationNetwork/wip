@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AMPLIFY, Fall 2026 | Women in Power Mentoring</title>
-<meta name="description" content="AMPLIFY, the Women in Power mentoring program. The Fall 2026 cohort runs Thursday 24 September to Thursday 10 December 2026: a weekly Power Hour for everyone, plus Circuits or Power Pairs.">
+<meta name="description" content="AMPLIFY, the Women in Power mentoring program. The Fall 2026 cohort ran from 24 September to 10 December 2026: the graduation presentations, the cohort in numbers, the awards, and every Power Hour with its recording.">
 <meta name="theme-color" content="#3b0b4e">
 <script>(function(){try{var t=localStorage.getItem('wip-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
 <script>document.documentElement.classList.add('rv-on');setTimeout(function(){if(!window.WIP_REVEAL)document.documentElement.classList.remove('rv-on');},3000);</script>
@@ -14,12 +14,6 @@
 <link rel="stylesheet" href="../../assets/css/wip.css">
 <style>
   /* Page-specific. Promote into wip.css only if a second page needs it. */
-  .keydates { display: grid; gap: var(--s-3); }
-  @media (min-width: 700px) { .keydates { grid-template-columns: repeat(3, 1fr); } }
-  .keydate { background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--joint); border-radius: var(--r-md); padding: var(--s-4); }
-  .keydate .d { font-family: var(--font-serif); font-size-adjust: var(--serif-adjust); font-weight: 600; color: var(--heading); font-size: 1.2rem; }
-  .keydate .l { font-size: var(--t-sm); color: var(--ink-3); margin-top: 2px; }
-
   /* The three pieces of AMPLIFY. The Power Hour spans the row because it
      is the one thing everyone shares; the two tracks sit beneath it. */
   .shape { display: grid; gap: var(--s-4); }
@@ -71,20 +65,77 @@
   td.read { color: var(--ink-3); font-style: italic; }
   tr.moment td { background: var(--joint-wash); }
 
-  .spotlight {
+
+  /* Each track's head count, in the numbers section. */
+  .tracks { display: grid; gap: var(--s-4); grid-template-columns: repeat(2, 1fr); }
+  @media (max-width: 700px) { .tracks { grid-template-columns: 1fr; } }
+  .tracks .counts { display: flex; gap: var(--s-6); margin-top: var(--s-3); }
+  .tracks .stat-num { line-height: 1; }
+
+  /* The numbers. A "+" after each count says what the note under them says:
+     these are a floor, not a total. */
+  .tally { display: grid; gap: var(--s-4); grid-template-columns: repeat(3, 1fr); }
+  @media (max-width: 700px) { .tally { grid-template-columns: repeat(2, 1fr); } }
+  .tally .stat-num sup { font-size: .5em; vertical-align: .55em; margin-left: .05em; color: var(--accent); }
+
+  /* The awards. Names and a sentence, never a score: on a page that stays up,
+     a count is a ranking, and everyone below it reads as "less".
+     Each card sets its own --hue and --wash; the badge, the confetti and the
+     top edge take the hue. Text stays in the heading and body colours, so
+     contrast never depends on which award it is. */
+  .awards { display: grid; gap: var(--s-5); grid-template-columns: repeat(3, 1fr); }
+  @media (max-width: 900px) { .awards { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 600px) { .awards { grid-template-columns: 1fr; } }
+  .award {
+    --hue: var(--joint); --wash: var(--joint-wash);
+    text-align: center; padding: var(--s-6) var(--s-5) var(--s-5);
+    border-top: 4px solid var(--hue);
     background:
-      var(--bloom-rose) right -60px top -60px / 220px 220px no-repeat,
-      radial-gradient(700px 300px at 85% -40%, var(--mast-glow-1), transparent 62%),
-      linear-gradient(150deg, var(--mast-a) 0%, var(--mast-b) 100%);
-    color: #fff; border-radius: var(--r-xl); padding: var(--s-6);
-    position: relative; overflow: hidden; border: 1px solid var(--line);
+      radial-gradient(circle at 12% 16%, var(--hue) 0 3px, transparent 3.5px),
+      radial-gradient(circle at 22% 8%, color-mix(in srgb, var(--hue) 45%, transparent) 0 2px, transparent 2.5px),
+      radial-gradient(circle at 86% 12%, var(--gold) 0 3px, transparent 3.5px),
+      radial-gradient(circle at 92% 26%, color-mix(in srgb, var(--hue) 55%, transparent) 0 2.5px, transparent 3px),
+      radial-gradient(circle at 78% 6%, color-mix(in srgb, var(--hue) 35%, transparent) 0 2px, transparent 2.5px),
+      radial-gradient(circle at 8% 34%, color-mix(in srgb, var(--gold) 60%, transparent) 0 2px, transparent 2.5px),
+      linear-gradient(180deg, var(--wash) 0%, var(--surface) 62%);
+    transition: transform .35s var(--ease, ease), box-shadow .35s var(--ease, ease);
   }
-  .spotlight h3, .spotlight h4 { color: #fff; }
-  .spotlight p, .spotlight li { color: rgba(255,255,255,.82); }
-  .spotlight .eyebrow { color: #f7b3cf; }
-  .spotlight::after { content: ""; position: absolute; inset: auto 0 0 0; height: 4px; background: var(--ribbon); }
-  .spotlight .card { background: rgba(255,255,255,.07); border-color: rgba(255,255,255,.16); box-shadow: none; }
-  .spotlight .card p { color: rgba(255,255,255,.75); }
+  .award > * + * { margin-top: var(--s-2); }
+  .award-badge { display: block; width: 76px; height: 92px; margin: 0 auto var(--s-3); color: var(--hue); overflow: visible; }
+  .award-badge .tails { opacity: .78; }
+  .award-name { font-family: var(--font-serif); font-style: italic; font-weight: 600; font-size: clamp(1.5rem, 1.25rem + .8vw, 1.85rem); line-height: 1.1; color: var(--heading); }
+  .award-who { font-family: var(--font-display); font-size: var(--t-lg); font-weight: 600; color: var(--heading); line-height: 1.3; margin-top: var(--s-3) !important; }
+  .award-why { color: var(--ink-3); font-size: var(--t-sm); max-width: 28ch; margin-left: auto; margin-right: auto; }
+
+  .award-room  { --hue: var(--tier1); --wash: var(--tier1-wash); }
+  .award-chat  { --hue: var(--joint); --wash: var(--joint-wash); }
+  .award-mic   { --hue: var(--tier2); --wash: var(--tier2-wash); }
+  .award-story { --hue: var(--accent); --wash: var(--blush); }
+  .award-stars { --hue: var(--gold); --wash: var(--gold-soft); }
+  .award-voice { --hue: var(--ok); --wash: var(--ok-wash); }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .award:hover { transform: translateY(-5px); box-shadow: var(--sh-2, var(--sh-1)); }
+    .award-badge { transition: transform .45s cubic-bezier(.34, 1.56, .64, 1); transform-origin: 50% 40%; }
+    .award:hover .award-badge { transform: rotate(-8deg) scale(1.08); }
+    /* The badge pins itself on as each card is revealed. */
+    .rv-on .award.in .award-badge { animation: pin-on .7s cubic-bezier(.34, 1.56, .64, 1) both; animation-delay: calc(var(--rv-delay, 0ms) + 150ms); }
+    @keyframes pin-on { from { transform: scale(.3) rotate(-25deg); opacity: 0; } to { transform: none; opacity: 1; } }
+  }
+
+  /* The graduation presentations. Each card links out to YouTube, as the
+     schedule's recordings do: nothing from YouTube loads until someone asks
+     for it. See the note in the markup for adding one. */
+  .clips { display: grid; gap: var(--s-5); grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); padding: 0; margin: 0; list-style: none; }
+  .clip a { display: block; text-decoration: none; color: inherit; }
+  .clip-thumb { position: relative; aspect-ratio: 16 / 9; border-radius: var(--r-lg); overflow: hidden; background: var(--mast-b, #3b0b4e); }
+  .clip-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .4s ease; }
+  .clip-thumb::after { content: ""; position: absolute; left: 50%; top: 50%; width: 54px; height: 54px; margin: -27px 0 0 -27px; border-radius: 50%;
+    background: rgba(255,255,255,.92) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 7l9 5-9 5z' fill='%233b0b4e'/%3E%3C/svg%3E") center / 60% no-repeat; box-shadow: var(--sh-1); }
+  .clip a:hover .clip-thumb img, .clip a:focus-visible .clip-thumb img { transform: scale(1.04); }
+  .clip-name { margin-top: var(--s-3); font-weight: 600; color: var(--ink); }
+  .clip-title { color: var(--ink-3); font-size: var(--t-sm); }
+  @media (prefers-reduced-motion: reduce) { .clip-thumb img { transition: none; } }
 </style>
 </head>
 <body>
@@ -108,10 +159,10 @@
     </div>
     <p class="kicker">Mentoring &middot; the Fall 2026 cohort</p>
     <h1>AMPLIFY</h1>
-    <p class="standfirst">Twelve weeks, two ways to be mentored, built around what members ask for most: <strong>confidence</strong> and <strong>network</strong>.</p>
+    <p class="standfirst">Twelve weeks, two ways to be mentored, built around what members asked for most: <strong>confidence</strong> and <strong>network</strong>. The Fall 2026 cohort graduated on 10 December.</p>
     <p class="meta">
-      <span>Runs <strong>Thu 24 Sep &ndash; Thu 10 Dec 2026</strong></span>
-      <span>Commitment <strong>about 90 minutes a week</strong></span>
+      <span>Ran <strong>Thu 24 Sep &ndash; Thu 10 Dec 2026</strong></span>
+      <span><strong>121</strong> mentees in two tracks</span>
       <span>Run by <strong>volunteer mentors</strong></span>
     </p>
   </div>
@@ -123,7 +174,6 @@
     <ul>
         <li><a href="../">Overview</a></li>
         <li><a href="./" aria-current="page">Fall 2026</a></li>
-        <li><a href="graduation/">Graduation</a></li>
         <li><a href="../mentorship-prompts/">Prompt Pack</a></li>
     </ul>
   </div>
@@ -132,15 +182,12 @@
 <div class="jump">
   <div class="wrap-wide">
     <ul>
-      <li><a href="#shape">How it works</a></li>
-      <li><a href="#track">Which track?</a></li>
-      <li><a href="#power-hour">The Power Hour</a></li>
-      <li><a href="#schedule">Schedule</a></li>
-      <li><a href="#journey">Your journey</a></li>
-      <li><a href="#presentation">Presenting</a></li>
-      <li><a href="#commitments">Commitments</a></li>
-      <li><a href="#glossary">Glossary</a></li>
-      <li><a href="#faq">FAQ</a></li>
+      <li><a href="#graduation">Graduation</a></li>
+      <li><a href="#numbers">In numbers</a></li>
+      <li><a href="#awards">Awards</a></li>
+      <li><a href="#how">How it worked</a></li>
+      <li><a href="#schedule">Schedule &amp; recordings</a></li>
+      <li><a href="#journey">The journeys</a></li>
     </ul>
   </div>
 </div>
@@ -148,77 +195,123 @@
 <main id="main">
 <div class="wrap-wide">
 
-  <!-- ========================== AT A GLANCE ========================== -->
-  <section class="section">
+  <!-- ========================== PRESENTATIONS ========================== -->
+  <section class="section" id="graduation">
     <div class="section-head">
-      <p class="eyebrow">At a glance</p>
-      <h2>Key dates and numbers</h2>
+      <p class="eyebrow">Graduation &middot; The Power Hour Live</p>
+      <h2>The graduation <em>presentations</em></h2>
     </div>
-    <div class="grid grid-4">
-      <div class="stat"><div class="stat-num">12</div><div class="stat-label">weeks, kickoff to Graduation</div></div>
-      <div class="stat"><div class="stat-num">1 hr</div><div class="stat-label">Power Hour, every week, everyone</div></div>
-      <div class="stat"><div class="stat-num">2</div><div class="stat-label">tracks: Circuits or Power Pairs</div></div>
-      <div class="stat"><div class="stat-num">24 hrs</div><div class="stat-label">every session recorded and posted</div></div>
+    <p class="lead" style="max-width:62ch">At graduation, sixteen members stood up and showed what their twelve weeks became.</p>
+
+    <!-- Until the clips are up, this note stands in for them. Delete it when
+         the first card goes in.
+
+         Adding a clip: upload it to the Women in Power YouTube channel, then
+         copy one <li> per presenter into the <ul class="clips">, in the order
+         they presented. Save the video's thumbnail as clips/NN.jpg (1280x720
+         is plenty), so the page never loads anything from YouTube until
+         someone presses play:
+
+           <li class="clip"><a href="https://youtu.be/VIDEO_ID" target="_blank" rel="noopener">
+             <div class="clip-thumb"><img src="clips/01.jpg" alt="" width="1280" height="720" loading="lazy"></div>
+             <p class="clip-name">Full Name</p>
+             <p class="clip-title">Her presentation title<span class="visually-hidden">, graduation presentation on YouTube</span></p>
+           </a></li>
+
+         Each presenter agrees to her name and clip being here first. No
+         employers or job titles, as everywhere else on the site. -->
+    <div class="callout callout-note" style="margin-top:var(--s-5)">
+      <p class="callout-title">Coming soon</p>
+      <p class="small">The clips go up here once they are edited, one card per presenter, each with its own link to share.</p>
     </div>
-    <div class="keydates" style="margin-top:var(--s-4)">
-      <div class="keydate"><div class="d">Thu 24 Sep</div><div class="l">Kickoff: Plug In, where you meet your Circuit or Power Pair. Time to be announced</div></div>
-      <div class="keydate"><div class="d">Thu 19 Nov</div><div class="l">Community Showcase Night, where members present</div></div>
-      <div class="keydate"><div class="d">Thu 10 Dec</div><div class="l">Graduation: The Power Hour Live. <a href="graduation/">See the graduation</a></div></div>
+    <ul class="clips" style="margin-top:var(--s-5)"></ul>
+  </section>
+
+  <!-- ============================= NUMBERS ============================= -->
+  <!-- From the Amplify engagement tracker, as shown at graduation. Every
+       count is a floor: the call records list at most 25 names a session,
+       and weeks 1 and 2 left none. Keep the "+" and the note together. -->
+  <section class="section" id="numbers">
+    <div class="section-head">
+      <p class="eyebrow">The cohort in numbers</p>
+      <h2>We didn&rsquo;t just attend. We <em>showed up</em>.</h2>
+    </div>
+    <!-- Head counts per track from the cohort's sign-up tabs, de-duplicated
+         and counting active mentees only. Not added across tracks: one
+         person can mentor in both. -->
+    <div class="tracks">
+      <div class="card card-t2"><div class="tier-head"><span class="tier-num t2">Power Pairs</span><h3 style="margin:0">1:1 mentoring</h3></div>
+        <div class="counts"><div class="stat-wrap"><div class="stat-num">43</div><div class="stat-label">mentors</div></div><div class="stat-wrap"><div class="stat-num">39</div><div class="stat-label">mentees</div></div></div></div>
+      <div class="card card-t1"><div class="tier-head"><span class="tier-num t1">Circuits</span><h3 style="margin:0">Group mentoring</h3></div>
+        <div class="counts"><div class="stat-wrap"><div class="stat-num">44</div><div class="stat-label">mentors</div></div><div class="stat-wrap"><div class="stat-num">82</div><div class="stat-label">mentees</div></div></div></div>
+    </div>
+    <h3 style="margin-top:var(--s-6)">Across the Power Hours</h3>
+    <div class="tally" style="margin-top:var(--s-4)">
+      <div class="stat"><div class="stat-num">11</div><div class="stat-label">Power Hours, kickoff to week 11</div></div>
+      <div class="stat"><div class="stat-num">76<sup>+</sup></div><div class="stat-label">people in the room</div></div>
+      <div class="stat"><div class="stat-num">237<sup>+</sup></div><div class="stat-label">chat messages</div></div>
+      <div class="stat"><div class="stat-num">216<sup>+</sup></div><div class="stat-label">emoji reactions</div></div>
+      <div class="stat"><div class="stat-num">781<sup>+</sup></div><div class="stat-label">times someone came off mute</div></div>
+      <div class="stat"><div class="stat-num">59,000<sup>+</sup></div><div class="stat-label">words spoken out loud</div></div>
+    </div>
+    <p class="small muted" style="margin-top:var(--s-4);max-width:70ch">A low estimate. The call records name at most 25 people a session, and the first two weeks left no records at all, so the real numbers are higher.</p>
+  </section>
+
+  <!-- ============================== AWARDS ============================= -->
+  <!-- The awards from the graduation deck, with the counts behind them left
+       out on purpose. Everyone named has agreed to be named here. -->
+  <section class="section" id="awards">
+    <div class="section-head">
+      <p class="eyebrow">The Power Hour superlatives</p>
+      <h2>And the awards go to&hellip;</h2>
+    </div>
+    <p class="lead" style="max-width:64ch">Every message, every reaction and every question asked out loud made the room braver for someone else. These are a few of the people who did it week after week.</p>
+    <!-- One rosette, drawn once and reused by every award below. -->
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+      <symbol id="rosette" viewBox="0 0 76 92">
+        <g class="tails" fill="currentColor"><path d="M26 52 L14 90 L23 84 L30 91 L38 56 Z"/><path d="M50 52 L62 90 L53 84 L46 91 L38 56 Z"/></g>
+        <g fill="currentColor"><circle cx="62.00" cy="36.00" r="6.5"/><circle cx="60.17" cy="45.18" r="6.5"/><circle cx="54.97" cy="52.97" r="6.5"/><circle cx="47.18" cy="58.17" r="6.5"/><circle cx="38.00" cy="60.00" r="6.5"/><circle cx="28.82" cy="58.17" r="6.5"/><circle cx="21.03" cy="52.97" r="6.5"/><circle cx="15.83" cy="45.18" r="6.5"/><circle cx="14.00" cy="36.00" r="6.5"/><circle cx="15.83" cy="26.82" r="6.5"/><circle cx="21.03" cy="19.03" r="6.5"/><circle cx="28.82" cy="13.83" r="6.5"/><circle cx="38.00" cy="12.00" r="6.5"/><circle cx="47.18" cy="13.83" r="6.5"/><circle cx="54.97" cy="19.03" r="6.5"/><circle cx="60.17" cy="26.82" r="6.5"/><circle cx="38" cy="36" r="25"/></g>
+        <circle cx="38" cy="36" r="20" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="1.5" stroke-dasharray="2 3"/>
+      </symbol>
+    </svg>
+    <div class="awards" style="margin-top:var(--s-5)">
+      <div class="card award award-room"><svg class="award-badge" viewBox="0 0 76 92" aria-hidden="true" focusable="false"><use href="#rosette"/><g transform="translate(24.8 22.8) scale(1.1)" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M9 15.5l2 2 4-4"/></g></svg><h3 class="award-name">Always in the room</h3><p class="award-who">Rachel Schulz, Lily Cho &amp; Chichi Iwuorie</p><p class="award-why">Live at nearly every Power Hour of the season.</p></div>
+      <div class="card award award-chat"><svg class="award-badge" viewBox="0 0 76 92" aria-hidden="true" focusable="false"><use href="#rosette"/><g transform="translate(24.8 22.8) scale(1.1)" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-12.2 7.5L3 20.5l1.6-5A8.4 8.4 0 1 1 21 11.5z"/><path d="M8.5 11.5h.01M12.5 11.5h.01M16.5 11.5h.01"/></g></svg><h3 class="award-name">Chat champion</h3><p class="award-who">Aleksandra Kruse</p><p class="award-why">The busiest voice in the chat, and the one everyone else kept reacting to.</p></div>
+      <div class="card award award-mic"><svg class="award-badge" viewBox="0 0 76 92" aria-hidden="true" focusable="false"><use href="#rosette"/><g transform="translate(24.8 22.8) scale(1.1)" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2.5" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3.5M8.5 21.5h7"/></g></svg><h3 class="award-name">Mic drop</h3><p class="award-who">Lily Cho</p><p class="award-why">Never afraid to come off mute.</p></div>
+      <div class="card award award-story"><svg class="award-badge" viewBox="0 0 76 92" aria-hidden="true" focusable="false"><use href="#rosette"/><g transform="translate(24.8 22.8) scale(1.1)" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 5h6a3.5 3.5 0 0 1 3.5 3.5V20a2.6 2.6 0 0 0-2.6-2.6H2.5zM21.5 5h-6A3.5 3.5 0 0 0 12 8.5V20a2.6 2.6 0 0 1 2.6-2.6h6.9z"/></g></svg><h3 class="award-name">Storyteller</h3><p class="award-who">Chichi Iwuorie</p><p class="award-why">Shared more of her story out loud than anyone.</p></div>
+      <div class="card award award-stars"><svg class="award-badge" viewBox="0 0 76 92" aria-hidden="true" focusable="false"><use href="#rosette"/><g transform="translate(24.8 22.8) scale(1.1)" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.8l2.8 5.8 6.4.9-4.6 4.5 1.1 6.3L12 17.3l-5.7 3 1.1-6.3-4.6-4.5 6.4-.9z"/></g></svg><h3 class="award-name">Showcase stars</h3><p class="award-who">Rachel Schulz, Rebekah N&iacute; &Eacute;ide&aacute;in &amp; Chichi Iwuorie</p><p class="award-why">Presented their own work at <a href="#schedule">Community Showcase Night</a> in week&nbsp;9.</p></div>
+      <div class="card award award-voice"><svg class="award-badge" viewBox="0 0 76 92" aria-hidden="true" focusable="false"><use href="#rosette"/><g transform="translate(24.8 22.8) scale(1.1)" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21v-8.5M12 12.5C12 8.4 9 5.5 4 5.5c0 4.1 3 7 8 7zM12 15c0-3.6 2.7-6.2 7.5-6.2 0 3.6-2.7 6.2-7.5 6.2z"/></g></svg><h3 class="award-name">Steady voice</h3><p class="award-who">Olivia Russo</p><p class="award-why">Spoke up session after session, all season long.</p></div>
     </div>
   </section>
 
-  <!-- ============================= SHAPE ============================= -->
-  <section class="section" id="shape">
+  <!-- ========================== HOW IT WORKED ========================== -->
+  <section class="section" id="how">
     <div class="section-head">
-      <p class="eyebrow">How it works</p>
+      <p class="eyebrow">How it worked</p>
       <h2>One community, two ways in</h2>
     </div>
-    <p class="lead">Everyone belongs to the whole community <em>and</em> to exactly one mentoring track.</p>
+    <p class="lead">Everyone belonged to the whole community <em>and</em> to exactly one mentoring track.</p>
 
     <div class="shape" style="margin-top:var(--s-5)">
       <div class="card card-joint">
         <div class="card-hd"><h3 style="margin:0">The Power Hour</h3><span class="pill pill-joint">Everyone &middot; every week</span></div>
-        <p>A weekly one-hour session for the whole community: a lesson, questions and time to connect. Everything else sits on top of it.</p>
+        <p>A weekly one-hour session for the whole community: a lesson, questions and time to connect. Everything else sat on top of it.</p>
       </div>
       <div class="card card-t1">
         <div class="tier-head"><span class="tier-num t1">Circuits</span><h3 style="margin:0">Group mentoring</h3></div>
-        <p>A small pod of about six Circuit Members, guided by one mentor, the <strong>Circuit Lead</strong>. A mentor <em>and</em> a built-in squad.</p>
+        <p>A small pod of Circuit Members, guided by a mentor, the <strong>Circuit Lead</strong>. A mentor <em>and</em> a built-in squad.</p>
+        <p class="small muted">For members new to Women in Power or to mentoring.</p>
         <p class="small muted">45&ndash;60 minutes, every other week: about six sessions.</p>
       </div>
       <div class="card card-t2">
         <div class="tier-head"><span class="tier-num t2">Power Pairs</span><h3 style="margin:0">1:1 mentoring</h3></div>
-        <p>One mentor, one mentee, matched on goals, career stage and interests. The pair sets its own rhythm.</p>
+        <p>One mentor, one mentee, matched on goals, career stage and interests. Each pair set its own rhythm.</p>
+        <p class="small muted">For members who had done a cohort with us, or a mentoring program elsewhere.</p>
         <p class="small muted">30&ndash;45 minutes, every other week: about six conversations.</p>
       </div>
     </div>
-  </section>
-
-  <!-- ============================= TRACK ============================= -->
-  <section class="section" id="track">
-    <div class="section-head">
-      <p class="eyebrow">Start here</p>
-      <h2>Which track am I in?</h2>
-    </div>
-    <p class="lead">It depends on your mentoring experience, not your seniority.</p>
-    <div class="grid grid-2" style="margin-top:var(--s-5)">
-      <div class="card card-t1">
-        <h4>You&rsquo;ll be placed in a Circuit if&hellip;</h4>
-        <p class="small muted">You are new to Women in Power or to mentoring. Completing a Circuit lets you apply for Power Pairs next cohort.</p>
-      </div>
-      <div class="card card-t2">
-        <h4>You&rsquo;ll be offered Power Pairs if&hellip;</h4>
-        <p class="small muted">You have done a cohort with us, or an established mentoring program elsewhere, and are ready to go deep with one mentor.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- ========================== POWER HOUR =========================== -->
-  <section class="section" id="power-hour">
-    <div class="section-head">
-      <p class="eyebrow">Every week</p>
-      <h2>The Power Hour</h2>
-    </div>
-    <p>Sixty minutes: a real lesson, time for questions, and time to meet people.</p>
+    <h3 style="margin-top:var(--s-7)">The Power Hour</h3>
+    <p style="margin-top:var(--s-2)">Sixty minutes: a real lesson, time for questions, and time to meet people.</p>
     <ol class="runsheet">
       <li><div class="t">0:00 &ndash; 0:05</div><div class="n">Welcome</div><div class="d">Housekeeping, wins of the week</div></li>
       <li><div class="t">0:05 &ndash; 0:30</div><div class="n">Lesson</div><div class="d">That week&rsquo;s topic, from a guest, sponsor or member</div></li>
@@ -226,8 +319,15 @@
       <li><div class="t">0:45 &ndash; 1:00</div><div class="n">Connect Round</div><div class="d">Breakouts, speed-connects, or time with your Circuit or Pair</div></li>
     </ol>
     <div class="callout" style="margin-top:var(--s-4)">
-      <p class="callout-title">The time moves on purpose</p>
-      <p class="small">Sessions rotate between five slots, 8&nbsp;AM to 4&nbsp;PM Central, so nobody always misses it live. Every session is recorded and posted within 24 hours; watching within 48 counts as being there.</p>
+      <p class="callout-title">The time moved on purpose</p>
+      <p class="small">Sessions rotated between five slots, 8&nbsp;AM to 4&nbsp;PM Central, so nobody always missed it live. Every session was recorded, and watching within 48 hours counted as being there.</p>
+    </div>
+    <h3 style="margin-top:var(--s-7)">The three Growth Currents</h3>
+    <p style="margin-top:var(--s-2)">Most goals fell into one of three areas. Each member picked a lead in week 1; most touched all three.</p>
+    <div class="grid grid-3" style="margin-top:var(--s-4)">
+      <div class="card card-bloom"><h4>Power Skills</h4><p class="small muted">What makes people listen: speaking, presence, negotiation, hard conversations, personal branding.</p></div>
+      <div class="card card-bloom"><h4>Platform Power</h4><p class="small muted">Technical range in Power Apps, Power Automate, Power BI, Copilot Studio and AI, plus the certifications and portfolio to prove it.</p></div>
+      <div class="card card-bloom"><h4>Current Connections</h4><p class="small muted">The network and visibility that get you into the room before the job is even posted.</p></div>
     </div>
   </section>
 
@@ -235,21 +335,12 @@
   <section class="section" id="schedule">
     <div class="section-head">
       <p class="eyebrow">The twelve weeks</p>
-      <h2>Three months, three arcs</h2>
+      <h2>Every Power Hour, with its <em>recording</em></h2>
     </div>
     <div class="arcs">
-      <div class="card arc"><p class="wk">Weeks 1&ndash;4</p><h4>Foundations</h4><p class="small muted">Get grounded: confidence, community, and Power Platform and AI tools as a career map.</p></div>
-      <div class="card arc"><p class="wk">Weeks 5&ndash;9</p><h4>Visibility &amp; Voice</h4><p class="small muted">Get seen: presenting, data storytelling, negotiation, Copilot, and the Showcase.</p></div>
-      <div class="card arc"><p class="wk">Weeks 10&ndash;12</p><h4>Launch &amp; Career Momentum</h4><p class="small muted">Get moving: resumes, interviews, and a plan for what comes next.</p></div>
-    </div>
-
-    <!-- The weekly session moved from Wednesday to Thursday at week 3, which
-         is a change members had already put in their calendars. The note below
-         says so plainly. Take it out once the cohort has graduated, or once
-         everyone has obviously caught up. -->
-    <div class="callout callout-note" style="margin-top:var(--s-5)">
-      <p class="callout-title">The Power Hour moved to Thursdays</p>
-      <p class="small">From week 3 the weekly session is on a Thursday, not a Wednesday.</p>
+      <div class="card arc"><p class="wk">Weeks 1&ndash;4</p><h4>Foundations</h4><p class="small muted">Got grounded: confidence, community, and Power Platform and AI tools as a career map.</p></div>
+      <div class="card arc"><p class="wk">Weeks 5&ndash;9</p><h4>Visibility &amp; Voice</h4><p class="small muted">Got seen: presenting, data storytelling, negotiation, Copilot, and the Showcase.</p></div>
+      <div class="card arc"><p class="wk">Weeks 10&ndash;12</p><h4>Launch &amp; Career Momentum</h4><p class="small muted">Got moving: resumes, interviews, and a plan for what comes next.</p></div>
     </div>
 
     <!-- Adding a recording to a session that has run: put the link inside that
@@ -275,7 +366,7 @@
          means nobody has been confirmed; fill it in, never guess. -->
     <div class="table-scroll" style="margin-top:var(--s-4)">
       <table>
-        <caption>Power Hours are on Thursdays. Suggested reads are optional.</caption>
+        <caption>Most Power Hours were on Thursdays. Suggested reads were optional.</caption>
         <thead><tr><th scope="col">Wk</th><th scope="col">Date</th><th scope="col">Speaker</th><th scope="col">Power Hour topic</th><th scope="col">Suggested read</th></tr></thead>
         <tbody>
           <tr class="moment" data-until="2026-09-24T23:59:59-05:00"><td class="col-week">1</td><td class="nowrap">Thu 24 Sep</td><td class="spk"></td><td class="wk-topic"><strong>Kickoff: Plug In</strong><a class="rec" href="https://youtu.be/elZ73mB3TGE" target="_blank" rel="noopener">Watch the recording<span class="visually-hidden"> of week 1, Kickoff: Plug In</span></a></td><td class="read">Daring Greatly by Bren&eacute; Brown</td></tr>
@@ -289,46 +380,32 @@
           <tr class="moment" data-until="2026-11-19T09:00:00-06:00"><td class="col-week">9</td><td>19 Nov</td><td class="spk">Rachel Schulz<br>Rebekah Ni Eideain<br>Chichi Iwuorie</td><td class="wk-topic"><strong>Community Showcase Night</strong><a class="rec" href="https://youtu.be/9wh-1jtG6X0" target="_blank" rel="noopener">Watch showcase 1<span class="visually-hidden"> of 3, week 9, Community Showcase Night</span></a><a class="rec" href="https://youtu.be/QzWkdM40UxI" target="_blank" rel="noopener">showcase 2<span class="visually-hidden"> of 3, week 9, Community Showcase Night</span></a><a class="rec" href="https://youtu.be/cG0j6NC6H7Y" target="_blank" rel="noopener">showcase 3<span class="visually-hidden"> of 3, week 9, Community Showcase Night</span></a></td><td class="read">All These Wonders, edited by Catherine Burns</td></tr>
           <tr data-until="2026-11-24T12:30:00-06:00"><td class="col-week">10</td><td class="nowrap">Tue 24 Nov<sup>*</sup></td><td class="spk">Christina Wheeler</td><td class="wk-topic"><strong>Resumes That Read Like Leadership</strong><a class="rec" href="https://youtu.be/9FrvB1e7AcI" target="_blank" rel="noopener">Watch the recording<span class="visually-hidden"> of week 10, Resumes That Read Like Leadership</span></a></td><td class="read">Nice Girls Don&rsquo;t Get the Corner Office by Lois P. Frankel</td></tr>
           <tr data-until="2026-12-03T16:00:00-06:00"><td class="col-week">11</td><td>3 Dec</td><td class="spk">Geetha Sivasailam</td><td class="wk-topic"><strong>Interviewing with Impact</strong></td><td class="read">Ask for More by Alexandra Carter</td></tr>
-          <tr class="moment" data-until="2026-12-10T11:00:00-06:00"><td class="col-week">12</td><td>10 Dec</td><td class="spk"></td><td class="wk-topic"><strong>Graduation: The Power Hour Live</strong><a class="rec" href="graduation/">See the graduation<span class="visually-hidden">: presentations, the season in numbers and the awards</span></a></td><td class="read">Becoming by Michelle Obama</td></tr>
+          <tr class="moment" data-until="2026-12-10T11:00:00-06:00"><td class="col-week">12</td><td>10 Dec</td><td class="spk"></td><td class="wk-topic"><strong>Graduation: The Power Hour Live</strong><a class="rec" href="#graduation">See the presentations<span class="visually-hidden"> from graduation, at the top of this page</span></a></td><td class="read">Becoming by Michelle Obama</td></tr>
         </tbody>
       </table>
     </div>
-    <p class="small muted" style="margin-top:var(--s-3)"><sup>*</sup> Week 10 is on a <strong>Tuesday</strong>, because of US Thanksgiving.</p>
-  </section>
-
-  <!-- ============================ CURRENTS =========================== -->
-  <section class="section">
-    <div class="section-head">
-      <p class="eyebrow">What you&rsquo;ll work on</p>
-      <h2>The three Growth Currents</h2>
-    </div>
-    <p>Most goals fall into one of three areas. You pick a lead in Week 1; most people touch all three.</p>
-    <div class="grid grid-3" style="margin-top:var(--s-4)">
-      <div class="card card-bloom"><h4>Power Skills</h4><p class="small muted">What makes people listen: speaking, presence, negotiation, hard conversations, personal branding.</p></div>
-      <div class="card card-bloom"><h4>Platform Power</h4><p class="small muted">Technical range in Power Apps, Power Automate, Power BI, Copilot Studio and AI, plus the certifications and portfolio to prove it.</p></div>
-      <div class="card card-bloom"><h4>Current Connections</h4><p class="small muted">The network and visibility that get you into the room before the job is even posted.</p></div>
-    </div>
+    <p class="small muted" style="margin-top:var(--s-3)"><sup>*</sup> Week 10 was on a <strong>Tuesday</strong>, because of US Thanksgiving.</p>
   </section>
 
   <!-- ============================ JOURNEY ============================ -->
   <section class="section" id="journey">
     <div class="section-head">
-      <p class="eyebrow">Your journey, step by step</p>
-      <h2>What the twelve weeks look like for you</h2>
+      <p class="eyebrow">The journeys, step by step</p>
+      <h2>What the twelve weeks looked like</h2>
     </div>
-    <p class="lead">Pick your track and role, then step through the milestones. They sit on top of the weekly Power Hour.</p>
+    <p class="lead">Pick a track and a role, then step through the milestones. They sat on top of the weekly Power Hour.</p>
 
     <div class="journey-explorer" data-tier="1" data-role="mentee">
       <div class="je-controls">
         <div class="je-group">
-          <span class="je-legend" id="je-tier-label">Your track</span>
+          <span class="je-legend" id="je-tier-label">Track</span>
           <div class="seg" role="radiogroup" aria-labelledby="je-tier-label">
             <button type="button" class="seg-btn" role="radio" data-tier="1" aria-checked="true"  tabindex="0">Circuits &middot; group</button>
             <button type="button" class="seg-btn" role="radio" data-tier="2" aria-checked="false" tabindex="-1">Power Pairs &middot; 1:1</button>
           </div>
         </div>
         <div class="je-group">
-          <span class="je-legend" id="je-role-label">You are a</span>
+          <span class="je-legend" id="je-role-label">Role</span>
           <div class="seg" role="radiogroup" aria-labelledby="je-role-label">
             <button type="button" class="seg-btn" role="radio" data-role="mentee" aria-checked="true"  tabindex="0">Mentee</button>
             <button type="button" class="seg-btn" role="radio" data-role="mentor" aria-checked="false" tabindex="-1">Mentor</button>
@@ -346,7 +423,7 @@
           <p class="je-count">Step 1 of 7</p>
           <p class="je-when">Before Week 1</p>
           <h3 class="je-title">Sign up and placement</h3>
-          <div class="je-body"><p>Choose a track and a role above to walk through your twelve weeks.</p></div>
+          <div class="je-body"><p>Choose a track and a role above to walk through the twelve weeks.</p></div>
           <div class="je-tags"></div>
         </div>
         <div class="je-foot">
@@ -368,97 +445,97 @@
 
         <div class="je-journey" data-tier="1" data-role="mentee" data-name="Circuits &middot; Circuit Member"
              data-total="The weekly Power Hour plus six Circuit sessions, every other week: about an hour and a half a week.">
-          <h4><span class="pill pill-t1">Circuits</span> Your journey as a <strong>Circuit Member</strong></h4>
+          <h4><span class="pill pill-t1">Circuits</span> The journey of a <strong>Circuit Member</strong></h4>
           <ol class="timeline">
             <li data-label="Sign up">
               <div class="tl-when">Before Week 1</div>
               <div class="tl-title">Sign up and placement</div>
-              <p class="tl-body">The sign-up asks what you want from this quarter: confidence, a technical skill, or a job move. New to Women in Power or mentoring? You&rsquo;ll join a Circuit.</p>
+              <p class="tl-body">The sign-up asked what each member wanted from the quarter: confidence, a technical skill, or a job move. Members new to Women in Power or to mentoring joined a Circuit.</p>
               <span class="tl-time">10 min</span>
             </li>
             <li data-label="Goal-setting">
               <div class="tl-when">Session 1 &middot; Week 1</div>
               <div class="tl-title">Round-robin goal-setting</div>
-              <p class="tl-body">Name your lead Growth Current and a one-sentence goal, out loud, to your Circuit.</p>
+              <p class="tl-body">Each member named her lead Growth Current and a one-sentence goal, out loud, to her Circuit.</p>
               <span class="tl-time">45&ndash;60 min</span>
             </li>
             <li data-label="Shared activities">
               <div class="tl-when">Sessions 2&ndash;3 &middot; &asymp; Weeks 3 &amp; 5</div>
               <div class="tl-title">Shared activities</div>
-              <p class="tl-body">A lightning-talk round, a group Copilot Studio build, or a network round robin. Bring one real question each time.</p>
+              <p class="tl-body">A lightning-talk round, a group Copilot Studio build, or a network round robin, with one real question from each member every time.</p>
               <span class="tl-time">2 &times; 45&ndash;60 min</span>
             </li>
             <li data-label="Mid-point">
               <div class="tl-when">Session 4 &middot; &asymp; Weeks 6&ndash;7</div>
               <div class="tl-title">Mid-point pulse</div>
-              <p class="tl-body">Revisit your goal with the group. Shifting it is normal. There&rsquo;s a short Week 6 pulse check too.</p>
+              <p class="tl-body">Members revisited their goals with the group, and shifting one was normal. A short week 6 pulse check ran alongside.</p>
               <span class="tl-time">45&ndash;60 min</span>
             </li>
             <li data-label="Build">
               <div class="tl-when">Session 5 &middot; &asymp; Week 9</div>
               <div class="tl-title">Build toward something to show</div>
-              <p class="tl-body">Another shared activity, aimed at every member having something to show by Week 12.</p>
+              <p class="tl-body">Another shared activity, aimed at every member having something to show by week 12.</p>
               <span class="tl-time">45&ndash;60 min</span>
             </li>
             <li data-label="Demo day">
               <div class="tl-when">Session 6 &middot; &asymp; Week 11</div>
               <div class="tl-title">Demo day</div>
-              <p class="tl-body">Show your Circuit one thing you built or one way you grew: your dry run before the wider community.</p>
+              <p class="tl-body">Each member showed her Circuit one thing she built or one way she grew: a dry run before the wider community.</p>
               <span class="tl-time">45&ndash;60 min</span>
             </li>
             <li data-label="Present &amp; graduate">
               <div class="tl-when">Week 9 or Week 12</div>
               <div class="tl-title">Present, and graduate</div>
-              <p class="tl-body">Take a Showcase slot or the Graduation stage for about five minutes, on a topic you choose, then submit your End-of-Cohort Assessment. That&rsquo;s your path to Power Pairs.</p>
+              <p class="tl-body">About five minutes at the Showcase or on the Graduation stage, on a topic of her choosing, then the End-of-Cohort Assessment: the path to Power Pairs.</p>
               <span class="tl-time">~5 min + assessment</span>
             </li>
           </ol>
         </div>
 
         <div class="je-journey" data-tier="1" data-role="mentor" data-name="Circuits &middot; Circuit Lead"
-             data-total="The weekly Power Hour plus six sessions you host, every other week, with under 15 minutes of prep for each.">
-          <h4><span class="pill pill-t1">Circuits</span> Your journey as a <strong>Circuit Lead</strong></h4>
+             data-total="The weekly Power Hour plus six sessions to host, every other week, with under 15 minutes of prep for each.">
+          <h4><span class="pill pill-t1">Circuits</span> The journey of a <strong>Circuit Lead</strong></h4>
           <ol class="timeline">
             <li data-label="Say yes">
               <div class="tl-when">Before Week 1</div>
               <div class="tl-title">Say yes</div>
-              <p class="tl-body">Six one-hour sessions, every other week. A short Circuit Lead Kit for each keeps prep under fifteen minutes.</p>
+              <p class="tl-body">Six one-hour sessions, every other week. A short Circuit Lead Kit for each kept prep under fifteen minutes.</p>
               <span class="tl-time">10 min</span>
             </li>
             <li data-label="Goal-setting">
               <div class="tl-when">Session 1 &middot; Week 1</div>
-              <div class="tl-title">Run the goal-setting round</div>
-              <p class="tl-body">Each member names her lead Growth Current and one goal out loud. Peer accountability starts here.</p>
+              <div class="tl-title">The goal-setting round</div>
+              <p class="tl-body">Each member named her lead Growth Current and one goal out loud. Peer accountability started here.</p>
               <span class="tl-time">45&ndash;60 min</span>
             </li>
             <li data-label="Facilitate">
               <div class="tl-when">Sessions 2&ndash;3 &middot; &asymp; Weeks 3 &amp; 5</div>
               <div class="tl-title">Facilitate, don&rsquo;t lecture</div>
-              <p class="tl-body">Pick one shared activity for the group&rsquo;s most common Current. The group is the resource: ask &ldquo;who here has done this before?&rdquo; Check-in, one activity, one commitment each.</p>
+              <p class="tl-body">One shared activity for the group&rsquo;s most common Current. The group was the resource: &ldquo;who here has done this before?&rdquo; Check-in, one activity, one commitment each.</p>
               <span class="tl-time">2 &times; 45&ndash;60 min</span>
             </li>
             <li data-label="Mid-point">
               <div class="tl-when">Session 4 &middot; &asymp; Weeks 6&ndash;7</div>
               <div class="tl-title">Mid-point pulse</div>
-              <p class="tl-body">Check each member&rsquo;s goal from Session 1 and adjust out loud where needed.</p>
+              <p class="tl-body">Each member&rsquo;s goal from session 1, checked and adjusted out loud where needed.</p>
               <span class="tl-time">45&ndash;60 min</span>
             </li>
             <li data-label="Build">
               <div class="tl-when">Session 5 &middot; &asymp; Week 9</div>
               <div class="tl-title">Build toward demo day</div>
-              <p class="tl-body">Another shared activity, aimed at every member having something to show by Week 12.</p>
+              <p class="tl-body">Another shared activity, aimed at every member having something to show by week 12.</p>
               <span class="tl-time">45&ndash;60 min</span>
             </li>
             <li data-label="Demo day">
               <div class="tl-when">Session 6 &middot; &asymp; Week 11</div>
-              <div class="tl-title">Host demo day</div>
-              <p class="tl-body">Each member shows one thing she built or one way she grew, then names her next goal. Your job: make it feel safe.</p>
+              <div class="tl-title">Demo day</div>
+              <p class="tl-body">Each member showed one thing she built or one way she grew, then named her next goal. The Lead&rsquo;s job: make it feel safe.</p>
               <span class="tl-time">45&ndash;60 min</span>
             </li>
             <li data-label="Reflect">
               <div class="tl-when">Week 12</div>
               <div class="tl-title">Reflect, and be recognized</div>
-              <p class="tl-body">Write a short reflection on each member&rsquo;s growth (part of her path to Power Pairs) and name one strength to highlight at Graduation, where Circuit Leads are recognized too.</p>
+              <p class="tl-body">A short reflection on each member&rsquo;s growth (part of her path to Power Pairs), and one strength to highlight at Graduation, where Circuit Leads were recognized too.</p>
               <span class="tl-time">20 min</span>
             </li>
           </ol>
@@ -466,42 +543,42 @@
 
         <div class="je-journey" data-tier="2" data-role="mentee" data-name="Power Pairs &middot; Mentee"
              data-total="The weekly Power Hour plus six 30–45 minute conversations, every other week: a little over an hour a week.">
-          <h4><span class="pill pill-t2">Power Pairs</span> Your journey as a <strong>mentee</strong></h4>
+          <h4><span class="pill pill-t2">Power Pairs</span> The journey of a <strong>mentee</strong></h4>
           <ol class="timeline">
             <li data-label="Matched">
               <div class="tl-when">Before Week 1</div>
-              <div class="tl-title">Matched with your mentor</div>
-              <p class="tl-body">Matching uses your goals, career stage and interests from the intake form.</p>
+              <div class="tl-title">Matched with a mentor</div>
+              <p class="tl-body">Matching used each mentee&rsquo;s goals, career stage and interests from the intake form.</p>
               <span class="tl-time">10 min</span>
             </li>
             <li data-label="Kickoff">
               <div class="tl-when">Conversation 1 &middot; Week 1</div>
               <div class="tl-title">Kickoff</div>
-              <p class="tl-body">Set one confidence goal and one skill goal, and schedule the whole quarter now. Meeting a few days after the Power Hour lets you unpack that week&rsquo;s lesson.</p>
+              <p class="tl-body">One confidence goal and one skill goal, and the whole quarter scheduled up front. Meeting a few days after the Power Hour left room to unpack that week&rsquo;s lesson.</p>
               <span class="tl-time">30&ndash;45 min</span>
             </li>
             <li data-label="Build">
               <div class="tl-when">Conversations 2&ndash;4 &middot; &asymp; Weeks 3&ndash;5</div>
               <div class="tl-title">Build</div>
-              <p class="tl-body">Work your lead Growth Current. Drive the agenda, bring something real, and follow through between conversations.</p>
+              <p class="tl-body">Working her lead Growth Current: she drove the agenda, brought something real, and followed through between conversations.</p>
               <span class="tl-time">3 &times; 30&ndash;45 min</span>
             </li>
             <li data-label="Mid-point">
               <div class="tl-when">Conversation 5 &middot; Week 6</div>
               <div class="tl-title">Mid-point pulse</div>
-              <p class="tl-body">Is the goal still right? Changing it is fine. A short survey helps catch a mismatch early.</p>
+              <p class="tl-body">Was the goal still right? Changing it was fine, and a short survey helped catch a mismatch early.</p>
               <span class="tl-time">30&ndash;45 min</span>
             </li>
             <li data-label="Showcase">
               <div class="tl-when">Week 9 &middot; optional</div>
               <div class="tl-title">Community Showcase</div>
-              <p class="tl-body">An open-mic Power Hour for a project, a win or a hard-won lesson. Got something to show? Take a slot.</p>
+              <p class="tl-body">An open-mic Power Hour for a project, a win or a hard-won lesson, open to any mentee with something to show.</p>
               <span class="tl-time">~5 min</span>
             </li>
             <li data-label="Reflect &amp; graduate">
               <div class="tl-when">Conversation 6 &middot; Week 12</div>
               <div class="tl-title">Reflection and Graduation</div>
-              <p class="tl-body">Close the loop with your mentor: what changed, what&rsquo;s next, and whether to keep going. At Graduation, share your 90-day growth story and action plan.</p>
+              <p class="tl-body">Closing the loop with her mentor: what changed, what&rsquo;s next, and whether to keep going. Then Graduation, and her 90-day growth story.</p>
               <span class="tl-time">30&ndash;45 min</span>
             </li>
           </ol>
@@ -509,42 +586,42 @@
 
         <div class="je-journey" data-tier="2" data-role="mentor" data-name="Power Pairs &middot; Mentor"
              data-total="The weekly Power Hour plus six 30–45 minute conversations, every other week: a little over an hour a week.">
-          <h4><span class="pill pill-t2">Power Pairs</span> Your journey as a <strong>mentor</strong></h4>
+          <h4><span class="pill pill-t2">Power Pairs</span> The journey of a <strong>mentor</strong></h4>
           <ol class="timeline">
             <li data-label="Matched">
               <div class="tl-when">Before Week 1</div>
-              <div class="tl-title">Matched with your mentee</div>
-              <p class="tl-body">Six 30&ndash;45 minute conversations, every other week. You&rsquo;ll get a one-page Power Pair Guide with a goal worksheet and discussion starters.</p>
+              <div class="tl-title">Matched with a mentee</div>
+              <p class="tl-body">Six 30&ndash;45 minute conversations, every other week, with a one-page Power Pair Guide: a goal worksheet and discussion starters.</p>
               <span class="tl-time">10 min</span>
             </li>
             <li data-label="Kickoff">
               <div class="tl-when">Conversation 1 &middot; Week 1</div>
               <div class="tl-title">The goal-setting conversation</div>
-              <p class="tl-body">Get past the polite answer: &ldquo;twelve weeks from now, what&rsquo;s different?&rdquo; Leave with one written sentence: her lead Current and one achievable goal.</p>
+              <p class="tl-body">Getting past the polite answer: &ldquo;twelve weeks from now, what&rsquo;s different?&rdquo; It ended with one written sentence: her lead Current and one achievable goal.</p>
               <span class="tl-time">30&ndash;45 min</span>
             </li>
             <li data-label="Build">
               <div class="tl-when">Conversations 2&ndash;4 &middot; &asymp; Weeks 3&ndash;5</div>
               <div class="tl-title">Build</div>
-              <p class="tl-body">Work her lead Current. Ask more than you tell, be honest over flattering, and leave her one concrete next step.</p>
+              <p class="tl-body">Working her lead Current: asking more than telling, honest over flattering, and one concrete next step every time.</p>
               <span class="tl-time">3 &times; 30&ndash;45 min</span>
             </li>
             <li data-label="Mid-point">
               <div class="tl-when">Conversation 5 &middot; Week 6</div>
               <div class="tl-title">Mid-point pulse</div>
-              <p class="tl-body">Is the goal still right? Adjust it out loud if not.</p>
+              <p class="tl-body">Was the goal still right? If not, it was adjusted out loud.</p>
               <span class="tl-time">30&ndash;45 min</span>
             </li>
             <li data-label="Reflect">
               <div class="tl-when">Conversation 6 &middot; Week 12</div>
               <div class="tl-title">Reflection</div>
-              <p class="tl-body">What changed, what&rsquo;s next, and whether you both want to keep going past the formal quarter.</p>
+              <p class="tl-body">What changed, what&rsquo;s next, and whether both wanted to keep going past the formal quarter.</p>
               <span class="tl-time">30&ndash;45 min</span>
             </li>
             <li data-label="Graduation">
               <div class="tl-when">Week 12</div>
               <div class="tl-title">Graduation</div>
-              <p class="tl-body">Name one strength to highlight for your mentee. Mentors are recognized at Graduation too.</p>
+              <p class="tl-body">One strength to highlight for each mentee. Mentors were recognized at Graduation too.</p>
               <span class="tl-time">1 hr</span>
             </li>
           </ol>
@@ -554,156 +631,16 @@
     </div>
   </section>
 
-  <!-- ========================= PRESENTATION ========================== -->
-  <section class="section" id="presentation">
-    <div class="spotlight">
-      <p class="eyebrow">Being seen is half of Power Skills</p>
-      <h3 style="margin-top:var(--s-3)">Every Circuit Member presents once</h3>
-      <p style="margin-top:var(--s-4)">Take a slot at the <strong>Community Showcase</strong> (Week 9) or <strong>Graduation</strong> (Week 12) on a topic you choose: something you built, a lesson, or a win. It&rsquo;s not a test; it&rsquo;s a supportive room to practice being seen.</p>
-      <div class="grid grid-3" style="margin-top:var(--s-5)">
-        <div class="card"><h4>About five minutes</h4><p class="small">Short and specific beats long and general. Pick something you&rsquo;re proud of.</p></div>
-        <div class="card"><h4>Dry run first</h4><p class="small">Your Circuit&rsquo;s Session 6 demo day exists exactly for this.</p></div>
-        <div class="card"><h4>Name the FOPO</h4><p class="small">Fear of other people&rsquo;s opinions is normal. Use the 90-second breathing routine from Week 5, and do it anyway.</p></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============================ AFTER ============================== -->
+  <!-- ============================== CLOSE ============================== -->
   <section class="section">
-    <div class="section-head">
-      <p class="eyebrow">What comes out of it</p>
-      <h2>A plan, not a certificate in a folder</h2>
-    </div>
-    <div class="grid grid-2">
-      <div class="card">
-        <h4>What you walk away with</h4>
-        <ul>
-          <li>A lead Growth Current and a goal you actually worked</li>
-          <li>Something built or practiced live: an agent, a dashboard, a pitch</li>
-          <li>A Microsoft Learn milestone toward your next certification</li>
-          <li>Your Circuit-mates or mentor, plus new connections from the Power Hour</li>
-          <li>A personal action plan, and a clear answer to &ldquo;what&rsquo;s next?&rdquo;</li>
-        </ul>
-      </div>
-      <div class="card card-t2">
-        <h4>Your path to Power Pairs</h4>
-        <p class="small muted">Finish a full Circuit to apply for Power Pairs next cohort:</p>
-        <ol class="steps" style="margin-top:var(--s-2)">
-          <li><strong>Show up:</strong> the Power Hour and your Circuit sessions, live or on the recording within 48 hours.</li>
-          <li><strong>Present:</strong> one Showcase slot or the Graduation stage.</li>
-          <li><strong>Reflect:</strong> submit the End-of-Cohort Assessment.</li>
-          <li><strong>Get a nod:</strong> your Circuit Lead completes her reflection on your growth.</li>
-        </ol>
-      </div>
-    </div>
-  </section>
-
-  <!-- ========================== COMMITMENTS ========================== -->
-  <section class="section" id="commitments">
-    <div class="section-head">
-      <p class="eyebrow">What we ask</p>
-      <h2>The commitment, in plain words</h2>
-    </div>
-    <p>Everyone signs a short Commitment Agreement at kickoff. Not a contract, just shared expectations.</p>
-    <div class="grid grid-3" style="margin-top:var(--s-4)">
-      <div class="card card-joint">
-        <h4>Everyone</h4>
-        <ul class="small">
-          <li>Attend the Power Hour live, or catch the recording within 48 hours</li>
-          <li>Show up prepared, and give notice if you need to reschedule</li>
-          <li>Keep what&rsquo;s shared confidential</li>
-          <li>Bring one real goal or question each time</li>
-          <li>Give honest feedback in Weeks 6 and 12</li>
-        </ul>
-      </div>
-      <div class="card">
-        <h4>Mentors &amp; Circuit Leads</h4>
-        <ul class="small">
-          <li>Be reliable, within the time you said you could give</li>
-          <li>Be honest over flattering</li>
-          <li>Make introductions from your network when they help</li>
-          <li>Keep it scoped: a guide and a connector, not a therapist or a hiring manager</li>
-        </ul>
-      </div>
-      <div class="card">
-        <h4>Mentees &amp; Circuit Members</h4>
-        <ul class="small">
-          <li>Drive the agenda instead of waiting to be asked</li>
-          <li>Do the follow-through between conversations</li>
-          <li>Respect your mentor&rsquo;s time and the boundaries you agree</li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <!-- =========================== GLOSSARY ============================ -->
-  <section class="section" id="glossary">
-    <div class="section-head">
-      <p class="eyebrow">New this cohort</p>
-      <h2>Glossary</h2>
-    </div>
-    <p>AMPLIFY brings some new names.</p>
-    <div class="table-scroll" style="margin-top:var(--s-4)">
-      <table>
-        <thead><tr><th scope="col">Term</th><th scope="col">What it means</th></tr></thead>
-        <tbody>
-          <tr><td><strong>AMPLIFY</strong></td><td>The twelve-week mentoring program as a whole.</td></tr>
-          <tr><td><strong>The Power Hour</strong></td><td>The weekly one-hour session for the whole community.</td></tr>
-          <tr><td><strong>Lesson</strong></td><td>The teaching segment inside the Power Hour.</td></tr>
-          <tr><td><strong>Connect Round</strong></td><td>The networking part of the Power Hour: breakouts, speed-connects or pod time.</td></tr>
-          <tr><td><strong>Showcase</strong></td><td>Week 9&rsquo;s open-mic Power Hour, where members present a project, a win or a lesson.</td></tr>
-          <tr><td><span class="pill pill-t1">Circuits</span></td><td>The group mentoring track: one mentor and a small pod of mentees.</td></tr>
-          <tr><td><strong>Circuit Lead</strong></td><td>The mentor who leads a Circuit.</td></tr>
-          <tr><td><strong>Circuit Member</strong></td><td>A mentee in a Circuit.</td></tr>
-          <tr><td><span class="pill pill-t2">Power Pairs</span></td><td>The 1:1 mentoring track: one mentor, one mentee.</td></tr>
-          <tr><td><strong>Growth Currents</strong></td><td>The three areas you pick a lead from: Power Skills, Platform Power and Current Connections.</td></tr>
-        </tbody>
-      </table>
-    </div>
-  </section>
-
-  <!-- ============================== FAQ ============================== -->
-  <section class="section" id="faq">
-    <div class="section-head">
-      <p class="eyebrow">Questions</p>
-      <h2>Things people ask</h2>
-    </div>
-    <details class="faq">
-      <summary>Can I choose Power Pairs instead of a Circuit?</summary>
-      <p>Placement depends on mentoring experience, not preference. New to Women in Power or mentoring? You start in a Circuit, and finishing it makes you eligible for Power Pairs next cohort.</p>
-    </details>
-    <details class="faq">
-      <summary>What if I can&rsquo;t make the Power Hour live?</summary>
-      <p>Times rotate across five slots, and every session is posted within 24 hours. Watching within 48 hours counts as attending.</p>
-    </details>
-    <details class="faq">
-      <summary>What if I miss a Circuit session or a Power Pair conversation?</summary>
-      <p>Move it, don&rsquo;t cancel it, and give notice. Six sessions is a floor; you can meet more often.</p>
-    </details>
-    <details class="faq">
-      <summary>Do I really have to present?</summary>
-      <p>Circuit Members, yes: once, for about five minutes, at the Showcase or Graduation, after a dry run at demo day. Power Pair mentees are welcome to take a Showcase slot too.</p>
-    </details>
-    <details class="faq">
-      <summary>I signed up but I&rsquo;m not getting the emails.</summary>
-      <p>Check junk first, then add the senders listed in your confirmation email to your contacts.</p>
-    </details>
-    <details class="faq">
-      <summary>What happens after 10 December?</summary>
-      <p>Circuit graduates can apply for Power Pairs. Anyone can come back as a mentor or Circuit Lead; the End-of-Cohort Assessment asks. Most of our mentors came through the program.</p>
-    </details>
-  </section>
-
-  <!-- ============================ CONTACT ============================ -->
-  <section class="section">
-    <div class="section-head">
-      <p class="eyebrow">Still stuck</p>
-      <h2>Who to ask</h2>
-    </div>
-    <div class="grid grid-3">
-      <div class="card card-t1"><h4>Circuits</h4><p class="small muted">Circuit placement, Circuit Leads, sessions and demo day. Led by <strong>Drew Tattam</strong>.</p></div>
-      <div class="card card-t2"><h4>Power Pairs</h4><p class="small muted">Matching, re-matches and conversations. Led by <strong>Shriya Malhotra</strong>.</p></div>
-      <div class="card"><h4>Anything else</h4><p class="small muted">Questions about the Power Hour, the schedule or missing emails? Reply to any program email and it reaches the committee.</p></div>
+    <div class="allies">
+      <p class="eyebrow">Thank you, AMPLIFY</p>
+      <h2 style="margin-top:var(--s-3)">When women innovate, the future <em>follows</em>.</h2>
+      <p style="margin-top:var(--s-3);max-width:60ch">Every one of you made the room braver for someone else. Now bring someone with you: the next cohort opens with an interest form, announced on LinkedIn.</p>
+      <p class="row" style="margin-top:var(--s-5)">
+        <a class="btn btn-accent" href="../">Mentoring at Women in Power &rarr;</a>
+        <a href="https://www.linkedin.com/company/women-in-power-platform" target="_blank" rel="noopener">Follow us on LinkedIn</a>
+      </p>
     </div>
   </section>
 
@@ -722,7 +659,6 @@
       <a href="../../about/">About us</a>
       <a href="../">Mentoring</a>
       <a href="./">AMPLIFY: Fall 2026</a>
-      <a href="graduation/">Fall 2026 graduation</a>
       <a href="../mentorship-prompts/">Mentor-Ask Prompt Pack</a>
       <a href="../../skilling/">Skilling Series</a>
       <a href="../../networking/">Networking</a>
