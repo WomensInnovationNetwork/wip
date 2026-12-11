@@ -748,7 +748,6 @@
     var groups = Array.prototype.slice.call(root.querySelectorAll('.gal-group'));
     var titles = {};
     groups.forEach(function (g) { titles[g.getAttribute('data-group')] = g.querySelector('h2').firstChild.textContent.trim(); });
-    var TOTAL = root.querySelectorAll('.gal a[data-n]').length;
 
     /* --- Filters ------------------------------------------------------- */
     var chips = Array.prototype.slice.call(root.querySelectorAll('.gal-filters .chip'));
@@ -793,7 +792,9 @@
       var n = a.getAttribute('data-n'), g = a.closest('.gal-group').getAttribute('data-group');
       img.src = a.getAttribute('href');
       img.alt = a.querySelector('img').alt;
-      title.innerHTML = '<b>Photo ' + n + '</b> of ' + TOTAL + ' &middot; ' + titles[g];
+      // No "of N": after a takedown the numbers have gaps, so a count would
+      // read wrong (photo 402 of 400).
+      title.innerHTML = '<b>Photo ' + n + '</b> &middot; ' + titles[g];
       dl.href = a.getAttribute('href');
       dl.setAttribute('download', 'women-in-power-' + SLUG + '-' + ('00' + n).slice(-3) + '.jpg');
       if (take) take.href = 'mailto:' + TAKEDOWN + '?subject=' + encodeURIComponent(EVENT + ' photo takedown: photo ' + n);

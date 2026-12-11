@@ -16,7 +16,7 @@
    "id": "panel",
    "title": "The panel",
    "alt": "The Women in Power panel, PPCC 2026",
-   "count": 89
+   "count": 87
   },
   {
    "id": "roundtable",
@@ -1866,26 +1866,6 @@
    "h": 1366,
    "tw": 600,
    "th": 400,
-   "credit": ""
-  },
-  {
-   "n": 184,
-   "file": "184.jpg",
-   "group": "panel",
-   "w": 1366,
-   "h": 2048,
-   "tw": 400,
-   "th": 600,
-   "credit": ""
-  },
-  {
-   "n": 185,
-   "file": "185.jpg",
-   "group": "panel",
-   "w": 1366,
-   "h": 2048,
-   "tw": 400,
-   "th": 600,
    "credit": ""
   },
   {

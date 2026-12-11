@@ -19,7 +19,7 @@ Published with GitHub Pages from `main` at
 | `skilling/speaker-guide/` | [`/skilling/speaker-guide/`](https://womensinnovationnetwork.github.io/wip/skilling/speaker-guide/) | For people speaking in the series: the six steps, the day itself, a first-talk package |
 | `networking/` | [`/networking/`](https://womensinnovationnetwork.github.io/wip/networking/) | Introducing yourself, the question to ask next, ten things that work at a conference |
 | `networking/ppcc-2026/` | [`/networking/ppcc-2026/`](https://womensinnovationnetwork.github.io/wip/networking/ppcc-2026/) | The PPCC 2026 archive: what happened, the highlights reel, the Hype Squad |
-| `networking/ppcc-2026/photos/` | [`/networking/ppcc-2026/photos/`](https://womensinnovationnetwork.github.io/wip/networking/ppcc-2026/photos/) | Every PPCC 2026 photo, 402 of them, and 14 videos: filter, view, download, link |
+| `networking/ppcc-2026/photos/` | [`/networking/ppcc-2026/photos/`](https://womensinnovationnetwork.github.io/wip/networking/ppcc-2026/photos/) | Every PPCC 2026 photo, 400 of them, and 14 videos: filter, view, download, link |
 | `networking/eppc-2026/` | [`/networking/eppc-2026/`](https://womensinnovationnetwork.github.io/wip/networking/eppc-2026/) | The EPPC 2026 archive: our Copenhagen session, the highlights reel, the Prompt Pack talk |
 | `networking/eppc-2026/photos/` | [`/networking/eppc-2026/photos/`](https://womensinnovationnetwork.github.io/wip/networking/eppc-2026/photos/) | Every EPPC 2026 photo, 78 of them |
 | `ppcc-2026/` | redirect | The old campaign address, kept alive for the QR codes. See below |
@@ -258,7 +258,7 @@ annoy people.
 
 ### The photos
 
-402 photos in six groups: the luncheon photo wall, the luncheon, the panel,
+400 photos in six groups (numbered to 402: 184 and 185 were taken down): the luncheon photo wall, the luncheon, the panel,
 the roundtable, around PPCC and the keynotes, and 14 videos in `photos/v/`. They were built by `tools/make-event-gallery.py`
 from a plan file kept **outside** this repo, because it holds local paths.
 
