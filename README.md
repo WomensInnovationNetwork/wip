@@ -19,7 +19,7 @@ Published with GitHub Pages from `main` at
 | `skilling/speaker-guide/` | [`/skilling/speaker-guide/`](https://womensinnovationnetwork.github.io/wip/skilling/speaker-guide/) | For people speaking in the series: the six steps, the day itself, a first-talk package |
 | `networking/` | [`/networking/`](https://womensinnovationnetwork.github.io/wip/networking/) | Introducing yourself, the question to ask next, ten things that work at a conference |
 | `networking/ppcc-2026/` | [`/networking/ppcc-2026/`](https://womensinnovationnetwork.github.io/wip/networking/ppcc-2026/) | The PPCC 2026 archive: what happened, the highlights reel, the Hype Squad |
-| `networking/ppcc-2026/photos/` | [`/networking/ppcc-2026/photos/`](https://womensinnovationnetwork.github.io/wip/networking/ppcc-2026/photos/) | Every PPCC 2026 photo, 245 of them: filter, view, download, link |
+| `networking/ppcc-2026/photos/` | [`/networking/ppcc-2026/photos/`](https://womensinnovationnetwork.github.io/wip/networking/ppcc-2026/photos/) | Every PPCC 2026 photo, 402 of them, and 14 videos: filter, view, download, link |
 | `networking/eppc-2026/` | [`/networking/eppc-2026/`](https://womensinnovationnetwork.github.io/wip/networking/eppc-2026/) | The EPPC 2026 archive: our Copenhagen session, the highlights reel, the Prompt Pack talk |
 | `networking/eppc-2026/photos/` | [`/networking/eppc-2026/photos/`](https://womensinnovationnetwork.github.io/wip/networking/eppc-2026/photos/) | Every EPPC 2026 photo, 78 of them |
 | `ppcc-2026/` | redirect | The old campaign address, kept alive for the QR codes. See below |
@@ -258,24 +258,30 @@ annoy people.
 
 ### The photos
 
-245 photos in five groups: the luncheon photo wall, the luncheon, the panel,
-the roundtable, and around PPCC. They were built by `tools/make-event-gallery.py`
+402 photos in six groups: the luncheon photo wall, the luncheon, the panel,
+the roundtable, around PPCC and the keynotes, and 14 videos in `photos/v/`. They were built by `tools/make-event-gallery.py`
 from a plan file kept **outside** this repo, because it holds local paths.
 
 - **Sources.** Akash Maru Photography (the photo wall and the luncheon room;
   publishing and attendee downloads cleared by Sravani on 9 Dec 2026, and
   credited on the page and inside every file), the panel photographer's set
-  (cleared, no credit asked for), and photos shared by attendees in WhatsApp.
+  (cleared, no credit asked for), and photos shared by attendees in WhatsApp. Photos 246 to 402 and the
+  videos (11 Dec 2026) came from an album of attendees' phone photos.
 - **Left out.** One attendee's personal "POV" video reel: her content, with its
-  own soundtrack. The video that is used has had its sound removed.
+  own soundtrack. Screenshots and downloaded images whose owner is unknown, and
+  recordings of the main keynote, which is the conference's own content.
+  Ambient videos have their sound removed; videos of people speaking keep it.
 - **Sizes.** A 600 px thumbnail and a 2048 px copy for viewing and download,
-  about 92 MB for all 245. The originals (up to 33 MB each) do not belong here.
+  about 92 MB for the first 245. The originals (up to 33 MB each) do not belong here.
 - **Metadata.** Stripped from every file, except the photographer's credit.
 - **Numbers are permanent.** "Photo 47" is in takedown emails and shared links.
   Never renumber. To take a photo down, delete `t/NNN.jpg` and `f/NNN.jpg`,
   delete its row in `photos.json`, rebuild the grid with
   `python tools/make-event-gallery.py --grid-only PLAN.json`, and leave the
   gap. Takedown requests go to the address on the page.
+- **Adding photos later.** Append groups to the end of the plan, reusing an
+  existing group's id to add to it. New photos number on from the last one,
+  so every existing number, file and link stays exactly as it was.
 
 ### How every event archive works
 
