@@ -1525,9 +1525,9 @@ img.person-avatar { object-fit: cover; }
 }
 @media (max-width: 700px) { .reel.is-live .reel-stage { aspect-ratio: 4 / 5; } }
 .reel.is-live .reel-slide { position: absolute; inset: 0; opacity: 0; visibility: hidden;
-                            transition: opacity 1.2s var(--ease), visibility 0s linear 1.2s; }
+                            transition: opacity .6s var(--ease), visibility 0s linear .6s; }
 .reel.is-live .reel-slide.is-on { opacity: 1; visibility: visible; z-index: 1;
-                                  transition: opacity 1.2s var(--ease), visibility 0s; }
+                                  transition: opacity .6s var(--ease), visibility 0s; }
 .reel.is-live .reel-slide::before {
   content: ""; position: absolute; inset: -40px; z-index: -1;
   background: var(--bg) center / cover no-repeat; filter: blur(28px) brightness(.45) saturate(1.15);
@@ -1540,7 +1540,7 @@ img.person-avatar { object-fit: cover; }
 }
 @media (prefers-reduced-motion: no-preference) {
   .reel.is-live .reel-slide img { transform: scale(1); }
-  .reel.is-live .reel-slide.is-on img { transform: scale(1.07); transition: transform var(--reel-ms, 6s) linear; }
+  .reel.is-live .reel-slide.is-on img { transform: scale(1.07); transition: transform var(--reel-ms, 4s) linear; }
   .reel.is-live.is-paused .reel-slide.is-on img { transition: none; }
 }
 .reel.is-live .reel-slide figcaption {
@@ -1564,7 +1564,7 @@ img.person-avatar { object-fit: cover; }
 .reel-dot:hover { background: var(--ink-3); }
 .reel-dot[aria-current="true"]::after {
   content: ""; position: absolute; inset: 0; background: var(--ribbon); transform-origin: left center;
-  animation: reel-fill var(--reel-ms, 6s) linear forwards;
+  animation: reel-fill var(--reel-ms, 4s) linear forwards;
 }
 .reel.is-paused .reel-dot[aria-current="true"]::after { animation-play-state: paused; }
 @keyframes reel-fill { from { transform: scaleX(0); } to { transform: scaleX(1); } }

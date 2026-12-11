@@ -293,6 +293,9 @@ None of it is page-specific any more: it lives in `wip.css` (section 11) and
   than five seconds must have one (WCAG 2.2.2). Each slide names its own
   thumbnail in `data-bg`, which becomes the blurred backdrop, so a portrait
   is never cropped to fit. A video slide plays muted and hands on when it ends.
+  Each slide shows for `data-interval` milliseconds (4000 by default) with a
+  0.6-second crossfade. The Fall 2026 page reuses it for the graduation
+  presentations, beside a switch to see all ten as cards.
   Without JavaScript the reel is a strip that scrolls sideways.
 - **The gallery page**, `networking/<event>/photos/`: a `.gallery` element
   with `data-event`, `data-slug` and `data-takedown`, the filter chips, and the

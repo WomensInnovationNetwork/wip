@@ -157,6 +157,23 @@
   .clip-name, .clip-title { margin: 0; }
   .clip-name { margin-top: var(--s-3); }
   @media (prefers-reduced-motion: reduce) { .clip-thumb img, .clip-play { transition: none; } }
+
+  /* The carousel of the same ten, from the shared .reel. A play button sits
+     on each slide, as on the cards, since the whole slide opens YouTube. */
+  .clip-views { display: flex; flex-wrap: wrap; gap: var(--s-2); margin-top: var(--s-5); }
+  .clip-views[hidden], .grad-reel[hidden], .clips[hidden] { display: none; }
+  .grad-reel .reel-slide > a::after { content: ""; position: absolute; left: 50%; top: 45%; width: 72px; height: 72px; margin: -36px 0 0 -36px; border-radius: 50%;
+    background: rgba(255,255,255,.92) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 7l9 5-9 5z' fill='%233b0b4e'/%3E%3C/svg%3E") center / 60% no-repeat;
+    box-shadow: var(--sh-2); transition: transform .3s var(--ease, ease); }
+  .grad-reel .reel-slide > a:hover::after, .grad-reel .reel-slide > a:focus-visible::after { transform: scale(1.08); }
+  .grad-reel .reel-slide > a { background-image: none; padding-bottom: 0; }
+  /* Most frames already carry a name and title along the bottom, so the
+     caption sits under the picture instead of over it. The showing slide
+     stays in the flow, giving the stage its height: picture plus caption. */
+  .reel.grad-reel.is-live .reel-stage { aspect-ratio: auto; }
+  .reel.grad-reel.is-live .reel-slide.is-on { position: relative; }
+  .reel.grad-reel.is-live .reel-slide > a { position: relative; inset: auto; aspect-ratio: 16 / 9; }
+  .reel.grad-reel.is-live .reel-slide figcaption { position: static; background: none; padding: var(--s-3) var(--s-5) var(--s-4); }
 </style>
 </head>
 <body>
@@ -244,7 +261,69 @@
         <span class="clip-feature-by">Shriya Malhotra &amp; Sravani Seethi &middot; 6:23<span class="visually-hidden">, on YouTube</span></span>
       </span>
     </a>
-    <ul class="clips" style="margin-top:var(--s-5)">
+    <!-- Two views of the same ten. The carousel plays them one at a time;
+         "See all ten" swaps it for the grid of cards. Without JavaScript the
+         switch and the carousel stay hidden and the grid is all there is.
+         Each slide repeats its card: change one, change the other. -->
+    <div class="clip-views" role="group" aria-label="Show the presentations" hidden>
+      <button type="button" class="chip" data-view="reel" aria-pressed="true">One at a time</button>
+      <button type="button" class="chip" data-view="all" aria-pressed="false">See all ten</button>
+    </div>
+    <div class="reel grad-reel" data-interval="4000" aria-roledescription="carousel" aria-label="The graduation presentations" hidden>
+      <div class="reel-stage">
+        <figure class="reel-slide" data-bg="clips/01.jpg">
+          <a href="https://youtu.be/3YmfPKYfi2Y" target="_blank" rel="noopener"><img src="clips/01.jpg" width="960" height="540" loading="lazy"
+             alt="Play Marcela Palencia-Vasquez&rsquo;s presentation on YouTube, 6 minutes 48 seconds"></a>
+          <figcaption>Owning my expertise <span class="reel-n">Marcela Palencia-Vasquez &middot; 6:48</span></figcaption>
+        </figure>
+        <figure class="reel-slide" data-bg="clips/02.jpg">
+          <a href="https://youtu.be/vXVkZTOF0nI" target="_blank" rel="noopener"><img src="clips/02.jpg" width="960" height="540" loading="lazy"
+             alt="Play Lily Cho&rsquo;s presentation on YouTube, 6 minutes 30 seconds"></a>
+          <figcaption>Sketch-to-Product AI Agent <span class="reel-n">Lily Cho &middot; 6:30</span></figcaption>
+        </figure>
+        <figure class="reel-slide" data-bg="clips/03.jpg">
+          <a href="https://youtu.be/pN7M9aaxOAA" target="_blank" rel="noopener"><img src="clips/03.jpg" width="960" height="540" loading="lazy"
+             alt="Play Gabriela Janik&rsquo;s presentation on YouTube, 5 minutes 18 seconds"></a>
+          <figcaption>My Power Platform journey <span class="reel-n">Gabriela Janik &middot; 5:18</span></figcaption>
+        </figure>
+        <figure class="reel-slide" data-bg="clips/04.jpg">
+          <a href="https://youtu.be/Exr9qj9G69I" target="_blank" rel="noopener"><img src="clips/04.jpg" width="960" height="540" loading="lazy"
+             alt="Play Santhana Lakshmi Ponnurasan&rsquo;s presentation on YouTube, 6 minutes 54 seconds"></a>
+          <figcaption>Warehouse, lake or lakehouse? Microsoft Fabric, simply <span class="reel-n">Santhana Lakshmi Ponnurasan &middot; 6:54</span></figcaption>
+        </figure>
+        <figure class="reel-slide" data-bg="clips/05.jpg">
+          <a href="https://youtu.be/HxuOb_C9fwU" target="_blank" rel="noopener"><img src="clips/05.jpg" width="960" height="540" loading="lazy"
+             alt="Play Clarisse Jem T. Salazar&rsquo;s presentation on YouTube, 1 minute 56 seconds"></a>
+          <figcaption>From student to mentor <span class="reel-n">Clarisse Jem T. Salazar &middot; 1:56</span></figcaption>
+        </figure>
+        <figure class="reel-slide" data-bg="clips/06.jpg">
+          <a href="https://youtu.be/5lNQjz53zg4" target="_blank" rel="noopener"><img src="clips/06.jpg" width="960" height="540" loading="lazy"
+             alt="Play Olivia Russo&rsquo;s presentation on YouTube, 3 minutes 34 seconds"></a>
+          <figcaption>Finding my footing in Power Platform <span class="reel-n">Olivia Russo &middot; 3:34</span></figcaption>
+        </figure>
+        <figure class="reel-slide" data-bg="clips/07.jpg">
+          <a href="https://youtu.be/K4O6PX5GWqE" target="_blank" rel="noopener"><img src="clips/07.jpg" width="960" height="540" loading="lazy"
+             alt="Play Krishna Bhanushali&rsquo;s presentation on YouTube, 5 minutes 52 seconds"></a>
+          <figcaption>PR review &amp; user story agents <span class="reel-n">Krishna Bhanushali &middot; 5:52</span></figcaption>
+        </figure>
+        <figure class="reel-slide" data-bg="clips/08.jpg">
+          <a href="https://youtu.be/Vgbrhi9YY2o" target="_blank" rel="noopener"><img src="clips/08.jpg" width="960" height="540" loading="lazy"
+             alt="Play Olga Konovalova&rsquo;s presentation on YouTube, 3 minutes 35 seconds"></a>
+          <figcaption>My first model-driven app <span class="reel-n">Olga Konovalova &middot; 3:35</span></figcaption>
+        </figure>
+        <figure class="reel-slide" data-bg="clips/09.jpg">
+          <a href="https://youtu.be/Ejwer-7AQA0" target="_blank" rel="noopener"><img src="clips/09.jpg" width="960" height="540" loading="lazy"
+             alt="Play Louise Robertson&rsquo;s presentation on YouTube, 4 minutes 31 seconds"></a>
+          <figcaption>Confidence at any stage of your career <span class="reel-n">Louise Robertson &middot; 4:31</span></figcaption>
+        </figure>
+        <figure class="reel-slide" data-bg="clips/10.jpg">
+          <a href="https://youtu.be/beWoCDSmTag" target="_blank" rel="noopener"><img src="clips/10.jpg" width="960" height="540" loading="lazy"
+             alt="Play Jeralene Jothi Maria&rsquo;s presentation on YouTube, 6 minutes 1 second"></a>
+          <figcaption>AI, controls &amp; trust in finance technology <span class="reel-n">Jeralene Jothi Maria &middot; 6:01</span></figcaption>
+        </figure>
+      </div>
+    </div>
+    <ul class="clips" id="clips-all" style="margin-top:var(--s-5)">
       <li class="clip"><a href="https://youtu.be/3YmfPKYfi2Y" target="_blank" rel="noopener">
         <div class="clip-thumb"><img src="clips/01.jpg" alt="" width="960" height="540" loading="lazy"><span class="clip-dur" aria-hidden="true">6:48</span></div>
         <p class="clip-name">Marcela Palencia-Vasquez</p>
@@ -293,7 +372,7 @@
       <li class="clip"><a href="https://youtu.be/beWoCDSmTag" target="_blank" rel="noopener">
         <div class="clip-thumb"><img src="clips/10.jpg" alt="" width="960" height="540" loading="lazy"><span class="clip-dur" aria-hidden="true">6:01</span></div>
         <p class="clip-name">Jeralene Jothi Maria</p>
-        <p class="clip-title">AI, controls &amp; trust in finance technology<span class="visually-hidden">: graduation presentation, 6 minutes 1 seconds, on YouTube</span></p>
+        <p class="clip-title">AI, controls &amp; trust in finance technology<span class="visually-hidden">: graduation presentation, 6 minutes 1 second, on YouTube</span></p>
       </a></li>
     </ul>
   </section>
@@ -745,6 +824,30 @@
 
 <script src="../../assets/js/wip.js" defer></script>
 <script>
+// The graduation presentations: carousel or all ten. Kept on this page,
+// because no other page has two views of one set. The carousel itself is
+// the shared reel in wip.js; hiding it pauses it, because it only plays
+// while on screen.
+(function () {
+  var views = document.querySelector('.clip-views');
+  var reel = document.querySelector('.grad-reel');
+  var all = document.getElementById('clips-all');
+  if (!views || !reel || !all) return;
+  var btns = views.querySelectorAll('[data-view]');
+  function show(v) {
+    reel.hidden = v !== 'reel';
+    all.hidden = v === 'reel';
+    Array.prototype.forEach.call(btns, function (b) {
+      b.setAttribute('aria-pressed', String(b.getAttribute('data-view') === v));
+    });
+  }
+  Array.prototype.forEach.call(btns, function (b) {
+    b.addEventListener('click', function () { show(b.getAttribute('data-view')); });
+  });
+  views.hidden = false;
+  show('reel');
+})();
+
 // Grey out the sessions that have already happened.
 //
 // Each row carries the moment its session ends, in Central time, so the table
