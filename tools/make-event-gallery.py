@@ -26,6 +26,10 @@ and one <out>/photos.json describing all of them. NNN is the photo's number
 on the gallery page, counted across every group in order, so "photo 47" means
 the same thing in the gallery, in a takedown email and in a shared link.
 
+Adding photos later: append new groups to the END of the plan, reusing an
+existing id to add to that group. They are numbered after every photo
+already there, so no number changes, and the grid puts them in their group.
+
 If <out>/index.html exists and holds the two markers
 
     <!-- GRID:START -->  ...  <!-- GRID:END -->
@@ -94,11 +98,17 @@ def main(plan_path):
                            "tw": tw, "th": th, "credit": credit or ""})
             print(f"  {num}  {g['id']:12} {w}x{h}", flush=True)
 
-    manifest = {
-        "groups": [{"id": g["id"], "title": g["title"], "alt": g["alt"],
-                    "count": len(g["files"])} for g in plan["groups"]],
-        "photos": photos,
-    }
+    # A group may appear more than once in the plan: photos that arrive later
+    # go at the end, so every number already given out stays the same, and
+    # the grid still shows them in their group.
+    groups = {}
+    for g in plan["groups"]:
+        if g["id"] in groups:
+            groups[g["id"]]["count"] += len(g["files"])
+        else:
+            groups[g["id"]] = {"id": g["id"], "title": g["title"], "alt": g["alt"],
+                               "count": len(g["files"])}
+    manifest = {"groups": list(groups.values()), "photos": photos}
     json.dump(manifest, open(os.path.join(out, "photos.json"), "w", encoding="utf-8"), indent=1)
     print(f"{n} photos written to {plan['out']}")
     write_grid(out, manifest)
