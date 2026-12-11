@@ -623,7 +623,7 @@
     var slides = Array.prototype.slice.call(root.querySelectorAll('.reel-slide'));
     if (!stage || slides.length < 2) return;
 
-    var MS = parseInt(root.getAttribute('data-interval'), 10) || 6000;
+    var MS = parseInt(root.getAttribute('data-interval'), 10) || 4000;
     var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     var i = 0, timer = null;
     var userPaused = reduce, hover = false, focused = false, inView = false;
