@@ -819,7 +819,11 @@ code { font-family: var(--font-mono); font-size: .88em; background: var(--surfac
 .stat-num { font-family: var(--font-serif); font-size-adjust: var(--serif-adjust); font-size: 2.3rem; font-weight: 600; line-height: 1; letter-spacing: -.02em; background: var(--bloom-text); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .stat-label { font-size: var(--t-sm); color: var(--ink-3); margin-top: var(--s-2); }
 
-.table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; border-radius: var(--r-md); border: 1px solid var(--line); background: var(--surface); }
+/* position: relative makes the scroller the containing block for anything
+   absolutely positioned inside it, such as .visually-hidden labels in a
+   cell. Without it those 1px boxes sit where their text would be, past the
+   scroller's edge, and widen the whole page on a phone. */
+.table-scroll { position: relative; overflow-x: auto; -webkit-overflow-scrolling: touch; border-radius: var(--r-md); border: 1px solid var(--line); background: var(--surface); }
 table { width: 100%; border-collapse: collapse; font-size: var(--t-sm); min-width: 560px; }
 caption { text-align: left; font-size: var(--t-sm); color: var(--ink-3); padding-bottom: var(--s-2); }
 /* Inside the bordered scroll box the caption would sit flush on the edge. */
