@@ -12,7 +12,7 @@ Published with GitHub Pages from `main` at
 |---|---|---|
 | `index.html` | [`/`](https://womensinnovationnetwork.github.io/wip/) | Women in Power overview — who we are, what we do |
 | `mentoring/` | [`/mentoring/`](https://womensinnovationnetwork.github.io/wip/mentoring/) | What mentoring is, five cohorts of track record, the AMPLIFY tracks |
-| `mentoring/2026-fall/` | [`/mentoring/2026-fall/`](https://womensinnovationnetwork.github.io/wip/mentoring/2026-fall/) | AMPLIFY, the Fall 2026 cohort, now closed: graduation presentations, the cohort in numbers, the awards, how it worked, every Power Hour with its speaker and recording, the journeys |
+| `mentoring/2026-fall/` | [`/mentoring/2026-fall/`](https://womensinnovationnetwork.github.io/wip/mentoring/2026-fall/) | AMPLIFY, the Fall 2026 cohort, now closed: graduation presentations, the cohort in numbers, the awards, how it worked, every Power Hour with its speaker and recording, the journeys |
 | `mentoring/2026-fall/graduation/` | [`/mentoring/2026-fall/graduation/`](https://womensinnovationnetwork.github.io/wip/mentoring/2026-fall/graduation/) | Redirect stub to `/mentoring/2026-fall/#graduation`, where the graduation now lives |
 | `mentoring/mentorship-prompts/` | [`/mentoring/mentorship-prompts/`](https://womensinnovationnetwork.github.io/wip/mentoring/mentorship-prompts/) | Mentor-Ask Prompt Pack (originally EPPC 2026) |
 | `skilling/` | [`/skilling/`](https://womensinnovationnetwork.github.io/wip/skilling/) | The Skilling Series — what it is, the fall plan, the December advent calendar, the session archive |
@@ -258,21 +258,21 @@ annoy people.
 
 ### The photos
 
-400 photos in six groups (numbered to 402: 184 and 185 were taken down): the luncheon photo wall, the luncheon, the panel,
+400 photos in six groups: the luncheon photo wall, the luncheon, the panel,
 the roundtable, around PPCC and the keynotes, and 14 videos in `photos/v/`. They were built by `tools/make-event-gallery.py`
 from a plan file kept **outside** this repo, because it holds local paths.
 
 - **Sources.** Akash Maru Photography (the photo wall and the luncheon room;
   publishing and attendee downloads cleared by Sravani on 9 Dec 2026, and
   credited on the page and inside every file), the panel photographer's set
-  (cleared, no credit asked for), and photos shared by attendees in WhatsApp. Photos 246 to 402 and the
+  (cleared, no credit asked for), and photos shared by attendees in WhatsApp. Photos 244 to 400 and the
   videos (11 Dec 2026) came from an album of attendees' phone photos.
 - **Left out.** One attendee's personal "POV" video reel: her content, with its
   own soundtrack. Screenshots and downloaded images whose owner is unknown, and
   recordings of the main keynote, which is the conference's own content.
   Ambient videos have their sound removed; videos of people speaking keep it.
 - **Sizes.** A 600 px thumbnail and a 2048 px copy for viewing and download,
-  about 92 MB for the first 245. The originals (up to 33 MB each) do not belong here.
+  about 92 MB for the first batch. The originals (up to 33 MB each) do not belong here.
 - **Metadata.** Stripped from every file, except the photographer's credit.
 - **Numbers are permanent.** "Photo 47" is in takedown emails and shared links.
   Never renumber. To take a photo down, delete `t/NNN.jpg` and `f/NNN.jpg`,
