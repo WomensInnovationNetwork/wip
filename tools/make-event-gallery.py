@@ -26,6 +26,10 @@ and one <out>/photos.json describing all of them. NNN is the photo's number
 on the gallery page, counted across every group in order, so "photo 47" means
 the same thing in the gallery, in a takedown email and in a shared link.
 
+Taking one down: delete its two files and its row in photos.json, run
+--grid-only, and mark its entry in the plan "removed": "<date, reason>"
+rather than deleting it, so a full rebuild leaves the same gap.
+
 Adding photos later: append new groups to the END of the plan, reusing an
 existing id to add to that group. They are numbered after every photo
 already there, so no number changes, and the grid puts them in their group.
@@ -88,6 +92,10 @@ def main(plan_path):
         for item in g["files"]:
             n += 1
             num = f"{n:03d}"
+            if item.get("removed"):
+                # Taken down. The number stays used, so nothing after it moves.
+                print(f"  {num}  removed", flush=True)
+                continue
             im = Image.open(item["src"])
             icc = im.info.get("icc_profile")
             im = ImageOps.exif_transpose(im).convert("RGB")
@@ -103,14 +111,15 @@ def main(plan_path):
     # the grid still shows them in their group.
     groups = {}
     for g in plan["groups"]:
+        kept = len([f for f in g["files"] if not f.get("removed")])
         if g["id"] in groups:
-            groups[g["id"]]["count"] += len(g["files"])
+            groups[g["id"]]["count"] += kept
         else:
             groups[g["id"]] = {"id": g["id"], "title": g["title"], "alt": g["alt"],
-                               "count": len(g["files"])}
+                               "count": kept}
     manifest = {"groups": list(groups.values()), "photos": photos}
     json.dump(manifest, open(os.path.join(out, "photos.json"), "w", encoding="utf-8"), indent=1)
-    print(f"{n} photos written to {plan['out']}")
+    print(f"{len(photos)} photos written to {plan['out']}")
     write_grid(out, manifest)
 
 
